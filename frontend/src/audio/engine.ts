@@ -1,5 +1,13 @@
-import { playSynthSfx, Synth, SynthMusic, type MusicSlot, type SfxSlot } from "./synth";
+import {
+  playSynthSfx,
+  Synth,
+  SynthMusic,
+  type MusicSlot,
+  type SfxSlot,
+} from "./synth";
 import { Narrator } from "./narrator";
+
+export type HostLines = Record<string, Record<string, string[]> | undefined>;
 
 export interface AudioSettings {
   music: boolean;
@@ -14,7 +22,13 @@ const DUCKED_VOLUME = 0.14;
 function loadSettings(): AudioSettings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
-    if (raw) return { music: true, sfx: true, voice: true, ...(JSON.parse(raw) as object) };
+    if (raw)
+      return {
+        music: true,
+        sfx: true,
+        voice: true,
+        ...(JSON.parse(raw) as object),
+      };
   } catch {
     /* ignore */
   }
@@ -75,6 +89,7 @@ export class AudioEngine {
   private filesBus: GainNode | null = null;
   private filePlayers = new Map<string, FileMusic>();
   private custom: Record<string, string> = {};
+  private hostLines: HostLines = {};
   private currentSlot: MusicSlot | null = null;
   private current: MusicPlayer | null = null;
   private listeners = new Set<() => void>();
@@ -105,13 +120,22 @@ export class AudioEngine {
       this.narrator.onSpeaking = (speaking) => {
         this.duck(speaking);
       };
-      await Promise.all([this.loadCustom(), this.narrator.init()]);
+      await Promise.all([this.loadCustom(), this.loadHostLines()]);
     }
     await this.ctx.resume();
     const wanted = this.currentSlot;
     this.currentSlot = null;
     this.music(wanted);
     this.emit();
+  }
+
+  private async loadHostLines(): Promise<void> {
+    try {
+      const res = await fetch("/api/host-lines");
+      if (res.ok) this.hostLines = (await res.json()) as HostLines;
+    } catch {
+      this.hostLines = {};
+    }
   }
 
   private async loadCustom(): Promise<void> {
@@ -165,7 +189,8 @@ export class AudioEngine {
     this.current?.stop();
     this.current = null;
     this.currentSlot = slot;
-    if (!slot || !this.settings.music || !this.musicSynth || !this.unlocked) return;
+    if (!slot || !this.settings.music || !this.musicSynth || !this.unlocked)
+      return;
     this.current = this.playerFor(slot, this.musicSynth);
     this.current.start();
   }
@@ -182,9 +207,15 @@ export class AudioEngine {
     return player;
   }
 
-  /** Prepare lines on the server so they play without delay later. */
-  prefetch(texts: string[], later = false): void {
-    if (this.settings.voice && this.unlocked) this.narrator.prefetch(texts, later);
+  /** Say one of the host's pre-recorded lines for `game`/`key` (see backend/data/host.json). */
+  host(
+    game: string,
+    key: string,
+    rng: () => number = Math.random,
+  ): Promise<void> {
+    const variants = this.hostLines[game]?.[key] ?? [];
+    const line = variants[Math.floor(rng() * variants.length)];
+    return line ? this.say(line) : Promise.resolve();
   }
 
   say(text: string): Promise<void> {
@@ -198,4 +229,3 @@ export class AudioEngine {
     this.musicBus.gain.setTargetAtTime(target, this.ctx.currentTime, 0.15);
   }
 }
-

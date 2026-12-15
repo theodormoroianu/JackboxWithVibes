@@ -22,7 +22,9 @@ class FakeSocket implements SocketLike {
     this.onclose?.(new CloseEvent("close"));
   }
   receive(data: unknown) {
-    this.onmessage?.(new MessageEvent("message", { data: JSON.stringify(data) }));
+    this.onmessage?.(
+      new MessageEvent("message", { data: JSON.stringify(data) }),
+    );
   }
 }
 
@@ -68,6 +70,66 @@ describe("RoomSocket", () => {
     sockets[1]!.drop();
     vi.advanceTimersByTime(5000);
     expect(sockets).toHaveLength(2);
+  });
+
+  it("replaces a socket that goes silent, and resends hello", () => {
+    const sockets: FakeSocket[] = [];
+    const status: boolean[] = [];
+    const rs = new RoomSocket({
+      url: "ws://x/ws",
+      hello: () => ({ type: "hello", role: "display" }),
+      onMessage: () => undefined,
+      onStatus: (s) => status.push(s),
+      factory: () => {
+        const s = new FakeSocket();
+        sockets.push(s);
+        return s;
+      },
+      staleMs: 12_000,
+    });
+    rs.open();
+    sockets[0]!.open();
+    // Pings keep it alive.
+    for (let i = 0; i < 6; i++) {
+      vi.advanceTimersByTime(5000);
+      sockets[0]!.receive({ type: "ping" });
+    }
+    expect(sockets).toHaveLength(1);
+    // Then silence: the socket is "open" but dead.
+    vi.advanceTimersByTime(14_000);
+    expect(sockets).toHaveLength(2);
+    expect(sockets[0]!.readyState).toBe(3);
+    sockets[1]!.open();
+    expect(sockets[1]!.sent).toEqual(['{"type":"hello","role":"display"}']);
+    expect(status).toEqual([true, false, true]);
+    // The old socket closing late changes nothing.
+    sockets[0]!.drop();
+    vi.advanceTimersByTime(3000);
+    expect(sockets).toHaveLength(2);
+    rs.close();
+  });
+
+  it("checks the connection when the screen wakes up", () => {
+    const sockets: FakeSocket[] = [];
+    const rs = new RoomSocket({
+      url: "ws://x/ws",
+      hello: () => null,
+      onMessage: () => undefined,
+      onStatus: () => undefined,
+      factory: () => {
+        const s = new FakeSocket();
+        sockets.push(s);
+        return s;
+      },
+      staleMs: 60_000,
+      wakeMs: 7000,
+    });
+    rs.open();
+    sockets[0]!.open();
+    vi.advanceTimersByTime(8000);
+    window.dispatchEvent(new Event("pageshow"));
+    expect(sockets).toHaveLength(2);
+    rs.close();
   });
 
   it("does not send while disconnected", () => {

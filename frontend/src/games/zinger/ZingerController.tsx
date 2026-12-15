@@ -26,7 +26,10 @@ export function ZingerController({ game, me, isVip, send }: Props) {
             return <Wait title="Get ready!" text="Look at the big screen." />;
           case "answer": {
             const next = game.pending[0];
-            if (!next) return <Wait title="All done!" text="Waiting for the slowpokes…" />;
+            if (!next)
+              return (
+                <Wait title="All done!" text="Waiting for the slowpokes…" />
+              );
             return (
               <AnswerForm
                 key={next.matchupId}
@@ -61,7 +64,10 @@ export function ZingerController({ game, me, isVip, send }: Props) {
               );
             }
             return game.isAuthor ? (
-              <Wait title="Your answer is up!" text="Sit back and look innocent." />
+              <Wait
+                title="Your answer is up!"
+                text="Sit back and look innocent."
+              />
             ) : (
               <Wait title="Look at the screen!" />
             );
@@ -74,7 +80,9 @@ export function ZingerController({ game, me, isVip, send }: Props) {
             );
           case "gameover":
             return (
-              <Wait title={game.rank === 1 ? "You win!" : `You came #${game.rank}`}>
+              <Wait
+                title={game.rank === 1 ? "You win!" : `You came #${game.rank}`}
+              >
                 <ScorePill score={game.score} rank={game.rank} />
                 {isVip && <GameOverControls send={send} />}
               </Wait>
@@ -117,7 +125,11 @@ function AnswerForm({
           setText(e.target.value);
         }}
       />
-      <button type="submit" className="big-button big-button--go" disabled={!text.trim()}>
+      <button
+        type="submit"
+        className="big-button big-button--go"
+        disabled={!text.trim()}
+      >
         Send
       </button>
     </form>

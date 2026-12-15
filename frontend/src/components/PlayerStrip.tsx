@@ -19,7 +19,9 @@ export function PlayerStrip({ players, done = [], scores }: PlayerStripProps) {
           >
             <Avatar color={p.color} size={56} label={p.name} />
             <span className="player-chip__name">{p.name}</span>
-            {scores && <span className="player-chip__score">{scores[p.id] ?? 0}</span>}
+            {scores && (
+              <span className="player-chip__score">{scores[p.id] ?? 0}</span>
+            )}
             {isDone && (
               <span className="player-chip__check" aria-label="done">
                 ✓

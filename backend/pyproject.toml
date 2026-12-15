@@ -9,12 +9,6 @@ dependencies = [
     "pydantic>=2.9",
 ]
 
-[project.optional-dependencies]
-tts = [
-    "kokoro-onnx>=0.6.1",
-    "piper-tts>=1.2",
-]
-
 [dependency-groups]
 dev = [
     "pytest>=8.3",
@@ -35,10 +29,6 @@ ignore = ["PLR2004", "PLR0913"]
 strict = true
 python_version = "3.12"
 plugins = ["pydantic.mypy"]
-
-[[tool.mypy.overrides]]
-module = ["piper", "piper.*"]
-ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -4,14 +4,22 @@ import { AudioProvider } from "../../audio/context";
 import { AudioEngine } from "../../audio/engine";
 import { players, room } from "../fakeout/fixtures";
 import { zDisplayView, zPlayerView } from "./fixtures";
-import { stockZingerLines } from "./host";
+import { resultKey } from "./host";
 import type { ZingerDisplayView, ZingerPlayerView } from "./types";
 import { ZingerController } from "./ZingerController";
 import { ZingerDisplay } from "./ZingerDisplay";
 
 function phone(view: ZingerPlayerView) {
   const send = vi.fn();
-  render(<ZingerController room={room} game={view} me={players[0]!} isVip={false} send={send} />);
+  render(
+    <ZingerController
+      room={room}
+      game={view}
+      me={players[0]!}
+      isVip={false}
+      send={send}
+    />,
+  );
   return send;
 }
 
@@ -51,8 +59,13 @@ it("votes for an answer", async () => {
       ],
     }),
   );
-  await userEvent.click(screen.getByRole("button", { name: "Planet Fitness Lite" }));
-  expect(send).toHaveBeenCalledWith({ type: "game", action: { type: "vote", answerId: "m0a1" } });
+  await userEvent.click(
+    screen.getByRole("button", { name: "Planet Fitness Lite" }),
+  );
+  expect(send).toHaveBeenCalledWith({
+    type: "game",
+    action: { type: "vote", answerId: "m0a1" },
+  });
 });
 
 it("tells authors to sit back during their matchup", () => {
@@ -83,6 +96,14 @@ it("reveals authors, points and a sweep", () => {
   expect(screen.getByText("SWEEP!")).toBeInTheDocument();
 });
 
-it("prepares winner lines for every player", () => {
-  expect(stockZingerLines(["ANA"]).filter((l) => l.includes("ANA"))).toHaveLength(4);
+it("picks the host's result line", () => {
+  const base = { winners: ["a"], forfeit: false, sweep: false, isFinal: false };
+  expect(resultKey(base)).toBe("winner");
+  expect(resultKey({ ...base, sweep: true })).toBe("sweep");
+  expect(resultKey({ ...base, forfeit: true })).toBe("forfeit");
+  expect(resultKey({ ...base, winners: [] })).toBe("noVotes");
+  expect(resultKey({ ...base, winners: ["a", "b"] })).toBe("tie");
+  expect(resultKey({ ...base, winners: ["a", "b"], isFinal: true })).toBe(
+    "winner",
+  );
 });

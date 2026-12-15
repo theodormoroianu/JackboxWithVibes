@@ -1,0 +1,276 @@
+{
+  "description": "What the host says, recorded ahead of time by tools/narrate. Each key lists variants; one is picked at random. Lines never contain player names or player-written text, so they can all be pre-recorded.",
+  "fakeout": {
+    "round1": [
+      "Welcome to Round One! Fool your friends with a lie, then sniff out the truth.",
+      "Round One! Write a lie so good even you start believing it."
+    ],
+    "round2": [
+      "Round Two! Everything is worth double now. Lie like you mean it.",
+      "Here comes Round Two. Double points, double the deception!"
+    ],
+    "final": [
+      "It's the Final Fakeout! Triple points. Anyone can still win this.",
+      "The final question! Points are tripled, so trust no one."
+    ],
+    "pickCategory": [
+      "Pick a category! No pressure. Okay, a little pressure.",
+      "Somebody's choosing a category. Choose wisely.",
+      "Category time! Make it a good one."
+    ],
+    "findTruth": [
+      "Time's up! Now find the truth.",
+      "Okay, one of these is real. Which one?",
+      "Lies are in. Find the truth!"
+    ],
+    "lieShown": [
+      "Ooh, some of you went for this one...",
+      "And who fell for this?",
+      "This one got a few takers..."
+    ],
+    "itsALie": [
+      "It's a lie!",
+      "Nope! Total fabrication.",
+      "Lies! All lies!",
+      "Ooh, fooled you!",
+      "Wrong! Completely made up."
+    ],
+    "liarReveal": [
+      "And the sneaky liar is...",
+      "Who wrote this nonsense?",
+      "Brought to you by..."
+    ],
+    "houseLie": [
+      "That one was our lie. Gotcha!",
+      "That was the house lie! We're good at this."
+    ],
+    "truthIntro": [
+      "And the truth is...",
+      "The real answer is...",
+      "Drumroll please. The truth..."
+    ],
+    "truthReveal": [
+      "Yep! That's the real one!",
+      "Believe it or not, that's true!",
+      "That's the truth!"
+    ],
+    "foundTruth": [
+      "Nice work, you found it!",
+      "Some of you actually know things!"
+    ],
+    "nobodyFound": [
+      "Nobody found the truth. Wow.",
+      "Not a single one of you got it!"
+    ],
+    "scores": [
+      "Let's check the scores.",
+      "Here's how everyone's doing.",
+      "Scoreboard time!"
+    ],
+    "winner": [
+      "We have a winner! Congratulations, you magnificent liar.",
+      "And the biggest liar in the room is..."
+    ]
+  },
+  "zinger": {
+    "round1": [
+      "Round One! Check your phones and write something hilarious.",
+      "Welcome to Round One! Be funny. Be quick. Be slightly inappropriate."
+    ],
+    "round2": [
+      "Round Two! Points are doubled, so bring your best material.",
+      "Round Two! Double points. No pressure, comedians."
+    ],
+    "final": [
+      "The Final Zinger! Everyone gets the same prompt. Triple points!",
+      "Last chance! One prompt, everybody answers, triple points."
+    ],
+    "answer": [
+      "Get writing!",
+      "Pens out, comedians!"
+    ],
+    "vote": [
+      "Which one's funnier? Vote now!",
+      "Okay, you be the judge."
+    ],
+    "winner": [
+      "And the crowd has spoken!",
+      "Point to that one!",
+      "Ha! That one takes it!"
+    ],
+    "tie": [
+      "It's a tie! Nobody's happy.",
+      "Dead even! Wow."
+    ],
+    "sweep": [
+      "A clean sweep! Everybody loved it!",
+      "Total domination! Every single vote!"
+    ],
+    "forfeit": [
+      "Somebody didn't answer, so this one wins by default!"
+    ],
+    "noVotes": [
+      "Nobody voted? Tough crowd."
+    ],
+    "scores": [
+      "Let's see the scores!",
+      "Who's the funniest so far?"
+    ],
+    "winner_game": [
+      "We have a winner! The funniest person in the room!",
+      "And the comedy champion is..."
+    ]
+  },
+  "hotseat": {
+    "intro": [
+      "Somebody's in the hot seat! Let's find out how well you really know them.",
+      "Time to grill one of your friends. Don't worry, it only hurts a little.",
+      "Next victim, please! Into the hot seat you go."
+    ],
+    "pick": [
+      "Pick a question. Choose wisely... or cruelly.",
+      "Choose a question. Make it juicy!"
+    ],
+    "answer": [
+      "Everybody answers. Yes, even the one in the hot seat. Be honest!",
+      "Write your answer! The hot seat has to tell the truth."
+    ],
+    "guess": [
+      "Now, which one is the real answer?",
+      "One of these came from the hot seat. Which one?",
+      "Okay detectives, find the real answer!"
+    ],
+    "reveal": [
+      "And the real answer is...",
+      "Let's see who really knows them..."
+    ],
+    "everyoneKnew": [
+      "Everyone got it! No secrets in this group.",
+      "Wow, you are an open book!"
+    ],
+    "nobodyKnew": [
+      "Nobody got it! Do you even know each other?",
+      "Not a single one of you! Mysterious."
+    ],
+    "someKnew": [
+      "Some of you know them better than others.",
+      "Not bad, detectives."
+    ],
+    "noAnswer": [
+      "The hot seat didn't even answer! Coward."
+    ],
+    "mindReader": [
+      "We have a mind reader! Same answer as the hot seat!"
+    ],
+    "scores": [
+      "Let's see the scores.",
+      "Who's the best friend so far?"
+    ],
+    "winner": [
+      "We have a winner! You clearly pay attention to your friends.",
+      "And the winner is the person who knows everyone way too well!"
+    ]
+  },
+  "impostor": {
+    "intro": [
+      "Check your phones, and hold your card to see your role. Don't let anyone peek!",
+      "New round! Hold your card to find out if you're crew... or the impostor."
+    ],
+    "discuss": [
+      "Start asking each other questions. Crew, prove you know the place. Impostor, blend in!",
+      "Let the questioning begin! Be vague, but not too vague."
+    ],
+    "voteCalled": [
+      "A vote has been called! Who's the impostor?",
+      "Somebody's suspicious! Time to vote."
+    ],
+    "voteTimeout": [
+      "Time's up! Vote for the impostor.",
+      "Out of time! Who's been faking it?"
+    ],
+    "lastChance": [
+      "You caught them! But wait... if the impostor names the place, they still win.",
+      "Busted! Impostor, one last chance. Where are we?"
+    ],
+    "caught": [
+      "The crew wins! The impostor has been caught.",
+      "Got them! Nice detective work, crew."
+    ],
+    "stole": [
+      "Caught, but they figured out the place! The impostor steals the win!"
+    ],
+    "escaped": [
+      "Wrong person! The impostor slips away.",
+      "Oops. You voted out an innocent crew member. The impostor wins!"
+    ],
+    "guessed": [
+      "The impostor figured it out! Sneaky, sneaky.",
+      "Bold move, and it paid off! The impostor wins."
+    ],
+    "wrongGuess": [
+      "The impostor guessed... and got it wrong! Crew wins!"
+    ],
+    "scores": [
+      "Let's check the scores.",
+      "Here's who can be trusted so far."
+    ],
+    "winner": [
+      "We have a winner! The best liar, or the best detective?",
+      "And the winner is... someone you should never trust."
+    ]
+  },
+  "sketchy": {
+    "intro": [
+      "Grab your phones, it's drawing time! Draw your secret prompt, and don't worry, nobody here is an artist.",
+      "Welcome to Sketchy! Draw your secret prompt. Then make up titles for everyone else's masterpieces."
+    ],
+    "round2": [
+      "Round Two! Same idea, double the points. Try to draw better this time. Or don't.",
+      "Round Two! Everything's worth double now. Grab your crayons."
+    ],
+    "draw": [
+      "Start drawing! You've got ninety seconds.",
+      "Pens out! Draw your prompt before time runs out."
+    ],
+    "write": [
+      "What on earth is this? Give it a title. Fool everyone!",
+      "Behold, a masterpiece. Make up a title for it.",
+      "Ooh. Interesting. What could it be? Write a fake title."
+    ],
+    "guess": [
+      "Which one is the real title?",
+      "Okay art critics, find the real title!",
+      "One of these is what the artist was told to draw. Which one?"
+    ],
+    "reveal": [
+      "Let's see what you picked.",
+      "Let's find out what this really is."
+    ],
+    "decoy": [
+      "That one was our decoy. Gotcha!"
+    ],
+    "nobodyKnew": [
+      "Nobody got it! That drawing was a disaster.",
+      "Not one of you! Maybe take an art class."
+    ],
+    "someKnew": [
+      "Some of you could tell. Not bad, artist!",
+      "A few of you got it!"
+    ],
+    "everyoneKnew": [
+      "Everyone got it! What a clear drawing.",
+      "Everybody knew! A true artist."
+    ],
+    "nailed": [
+      "Someone guessed the exact title! A mind reader!"
+    ],
+    "scores": [
+      "Let's check the scores.",
+      "Here's how our artists are doing."
+    ],
+    "winner": [
+      "We have a winner! Frame that drawing and hang it in a museum.",
+      "And the greatest artist in the room is..."
+    ]
+  }
+}

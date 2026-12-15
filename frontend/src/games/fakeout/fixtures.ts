@@ -10,12 +10,24 @@ export const room: RoomView = {
   phase: "game",
   players,
   vipId: "a",
-  games: [{ id: "fakeout", title: "Fakeout", tagline: "", minPlayers: 2, maxPlayers: 8 }],
+  games: [
+    {
+      id: "fakeout",
+      title: "Fakeout",
+      tagline: "",
+      minPlayers: 2,
+      maxPlayers: 8,
+      options: [],
+    },
+  ],
   selectedGameId: "fakeout",
+  options: {},
   joinUrl: "http://host/",
 };
 
-export function playerView(patch: Partial<FakeoutPlayerView> = {}): FakeoutPlayerView {
+export function playerView(
+  patch: Partial<FakeoutPlayerView> = {},
+): FakeoutPlayerView {
   return {
     gameId: "fakeout",
     phase: "lie",
@@ -38,7 +50,9 @@ export function playerView(patch: Partial<FakeoutPlayerView> = {}): FakeoutPlaye
   };
 }
 
-export function displayView(patch: Partial<FakeoutDisplayView> = {}): FakeoutDisplayView {
+export function displayView(
+  patch: Partial<FakeoutDisplayView> = {},
+): FakeoutDisplayView {
   return {
     gameId: "fakeout",
     phase: "lie",

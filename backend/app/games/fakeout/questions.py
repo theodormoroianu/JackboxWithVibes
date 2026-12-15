@@ -18,6 +18,7 @@ class Question:
     answer: str
     alternate_spellings: tuple[str, ...]
     suggestions: tuple[str, ...]
+    x_rated: bool = False
 
     @property
     def spoken(self) -> str:
@@ -44,6 +45,7 @@ def _parse(raw: Any) -> Question:
         answer=str(raw["answer"]),
         alternate_spellings=tuple(str(s) for s in raw.get("alternateSpellings", [])),
         suggestions=tuple(str(s) for s in raw.get("suggestions", [])),
+        x_rated=bool(raw.get("x-rated", False)),
     )
 
 

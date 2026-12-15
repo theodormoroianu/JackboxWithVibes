@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from enum import StrEnum
@@ -10,7 +11,17 @@ from functools import cache
 from pathlib import Path
 from typing import ClassVar, Literal
 
-from app.games.base import CamelModel, Game, GameContext, GameError, GameInfo, JsonDict
+from app.games.base import (
+    SPICY,
+    CamelModel,
+    Game,
+    GameContext,
+    GameError,
+    GameInfo,
+    JsonDict,
+    spicy_count,
+    spicy_option,
+)
 
 PROMPTS_PATH = Path(__file__).resolve().parents[3] / "data" / "games" / "zinger.json"
 MAX_ANSWER = 60
@@ -18,6 +29,7 @@ BASE_POINTS = 1000
 WIN_BONUS = 100
 SWEEP_BONUS = 250
 PERSONAL_CHANCE = 0.25
+BLANK_RE = re.compile(r"_{3,}")
 
 
 class Phase(StrEnum):
@@ -58,15 +70,38 @@ class PromptBank:
     normal: tuple[str, ...]
     personal: tuple[str, ...]
     final: tuple[str, ...]
+    spicy_normal: tuple[str, ...] = ()
+    spicy_personal: tuple[str, ...] = ()
+    spicy_final: tuple[str, ...] = ()
+    """The x-rated prompts, only used when 18+ is on."""
+
+
+def _split(entries: list[object]) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """A prompt is a plain string, or an object like {"text": ..., "x-rated": true}.
+    Returns (clean, x-rated)."""
+    clean: list[str] = []
+    spicy: list[str] = []
+    for entry in entries:
+        if isinstance(entry, dict):
+            (spicy if entry.get("x-rated") else clean).append(str(entry["text"]))
+        else:
+            clean.append(str(entry))
+    return tuple(clean), tuple(spicy)
 
 
 def load_prompts(path: Path = PROMPTS_PATH) -> PromptBank:
     with path.open(encoding="utf-8") as fh:
         data = json.load(fh)
+    normal, spicy_normal = _split(data.get("normal", []))
+    personal, spicy_personal = _split(data.get("personal", []))
+    final, spicy_final = _split(data.get("final", []))
     bank = PromptBank(
-        normal=tuple(str(p) for p in data.get("normal", [])),
-        personal=tuple(str(p) for p in data.get("personal", [])),
-        final=tuple(str(p) for p in data.get("final", [])),
+        normal=normal,
+        personal=personal,
+        final=final,
+        spicy_normal=spicy_normal,
+        spicy_personal=spicy_personal,
+        spicy_final=spicy_final,
     )
     if not bank.normal:
         raise ValueError("prompt file has no 'normal' prompts")
@@ -138,7 +173,7 @@ class DisplayView(CamelModel):
     matchup_number: int
     matchup_count: int
     prompt: str | None
-    vote_line: str | None
+    prompt_spoken: str | None
     answers: list[AnswerView]
     voters: list[str]
     done: list[str]
@@ -174,10 +209,9 @@ class PlayerView(CamelModel):
     rank: int
 
 
-def spoken_vote_line(prompt: str, answers: list[str]) -> str:
-    if len(answers) == 2:
-        return f"{prompt}. {answers[0]}... or... {answers[1]}?"
-    return f"{prompt}. " + " ... ".join(answers)
+def spoken_prompt(prompt: str) -> str:
+    """How the host reads a prompt aloud (recorded ahead of time by app.narrate)."""
+    return " ".join(BLANK_RE.sub("blank", prompt).split())
 
 
 class ZingerGame(Game):
@@ -187,6 +221,7 @@ class ZingerGame(Game):
         tagline="Write the funniest answer. Win the crowd.",
         min_players=3,
         max_players=8,
+        options=[spicy_option()],
     )
 
     def __init__(
@@ -197,6 +232,7 @@ class ZingerGame(Game):
     ) -> None:
         super().__init__(ctx)
         self.bank = bank or _default_bank()
+        self.spicy = bool(ctx.options.get(SPICY, False))
         self.timings = timings or Timings()
         self.players = list(ctx.player_ids)
         self.phase = Phase.INTRO
@@ -253,6 +289,15 @@ class ZingerGame(Game):
         self.used.update(picked)
         return picked
 
+    def _draw_mixed(self, clean: tuple[str, ...], spicy: tuple[str, ...], count: int) -> list[str]:
+        """Draw from the clean prompts, or with 18+ on, half from the x-rated ones."""
+        if not self.spicy or not spicy:
+            return self._draw(clean or spicy, count)
+        if not clean:
+            return self._draw(spicy, count)
+        n_spicy = min(spicy_count(count, self.ctx.rng), len(spicy))
+        return self._draw(spicy, n_spicy) + self._draw(clean, count - n_spicy)
+
     def _personalise(self, prompt: str, authors: list[str]) -> str:
         others = [p for p in self.players if p not in authors] or self.players
         name = self.ctx.names.get(self.ctx.rng.choice(others), "someone")
@@ -268,7 +313,8 @@ class ZingerGame(Game):
 
     def _build_matchups(self) -> list[Matchup]:
         if self.round.final:
-            prompt = self._draw(self.bank.final or self.bank.normal, 1)[0]
+            b = self.bank
+            prompt = self._draw_mixed(b.final or b.normal, b.spicy_final or b.spicy_normal, 1)[0]
             return [
                 Matchup(id="m0", prompt=self._personalise(prompt, []), players=list(self.players))
             ]
@@ -277,10 +323,10 @@ class ZingerGame(Game):
         n = len(order)
         # Each player gets two prompts; each prompt goes to two neighbours in the circle.
         personal_count = sum(1 for _ in range(n) if self.ctx.rng.random() < PERSONAL_CHANCE)
-        personal_count = min(personal_count, len(self.bank.personal))
-        prompts = self._draw(self.bank.personal, personal_count) + self._draw(
-            self.bank.normal, n - personal_count
-        )
+        b = self.bank
+        personal_count = min(personal_count, len(b.personal) + len(b.spicy_personal))
+        prompts = self._draw_mixed(b.personal, b.spicy_personal, personal_count)
+        prompts += self._draw_mixed(b.normal, b.spicy_normal, n - personal_count)
         self.ctx.rng.shuffle(prompts)
         matchups = []
         for i, prompt in enumerate(prompts):
@@ -307,9 +353,6 @@ class ZingerGame(Game):
             order = [p for p in m.players if p in m.answers]
             self.ctx.rng.shuffle(order)
             m.order = order
-        self.ctx.prefetch_speech(
-            [self._vote_line(m) for m in self.matchups if len(m.contenders) > 1]
-        )
         self.current = 0
         self._start_matchup()
 
@@ -434,9 +477,6 @@ class ZingerGame(Game):
     def _answers(self, m: Matchup) -> list[AnswerView]:
         return [AnswerView(id=m.answer_id(a), text=m.answers[a]) for a in m.contenders]
 
-    def _vote_line(self, m: Matchup) -> str:
-        return spoken_vote_line(m.prompt, [m.answers[a] for a in m.contenders])
-
     def _done(self) -> list[str]:
         if self.phase is Phase.ANSWER:
             return [p for p in self.players if self._all_answered(p)]
@@ -479,7 +519,7 @@ class ZingerGame(Game):
             matchup_number=self.current + 1,
             matchup_count=len(self.matchups),
             prompt=m.prompt if m else None,
-            vote_line=self._vote_line(m) if voting and m else None,
+            prompt_spoken=spoken_prompt(m.prompt) if voting and m else None,
             answers=self._answers(m) if m else [],
             voters=self._voters(m) if m else [],
             done=self._done(),

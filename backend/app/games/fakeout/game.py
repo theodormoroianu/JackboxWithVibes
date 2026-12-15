@@ -8,7 +8,17 @@ from enum import StrEnum
 from functools import cache
 from typing import ClassVar, Literal
 
-from app.games.base import CamelModel, Game, GameContext, GameError, GameInfo, JsonDict
+from app.games.base import (
+    SPICY,
+    CamelModel,
+    Game,
+    GameContext,
+    GameError,
+    GameInfo,
+    JsonDict,
+    SpicyTurns,
+    spicy_option,
+)
 from app.games.fakeout.matching import matches_any, normalize, same_answer
 from app.games.fakeout.questions import Question, QuestionBank, load_bank
 
@@ -151,6 +161,7 @@ class FakeoutGame(Game):
         tagline="Lie to your friends. Find the truth.",
         min_players=2,
         max_players=8,
+        options=[spicy_option()],
     )
 
     def __init__(
@@ -162,6 +173,8 @@ class FakeoutGame(Game):
     ) -> None:
         super().__init__(ctx)
         self.bank = bank or _default_bank()
+        self.spicy = bool(ctx.options.get(SPICY, False))
+        self.spicy_turns = SpicyTurns(self.spicy, ctx.rng)
         self.timings = timings or Timings()
         self.rounds = default_rounds(questions_per_round)
         self.players = list(ctx.player_ids)
@@ -237,11 +250,13 @@ class FakeoutGame(Game):
         self.options, self.reveal = [], []
         self.deltas = dict.fromkeys(self.players, 0)
         self.offered = self._pick_categories()
-        self.ctx.prefetch_speech([q.spoken for q in self.offered])
         self._enter(Phase.CATEGORY, self.timings.category, self._category_timeout)
 
     def _pick_categories(self) -> list[Question]:
         pool = self.bank.final if self.round.final else self.bank.normal
+        # With 18+ on, every other question is 18+: all its categories are.
+        x_rated = self.spicy_turns.next()
+        pool = tuple(q for q in pool if q.x_rated == x_rated) or pool
         fresh = [q for q in pool if q.text not in self.used]
         if len(fresh) < CATEGORY_CHOICES:
             # Ran out: recycle this pool.
@@ -256,6 +271,7 @@ class FakeoutGame(Game):
                 seen.add(q.category.lower())
             if len(picked) == CATEGORY_CHOICES:
                 break
+        self.ctx.rng.shuffle(picked)
         return picked
 
     def _category_timeout(self) -> None:

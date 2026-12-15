@@ -15,7 +15,12 @@ const BODIES = [
 ];
 
 /** Original blobby party critters, one style per colour slot. */
-export function Avatar({ color, size = 64, mood = "happy", label }: AvatarProps) {
+export function Avatar({
+  color,
+  size = 64,
+  mood = "happy",
+  label,
+}: AvatarProps) {
   const body = BODIES[color % BODIES.length] ?? BODIES[0];
   const fill = playerColor(color);
   const twoEyes = color % 3 !== 1;
@@ -34,17 +39,44 @@ export function Avatar({ color, size = 64, mood = "happy", label }: AvatarProps)
       role="img"
       aria-label={label ?? "player avatar"}
     >
-      <path d={body} fill={fill} stroke="#1b0b2e" strokeWidth="5" strokeLinejoin="round" />
+      <path
+        d={body}
+        fill={fill}
+        stroke="#1b0b2e"
+        strokeWidth="5"
+        strokeLinejoin="round"
+      />
       {twoEyes ? (
         <>
-          <circle cx="36" cy="44" r="10" fill="#fff" stroke="#1b0b2e" strokeWidth="4" />
-          <circle cx="64" cy="44" r="10" fill="#fff" stroke="#1b0b2e" strokeWidth="4" />
+          <circle
+            cx="36"
+            cy="44"
+            r="10"
+            fill="#fff"
+            stroke="#1b0b2e"
+            strokeWidth="4"
+          />
+          <circle
+            cx="64"
+            cy="44"
+            r="10"
+            fill="#fff"
+            stroke="#1b0b2e"
+            strokeWidth="4"
+          />
           <circle cx="38" cy="46" r="4.5" fill="#1b0b2e" />
           <circle cx="66" cy="46" r="4.5" fill="#1b0b2e" />
         </>
       ) : (
         <>
-          <circle cx="50" cy="42" r="15" fill="#fff" stroke="#1b0b2e" strokeWidth="4" />
+          <circle
+            cx="50"
+            cy="42"
+            r="15"
+            fill="#fff"
+            stroke="#1b0b2e"
+            strokeWidth="4"
+          />
           <circle cx="52" cy="45" r="6.5" fill="#1b0b2e" />
         </>
       )}

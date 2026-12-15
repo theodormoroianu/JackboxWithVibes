@@ -3,6 +3,7 @@ import { AudioProvider } from "../audio/context";
 import { useAudio, useAudioState } from "../audio/hooks";
 import { AudioEngine } from "../audio/engine";
 import { Backdrop } from "../components/Backdrop";
+import { Fit } from "../components/Fit";
 import { GAME_MODULES } from "../games/registry";
 import { useRoom } from "../net/useRoom";
 import type { ClientMessage } from "../protocol";
@@ -18,7 +19,10 @@ export function DisplayApp() {
 }
 
 function DisplayShell() {
-  const hello = useCallback((): ClientMessage => ({ type: "hello", role: "display" }), []);
+  const hello = useCallback(
+    (): ClientMessage => ({ type: "hello", role: "display" }),
+    [],
+  );
   const { state, connected, error, send, clearError } = useRoom(hello);
   const audio = useAudio();
   const { unlocked } = useAudioState();
@@ -31,11 +35,15 @@ function DisplayShell() {
 
   if (!started || !unlocked) {
     return (
-      <Backdrop>
+      <Backdrop stage tone="lobby">
         <button type="button" className="click-to-start" onClick={start}>
           <span className="mega-title">Party Box</span>
-          <span className="big-button big-button--go">Click to start the show</span>
-          <span className="hint">(Browsers need a click before playing sound.)</span>
+          <span className="big-button big-button--go">
+            Click to start the show
+          </span>
+          <span className="hint">
+            (Browsers need a click before playing sound.)
+          </span>
         </button>
       </Backdrop>
     );
@@ -46,7 +54,11 @@ function DisplayShell() {
   const module = game ? GAME_MODULES[game.gameId] : undefined;
 
   return (
-    <Backdrop tone={game ? game.phase : "lobby"}>
+    <Backdrop
+      stage
+      tone={game ? game.phase : "lobby"}
+      theme={game ? game.gameId : "party"}
+    >
       {!connected && <div className="banner">Connecting to server…</div>}
       {error && (
         <button type="button" className="toast" onClick={clearError}>
@@ -69,7 +81,9 @@ function DisplayShell() {
           </button>
         </>
       ) : room ? (
-        <DisplayLobby room={room} send={send} />
+        <Fit>
+          <DisplayLobby room={room} send={send} />
+        </Fit>
       ) : null}
       <AudioToggles />
     </Backdrop>

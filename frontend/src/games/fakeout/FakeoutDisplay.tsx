@@ -1,15 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useAudio } from "../../audio/hooks";
 import { Avatar } from "../../components/Avatar";
+import { Confetti } from "../../components/Confetti";
 import { Countdown } from "../../components/Countdown";
+import { Fit } from "../../components/Fit";
 import { PlayerStrip } from "../../components/PlayerStrip";
 import { useServerNow } from "../../lib/clock";
 import { listNames } from "../../lib/text";
 import type { PlayerInfo } from "../../protocol";
 import type { DisplayProps } from "../types";
-import { hostLines, pick, revealLines, stockLines } from "./host";
+import { introKey, revealKeys } from "./host";
 import { QuestionText } from "./QuestionText";
-import { revealPosition, type RevealPosition } from "./reveal";
+import { revealPosition, type RevealPosition } from "../../lib/reveal";
 import type { FakeoutDisplayView, RevealStep } from "./types";
 
 type Props = DisplayProps<FakeoutDisplayView>;
@@ -24,49 +26,31 @@ function usePlayers(players: PlayerInfo[]) {
 
 /* ------------------------------------------------------------------ audio */
 
-function useFakeoutAudio(game: FakeoutDisplayView, players: PlayerInfo[], pos: RevealPosition) {
+function useFakeoutAudio(game: FakeoutDisplayView, pos: RevealPosition) {
   const audio = useAudio();
-  const { names, name } = usePlayers(players);
   const key = `${game.phase}:${game.phaseStartedAt}`;
   const lastKey = useRef("");
   const lastDone = useRef(0);
   const lastStage = useRef("");
-  const playerNames = useMemo(() => players.map((p) => p.name).join("|"), [players]);
-
-  // Prepare the stock lines for these players once, in the background.
-  useEffect(() => {
-    audio.prefetch(stockLines(playerNames.split("|")), true);
-  }, [audio, playerNames]);
-
-  // The whole reveal script is decided up front so it can be prepared at once.
-  const script = useMemo(
-    () => (game.phase === "reveal" ? game.reveal.map((step) => revealLines(step, names)) : []),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- one script per reveal
-    [key, names],
-  );
-  useEffect(() => {
-    audio.prefetch(script.flatMap((l) => [l.show, l.verdict, l.author]));
-  }, [audio, script]);
+  const lastVotes = useRef(0);
 
   // Phase changes.
   useEffect(() => {
     if (key === lastKey.current) return;
     lastKey.current = key;
     lastDone.current = 0;
+    lastVotes.current = 0;
+    const host = (line: string) => void audio.host("fakeout", line);
     switch (game.phase) {
       case "intro":
         audio.music(null);
         audio.sfx("round_intro");
-        void audio.say(
-          game.isFinal
-            ? pick(hostLines.final)
-            : pick(hostLines.round(game.roundName, game.multiplier)),
-        );
+        host(introKey(game.isFinal, game.multiplier));
         break;
       case "category":
         audio.music("think_music");
         audio.sfx("category");
-        if (game.chooserId) void audio.say(pick(hostLines.choose(name(game.chooserId))));
+        host("pickCategory");
         break;
       case "lie":
         audio.music("think_music");
@@ -75,7 +59,7 @@ function useFakeoutAudio(game: FakeoutDisplayView, players: PlayerInfo[], pos: R
         break;
       case "choose":
         audio.sfx("times_up");
-        void audio.say(pick(hostLines.findTruth));
+        host("findTruth");
         break;
       case "reveal":
         audio.music("reveal_music");
@@ -83,46 +67,49 @@ function useFakeoutAudio(game: FakeoutDisplayView, players: PlayerInfo[], pos: R
       case "scores":
         audio.music("results_music");
         audio.sfx("scores");
-        void audio.say(pick(hostLines.scores));
+        host("scores");
         break;
       case "gameover":
         audio.music("results_music");
         audio.sfx("winner");
-        void audio.say(hostLines.winner(names(game.winners)));
+        audio.sfx("applause");
+        host("winner");
         break;
     }
-  }, [key, game, audio, name, names]);
+  }, [key, game, audio]);
 
   // Someone finished their task.
   useEffect(() => {
-    if (game.done.length > lastDone.current) audio.sfx("submit");
+    if (game.done.length > lastDone.current)
+      audio.sfx(game.phase === "choose" ? "vote" : "submit");
     lastDone.current = game.done.length;
-  }, [game.done.length, audio]);
+  }, [game.done.length, game.phase, audio]);
 
   // Reveal choreography.
   const step: RevealStep | undefined = game.reveal[pos.index];
-  const lines = script[pos.index];
-  const stageKey = game.phase === "reveal" && step ? `${key}:${pos.index}:${pos.stage}` : "";
+  const stageKey =
+    game.phase === "reveal" && step ? `${key}:${pos.index}:${pos.stage}` : "";
   useEffect(() => {
-    if (!stageKey || !step || !lines || stageKey === lastStage.current) return;
+    if (!stageKey || !step || stageKey === lastStage.current) return;
+    const lines = revealKeys(step);
     lastStage.current = stageKey;
     switch (pos.stage) {
       case "show":
         audio.sfx("reveal");
-        void audio.say(lines.show);
+        void audio.host("fakeout", lines.show);
         break;
       case "pickers":
         break;
       case "verdict":
         audio.sfx(step.isTruth ? "truth" : "fooled");
-        void audio.say(lines.verdict);
+        void audio.host("fakeout", lines.verdict);
         break;
       case "author":
         if (!step.isTruth || step.pickers.length) audio.sfx("points");
-        void audio.say(lines.author);
+        void audio.host("fakeout", lines.author);
         break;
     }
-  }, [stageKey, step, lines, pos.stage, audio]);
+  }, [stageKey, step, pos.stage, audio]);
 
   const onTick = useCallback(
     (seconds: number) => {
@@ -137,27 +124,53 @@ function useFakeoutAudio(game: FakeoutDisplayView, players: PlayerInfo[], pos: R
 
 export function FakeoutDisplay({ room, game, send }: Props) {
   const now = useServerNow(100);
-  const pos = revealPosition(now - game.phaseStartedAt, game.revealStepMs, game.reveal.length);
-  const onTick = useFakeoutAudio(game, room.players, pos);
+  const pos = revealPosition(
+    now - game.phaseStartedAt,
+    game.revealStepMs,
+    game.reveal.length,
+  );
+  const onTick = useFakeoutAudio(game, pos);
   const scores = Object.fromEntries(game.scores.map((s) => [s.id, s.score]));
+  const step = game.phase === "reveal" ? game.reveal[pos.index] : undefined;
+  const lieLanded =
+    step !== undefined &&
+    !step.isTruth &&
+    (pos.stage === "verdict" || pos.stage === "author");
 
   return (
-    <div className={`fakeout fakeout--${game.phase}`}>
+    <div
+      className={`fakeout fakeout--${game.phase} ${lieLanded ? "is-shaking" : ""}`}
+    >
       <header className="fakeout__header">
         <span className="badge">{game.roundName}</span>
-        {!game.isFinal && game.phase !== "intro" && game.phase !== "gameover" && (
-          <span className="badge badge--ghost">
-            Question {game.questionNumber} of {game.questionsInRound}
-          </span>
-        )}
-        <Countdown deadline={game.deadline} onTick={onTick} />
+        {!game.isFinal &&
+          game.phase !== "intro" &&
+          game.phase !== "gameover" && (
+            <span className="badge badge--ghost">
+              Question {game.questionNumber} of {game.questionsInRound}
+            </span>
+          )}
+        <Countdown
+          deadline={game.deadline}
+          start={game.phaseStartedAt}
+          onTick={onTick}
+        />
       </header>
-      <main className="fakeout__stage" key={`${game.phase}-${game.phaseStartedAt}`}>
-        <Stage game={game} room={room} pos={pos} />
+      <main
+        className="fakeout__stage"
+        key={`${game.phase}-${game.phaseStartedAt}`}
+      >
+        <Fit>
+          <Stage game={game} room={room} pos={pos} />
+        </Fit>
       </main>
       {game.phase !== "gameover" && game.phase !== "scores" && (
         <footer className="fakeout__footer">
-          <PlayerStrip players={room.players} done={game.done} scores={scores} />
+          <PlayerStrip
+            players={room.players}
+            done={game.done}
+            scores={scores}
+          />
         </footer>
       )}
       <button
@@ -196,7 +209,9 @@ function Stage({
               Find the truth <strong>+{game.truthPoints}</strong>
             </div>
           </div>
-          {game.multiplier > 1 && <div className="starburst">×{game.multiplier}</div>}
+          {game.multiplier > 1 && (
+            <div className="starburst">×{game.multiplier}</div>
+          )}
         </div>
       );
     case "category":
@@ -207,7 +222,11 @@ function Stage({
           </h2>
           <ul className="category__list">
             {game.categories.map((c, i) => (
-              <li key={c} className="category__item pop-in" style={{ animationDelay: `${i * 90}ms` }}>
+              <li
+                key={c}
+                className="category__item pop-in"
+                style={{ animationDelay: `${i * 90}ms` }}
+              >
                 {c}
               </li>
             ))}
@@ -228,7 +247,11 @@ function Stage({
           <QuestionText question={game.question ?? ""} />
           <ul className="options">
             {game.options.map((o, i) => (
-              <li key={o.id} className="option pop-in" style={{ animationDelay: `${i * 80}ms` }}>
+              <li
+                key={o.id}
+                className="option pop-in"
+                style={{ animationDelay: `${i * 80}ms` }}
+              >
                 {o.text}
               </li>
             ))}
@@ -262,24 +285,41 @@ function Reveal({
   return (
     <div className="reveal" key={pos.index}>
       <QuestionText question={game.question ?? ""} />
-      <div className={`reveal__card pop-in ${atLeast("verdict") ? (step.isTruth ? "is-truth" : "is-lie") : ""}`}>
+      <div
+        className={`reveal__card pop-in ${atLeast("verdict") ? (step.isTruth ? "is-truth" : "is-lie") : ""}`}
+      >
         {step.text}
         {atLeast("verdict") && (
-          <div className={`stamp ${step.isTruth ? "stamp--truth" : "stamp--lie"}`}>
+          <div
+            className={`stamp ${step.isTruth ? "stamp--truth" : "stamp--lie"}`}
+          >
             {step.isTruth ? "TRUTH" : "LIE"}
           </div>
         )}
       </div>
+      {step.isTruth && atLeast("verdict") && step.pickers.length > 0 && (
+        <Confetti pieces={90} drizzle={false} />
+      )}
       <div className="reveal__row">
         {atLeast("pickers") &&
           step.pickers.map((id, i) => {
             const p = players.byId.get(id);
             return (
-              <div key={id} className="reveal__picker pop-in" style={{ animationDelay: `${i * 120}ms` }}>
+              <div
+                key={id}
+                className="reveal__picker pop-in"
+                style={{ animationDelay: `${i * 120}ms` }}
+              >
                 <Avatar
                   color={p?.color ?? 0}
                   size={84}
-                  mood={atLeast("verdict") ? (step.isTruth ? "happy" : "sad") : "shock"}
+                  mood={
+                    atLeast("verdict")
+                      ? step.isTruth
+                        ? "happy"
+                        : "sad"
+                      : "shock"
+                  }
                 />
                 <span>{players.name(id)}</span>
                 {step.isTruth && atLeast("author") && (
@@ -299,20 +339,34 @@ function Reveal({
           ) : (
             <>
               {step.authors.map((id) => (
-                <Avatar key={id} color={players.byId.get(id)?.color ?? 0} size={96} />
+                <Avatar
+                  key={id}
+                  color={players.byId.get(id)?.color ?? 0}
+                  size={96}
+                />
               ))}
-              <span className="headline">{players.names(step.authors)}'s lie</span>
+              <span className="headline">
+                {players.names(step.authors)}'s lie
+              </span>
               <span className="points-pop">+{step.points}</span>
             </>
           )}
         </div>
       )}
-      {step.likes > 0 && atLeast("author") && <div className="likes">♥ {step.likes}</div>}
+      {step.likes > 0 && atLeast("author") && (
+        <div className="likes">♥ {step.likes}</div>
+      )}
     </div>
   );
 }
 
-function Scoreboard({ game, room }: { game: FakeoutDisplayView; room: Props["room"] }) {
+function Scoreboard({
+  game,
+  room,
+}: {
+  game: FakeoutDisplayView;
+  room: Props["room"];
+}) {
   const players = usePlayers(room.players);
   const top = Math.max(1, ...game.scores.map((s) => s.score));
   return (
@@ -322,14 +376,20 @@ function Scoreboard({ game, room }: { game: FakeoutDisplayView; room: Props["roo
         {game.scores.map((s, i) => {
           const p = players.byId.get(s.id);
           return (
-            <li key={s.id} className="score-row slide-in" style={{ animationDelay: `${i * 100}ms` }}>
+            <li
+              key={s.id}
+              className="score-row slide-in"
+              style={{ animationDelay: `${i * 100}ms` }}
+            >
               <Avatar color={p?.color ?? 0} size={60} />
               <span className="score-row__name">{players.name(s.id)}</span>
               <span className="score-row__bar">
                 <span style={{ width: `${(s.score / top) * 100}%` }} />
               </span>
               <span className="score-row__score">{s.score}</span>
-              {s.delta > 0 && <span className="score-row__delta">+{s.delta}</span>}
+              {s.delta > 0 && (
+                <span className="score-row__delta">+{s.delta}</span>
+              )}
             </li>
           );
         })}
@@ -338,13 +398,21 @@ function Scoreboard({ game, room }: { game: FakeoutDisplayView; room: Props["roo
   );
 }
 
-function GameOver({ game, room }: { game: FakeoutDisplayView; room: Props["room"] }) {
+function GameOver({
+  game,
+  room,
+}: {
+  game: FakeoutDisplayView;
+  room: Props["room"];
+}) {
   const players = usePlayers(room.players);
   const winners = game.winners;
   return (
     <div className="gameover">
-      <div className="confetti" aria-hidden />
-      <h1 className="mega-title">{winners.length > 1 ? "It's a tie!" : "Winner!"}</h1>
+      <Confetti />
+      <h1 className="mega-title">
+        {winners.length > 1 ? "It's a tie!" : "Winner!"}
+      </h1>
       <div className="gameover__winners">
         {winners.map((id) => (
           <div key={id} className="winner pop-in">
@@ -354,7 +422,9 @@ function GameOver({ game, room }: { game: FakeoutDisplayView; room: Props["room"
         ))}
       </div>
       {game.mostLiked.length > 0 && (
-        <div className="award">♥ Crowd favourite: {players.names(game.mostLiked)}</div>
+        <div className="award">
+          ♥ Crowd favourite: {players.names(game.mostLiked)}
+        </div>
       )}
       <ol className="final-scores">
         {game.scores.map((s) => (

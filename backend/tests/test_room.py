@@ -88,13 +88,46 @@ def test_reconnect_keeps_seat_during_game(room: Room) -> None:
     pid = a.player_id
     room.disconnect(a)
     assert room.players[pid or ""].connected is False
-    late = join(room, "carol")
-    assert "in progress" in late.errors[0]
     back = join(room, "whatever", player_id=pid)
     assert back.player_id == pid
     assert room.players[pid or ""].connected is True
     by_name = join(room, "bob")
     assert by_name.errors == ["That name is taken"]
+
+
+def test_late_joiner_is_refused_when_nobody_dropped(room: Room) -> None:
+    a = join(room, "alice")
+    join(room, "bob")
+    room.handle(a, {"type": "startGame"})
+    late = join(room, "carol")
+    assert "in progress" in late.errors[0]
+
+
+def test_new_device_can_take_over_a_dropped_seat(room: Room) -> None:
+    a = join(room, "alice")
+    b = join(room, "bob")
+    room.handle(a, {"type": "startGame"})
+    pid = a.player_id or ""
+    room.disconnect(a)
+
+    phone = join(room, "Alice")  # typed the same name on a new device
+    offer = next(m for m in phone.sent if m["type"] == "rejoin")
+    assert offer["match"] == pid
+    assert [p["name"] for p in offer["players"]] == ["ALICE"]
+    assert phone.player_id is None
+
+    stranger = join(room, "zed")  # a different name still sees who dropped out
+    assert next(m for m in stranger.sent if m["type"] == "rejoin")["match"] is None
+
+    room.handle(phone, {"type": "hello", "role": "player", "claim": pid})
+    assert phone.player_id == pid
+    assert room.players[pid].connected is True
+    assert phone.last_state["game"] is not None
+
+    room.handle(stranger, {"type": "hello", "role": "player", "claim": pid})
+    assert stranger.errors == ["ALICE is still connected"]
+    room.handle(stranger, {"type": "hello", "role": "player", "claim": b.player_id})
+    assert stranger.errors[-1] == "BOB is still connected"
 
 
 def test_leaving_lobby_removes_player_and_moves_vip(room: Room) -> None:
@@ -134,3 +167,37 @@ def test_malformed_and_unknown(room: Room) -> None:
     room.handle(conn, {"type": "startGame"})
     room.handle(conn, {"type": "hello", "role": "spectator"})
     assert conn.errors == ["Say hello first", "Malformed message"]
+
+
+def test_game_options_set_in_lobby_reach_the_game(room: Room) -> None:
+    screen = display(room)
+    a = join(room, "alice")
+    b = join(room, "bob")
+    join(room, "cy")
+    assert screen.last_state["room"]["options"]["hotseat"] == {"spicy": False}
+    room.handle(b, {"type": "setOption", "gameId": "hotseat", "optionId": "spicy", "value": True})
+    assert b.errors == ["Only the VIP can do that"]
+    room.handle(a, {"type": "setOption", "gameId": "hotseat", "optionId": "nope", "value": True})
+    assert a.errors == ["Unknown option"]
+    room.handle(a, {"type": "setOption", "gameId": "hotseat", "optionId": "spicy", "value": True})
+    assert screen.last_state["room"]["options"]["hotseat"] == {"spicy": True}
+    room.handle(screen, {"type": "selectGame", "gameId": "hotseat"})
+    room.handle(screen, {"type": "startGame"})
+    assert room.game is not None
+    assert room.game.ctx.options == {"spicy": True}
+    assert screen.last_state["game"]["spicy"] is True
+
+
+def test_switching_games_keeps_everyone_connected(room: Room) -> None:
+    screen = display(room)
+    phones = [join(room, n) for n in ("alice", "bob", "cy")]
+    for game_id in ("zinger", "hotseat", "impostor", "fakeout"):
+        room.handle(screen, {"type": "selectGame", "gameId": game_id})
+        state = screen.last_state["room"]
+        assert state["selectedGameId"] == game_id
+        assert [p["name"] for p in state["players"]] == ["ALICE", "BOB", "CY"]
+        assert all(p["connected"] for p in state["players"])
+    room.handle(phones[1], {"type": "selectGame", "gameId": "hotseat"})
+    assert phones[1].errors == ["Only the VIP can do that"]
+    assert all(not ph.errors or ph is phones[1] for ph in phones)
+    assert all(ph.last_state["you"] == ph.player_id for ph in phones)

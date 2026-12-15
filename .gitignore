@@ -1,14 +1,31 @@
+# Dependencies and build output
 node_modules/
 frontend/dist/
 backend/.venv/
+tools/narrate/.venv/
 __pycache__/
 .mypy_cache/
 .ruff_cache/
 .pytest_cache/
-backend/data/tts_cache/
-backend/data/voices/
-backend/data/kokoro/
-sounds/*
-!sounds/README.md
-.env
 *.tsbuildinfo
+
+# Secrets and local settings: never commit
+.env
+.env.*
+!.env.sample
+*.pem
+*.key
+*.crt
+*.p12
+id_rsa*
+id_ed25519*
+.claude/settings.local.json
+
+# Logs and temporary files
+*.log
+*.tmp
+*.tmp.*
+backend/data/narration/**/*.tmp*
+
+# Local reference material, not ours to publish
+questions.md

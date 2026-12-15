@@ -29,12 +29,51 @@ class GameError(Exception):
     """Raised for invalid player input; the message is shown to the sender."""
 
 
+class GameOption(CamelModel):
+    """An on/off setting the host can flip in the lobby."""
+
+    id: str
+    label: str
+    description: str = ""
+    default: bool = False
+
+
+SPICY = "spicy"
+"""Every game's adults-only toggle. Content marked x-rated is only used when it is on."""
+
+
+def spicy_option() -> GameOption:
+    return GameOption(id=SPICY, label="18+")
+
+
+class SpicyTurns:
+    """With 18+ on, every other turn is an 18+ one (which comes first is random), so half
+    the questions are. With it off, no turn is."""
+
+    def __init__(self, on: bool, rng: random.Random) -> None:
+        self.on = on
+        self._next = on and rng.random() < 0.5
+
+    def next(self) -> bool:
+        if not self.on:
+            return False
+        turn = self._next
+        self._next = not turn
+        return turn
+
+
+def spicy_count(count: int, rng: random.Random) -> int:
+    """How many of `count` items should be 18+ to make it half (odd counts: a coin flip)."""
+    return count // 2 + (count % 2 and rng.random() < 0.5)
+
+
 class GameInfo(CamelModel):
     id: str
     title: str
     tagline: str
     min_players: int
     max_players: int
+    options: list[GameOption] = []
 
 
 @dataclass
@@ -48,8 +87,8 @@ class GameContext:
     storage: JsonDict = field(default_factory=dict)
     """Persists between games of the same type for this server run."""
     rng: random.Random = field(default_factory=random.Random)
-    prefetch_speech: Callable[[list[str]], None] = lambda _texts: None
-    """Ask the narrator to prepare lines that will be read aloud soon."""
+    options: Mapping[str, bool] = field(default_factory=dict)
+    """The game's options (GameInfo.options) as chosen in the lobby."""
 
 
 class Game(ABC):

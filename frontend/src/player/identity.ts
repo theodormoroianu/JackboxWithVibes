@@ -18,6 +18,9 @@ export function loadIdentity(storage: Storage = localStorage): Identity {
   return { playerId: null, name: "" };
 }
 
-export function saveIdentity(identity: Identity, storage: Storage = localStorage): void {
+export function saveIdentity(
+  identity: Identity,
+  storage: Storage = localStorage,
+): void {
   storage.setItem(KEY, JSON.stringify(identity));
 }

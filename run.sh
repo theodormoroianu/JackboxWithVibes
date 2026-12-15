@@ -8,4 +8,4 @@ if [[ ! -f frontend/dist/index.html || -n "$(find frontend/src frontend/index.ht
   (cd frontend && npm run build)
 fi
 cd backend
-exec uv run --extra tts python -m app.main
+exec uv run python -m app.main

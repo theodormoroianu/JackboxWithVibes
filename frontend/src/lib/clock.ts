@@ -3,7 +3,10 @@ import { useEffect, useState } from "react";
 let offset = 0;
 
 /** Remember how far the server clock is ahead of ours. */
-export function setServerOffset(serverTime: number, localNow: number = Date.now()): void {
+export function setServerOffset(
+  serverTime: number,
+  localNow: number = Date.now(),
+): void {
   offset = serverTime - localNow;
 }
 
@@ -25,7 +28,10 @@ export function useServerNow(intervalMs = 250): number {
   return now;
 }
 
-export function secondsLeft(deadline: number | null, now: number): number | null {
+export function secondsLeft(
+  deadline: number | null,
+  now: number,
+): number | null {
   if (deadline === null) return null;
   return Math.max(0, Math.ceil((deadline - now) / 1000));
 }

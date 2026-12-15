@@ -159,20 +159,6 @@ def test_chooser_rotates(harness: Harness) -> None:
     assert len(set(choosers)) == 3
 
 
-def test_offered_questions_are_prefetched_for_the_narrator(
-    scheduler: FakeScheduler, bank: QuestionBank
-) -> None:
-    h = Harness(scheduler, bank, ["a", "b"])
-    spoken: list[str] = []
-    h.game.ctx.prefetch_speech = spoken.extend
-    h.game.start()
-    h.scheduler.run_next()
-    assert len(spoken) == 5
-    assert all("blank" in s and "<BLANK>" not in s for s in spoken)
-    h.act("a", type="pickCategory", index=0)
-    assert h.game.display_view()["questionSpoken"] in spoken
-
-
 def test_two_player_game_gets_extra_house_lie(scheduler: FakeScheduler, bank: QuestionBank) -> None:
     h = Harness(scheduler, bank, ["a", "b"])
     h.game.start()

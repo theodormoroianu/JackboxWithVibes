@@ -5,3 +5,8 @@ import { afterEach } from "vitest";
 afterEach(() => {
   cleanup();
 });
+
+// jsdom has no canvas; effects that draw simply skip.
+Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
+  value: () => null,
+});

@@ -33,7 +33,12 @@ export function FakeoutController({ room, game, me, isVip, send }: Props) {
             return <Wait title="Get ready!" text="Look at the big screen." />;
           case "category":
             if (game.categories.length === 0) {
-              return <Wait title={`${chooser?.name ?? "Someone"} is choosing`} text="Hang tight…" />;
+              return (
+                <Wait
+                  title={`${chooser?.name ?? "Someone"} is choosing`}
+                  text="Hang tight…"
+                />
+              );
             }
             return (
               <div className="stack">
@@ -54,7 +59,10 @@ export function FakeoutController({ room, game, me, isVip, send }: Props) {
             );
           case "lie":
             return game.lie !== null ? (
-              <Wait title="Lie submitted!" text={`“${game.lie}”. Waiting for the others…`} />
+              <Wait
+                title="Lie submitted!"
+                text={`“${game.lie}”. Waiting for the others…`}
+              />
             ) : (
               <LieForm game={game} act={act} />
             );
@@ -65,14 +73,20 @@ export function FakeoutController({ room, game, me, isVip, send }: Props) {
             return (
               <Wait
                 title="Look at the screen!"
-                text={game.delta > 0 ? `+${game.delta} points this question` : "Will you be fooled?"}
+                text={
+                  game.delta > 0
+                    ? `+${game.delta} points this question`
+                    : "Will you be fooled?"
+                }
               >
                 <ScorePill score={game.score} rank={game.rank} />
               </Wait>
             );
           case "gameover":
             return (
-              <Wait title={game.rank === 1 ? "You win!" : `You came #${game.rank}`}>
+              <Wait
+                title={game.rank === 1 ? "You win!" : `You came #${game.rank}`}
+              >
                 <ScorePill score={game.score} rank={game.rank} />
                 {isVip && <GameOverControls send={send} />}
               </Wait>
@@ -84,7 +98,13 @@ export function FakeoutController({ room, game, me, isVip, send }: Props) {
   );
 }
 
-function LieForm({ game, act }: { game: FakeoutPlayerView; act: (a: FakeoutAction) => void }) {
+function LieForm({
+  game,
+  act,
+}: {
+  game: FakeoutPlayerView;
+  act: (a: FakeoutAction) => void;
+}) {
   const [text, setText] = useState("");
   const submit = (e: { preventDefault: () => void }) => {
     e.preventDefault();
@@ -106,7 +126,11 @@ function LieForm({ game, act }: { game: FakeoutPlayerView; act: (a: FakeoutActio
           setText(e.target.value);
         }}
       />
-      <button type="submit" className="big-button big-button--go" disabled={!text.trim()}>
+      <button
+        type="submit"
+        className="big-button big-button--go"
+        disabled={!text.trim()}
+      >
         Lie!
       </button>
       {game.suggestions.length === 0 ? (
@@ -140,7 +164,13 @@ function LieForm({ game, act }: { game: FakeoutPlayerView; act: (a: FakeoutActio
   );
 }
 
-function ChooseTruth({ game, act }: { game: FakeoutPlayerView; act: (a: FakeoutAction) => void }) {
+function ChooseTruth({
+  game,
+  act,
+}: {
+  game: FakeoutPlayerView;
+  act: (a: FakeoutAction) => void;
+}) {
   if (game.chosenOptionId === null) {
     return (
       <div className="stack">

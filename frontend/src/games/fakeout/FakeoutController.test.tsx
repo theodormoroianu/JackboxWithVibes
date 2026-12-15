@@ -6,7 +6,15 @@ import type { FakeoutPlayerView } from "./types";
 
 function setup(view: FakeoutPlayerView, isVip = false) {
   const send = vi.fn();
-  render(<FakeoutController room={room} game={view} me={players[0]!} isVip={isVip} send={send} />);
+  render(
+    <FakeoutController
+      room={room}
+      game={view}
+      me={players[0]!}
+      isVip={isVip}
+      send={send}
+    />,
+  );
   return send;
 }
 
@@ -15,13 +23,19 @@ it("submits a lie", async () => {
   expect(screen.getByLabelText("blank")).toBeInTheDocument();
   await userEvent.type(screen.getByLabelText("Your lie"), "wet dog");
   await userEvent.click(screen.getByRole("button", { name: "Lie!" }));
-  expect(send).toHaveBeenCalledWith({ type: "game", action: { type: "lie", text: "wet dog" } });
+  expect(send).toHaveBeenCalledWith({
+    type: "game",
+    action: { type: "lie", text: "wet dog" },
+  });
 });
 
 it("offers lie-for-me suggestions", async () => {
   const send = setup(playerView({ suggestions: ["hummus", "a skunk"] }));
   await userEvent.click(screen.getByRole("button", { name: "a skunk" }));
-  expect(send).toHaveBeenCalledWith({ type: "game", action: { type: "lie", text: "a skunk" } });
+  expect(send).toHaveBeenCalledWith({
+    type: "game",
+    action: { type: "lie", text: "a skunk" },
+  });
 });
 
 it("waits after submitting", () => {
@@ -30,9 +44,14 @@ it("waits after submitting", () => {
 });
 
 it("lets the chooser pick a category and others wait", async () => {
-  const send = setup(playerView({ phase: "category", categories: ["Cats", "Dogs"] }));
+  const send = setup(
+    playerView({ phase: "category", categories: ["Cats", "Dogs"] }),
+  );
   await userEvent.click(screen.getByRole("button", { name: "Dogs" }));
-  expect(send).toHaveBeenCalledWith({ type: "game", action: { type: "pickCategory", index: 1 } });
+  expect(send).toHaveBeenCalledWith({
+    type: "game",
+    action: { type: "pickCategory", index: 1 },
+  });
 });
 
 it("shows who is choosing to everyone else", () => {
@@ -47,7 +66,10 @@ it("chooses an answer", async () => {
   ];
   const send = setup(playerView({ phase: "choose", options }));
   await userEvent.click(screen.getByRole("button", { name: "pizza" }));
-  expect(send).toHaveBeenCalledWith({ type: "game", action: { type: "choose", optionId: "o1" } });
+  expect(send).toHaveBeenCalledWith({
+    type: "game",
+    action: { type: "choose", optionId: "o1" },
+  });
 });
 
 it("toggles likes after choosing", async () => {
@@ -55,14 +77,27 @@ it("toggles likes after choosing", async () => {
     { id: "o0", text: "cat urine" },
     { id: "o1", text: "pizza" },
   ];
-  const send = setup(playerView({ phase: "choose", options, chosenOptionId: "o1", liked: ["o0"] }));
+  const send = setup(
+    playerView({
+      phase: "choose",
+      options,
+      chosenOptionId: "o1",
+      liked: ["o0"],
+    }),
+  );
   expect(screen.queryByText("pizza")).not.toBeInTheDocument();
   await userEvent.click(screen.getByRole("button", { pressed: true }));
-  expect(send).toHaveBeenCalledWith({ type: "game", action: { type: "like", optionId: "o0" } });
+  expect(send).toHaveBeenCalledWith({
+    type: "game",
+    action: { type: "like", optionId: "o0" },
+  });
 });
 
 it("gives the VIP replay controls at game over", async () => {
-  const send = setup(playerView({ phase: "gameover", rank: 1, score: 4000 }), true);
+  const send = setup(
+    playerView({ phase: "gameover", rank: 1, score: 4000 }),
+    true,
+  );
   expect(screen.getByText("You win!")).toBeInTheDocument();
   await userEvent.click(screen.getByRole("button", { name: "Back to menu" }));
   expect(send).toHaveBeenCalledWith({ type: "backToLobby" });

@@ -13,7 +13,7 @@ from app.games.zinger.game import (
     Timings,
     ZingerGame,
     load_prompts,
-    spoken_vote_line,
+    spoken_prompt,
 )
 from app.scheduler import FakeScheduler
 
@@ -27,14 +27,12 @@ BANK = PromptBank(
 class Z:
     def __init__(self, players: list[str]) -> None:
         self.scheduler = FakeScheduler()
-        self.spoken: list[str] = []
         ctx = GameContext(
             scheduler=self.scheduler,
             player_ids=players,
             names={p: p.upper() for p in players},
             notify=lambda: None,
             rng=random.Random(7),
-            prefetch_speech=self.spoken.extend,
         )
         self.game = ZingerGame(ctx, bank=BANK, timings=Timings())
         self.game.start()
@@ -74,6 +72,22 @@ def test_prompt_file_loads() -> None:
     assert all("{player}" in p for p in bank.personal)
 
 
+def test_prompts_may_be_objects_with_an_x_rated_flag(tmp_path: Any) -> None:
+    path = tmp_path / "zinger.json"
+    path.write_text(
+        '{"normal": ["Plain", {"text": "Spicy", "x-rated": true}], "final": [{"text": "Last"}]}',
+        encoding="utf-8",
+    )
+    bank = load_prompts(path)
+    assert bank.normal == ("Plain",)
+    assert bank.spicy_normal == ("Spicy",)
+    assert bank.final == ("Last",)
+
+
+def test_blanks_are_spoken_as_blank() -> None:
+    assert spoken_prompt("The worst _____ ever") == "The worst blank ever"
+
+
 def test_each_player_gets_two_prompts_each_prompt_two_players(z: Z) -> None:
     assert len(z.game.matchups) == 3
     for p in "abc":
@@ -98,7 +112,6 @@ def test_answers_validated(z: Z) -> None:
 def test_duel_voting_and_sweep(z: Z) -> None:
     z.answer_all()
     assert z.game.phase is Phase.VOTE
-    assert len(z.spoken) == 3  # vote lines prefetched for the narrator
     m = z.game.matchups[0]
     voter = next(p for p in "abc" if p not in m.players)
     authors = z.game.player_view(m.players[0])
@@ -174,8 +187,3 @@ def test_sweep_bonus_with_two_voters() -> None:
     assert m.sweep
     assert m.points[m.order[0]] == 1000 + 100 + 250
     assert m.points[m.order[1]] == 0
-
-
-def test_spoken_vote_line() -> None:
-    assert spoken_vote_line("P", ["x", "y"]) == "P. x... or... y?"
-    assert spoken_vote_line("P", ["x", "y", "z"]) == "P. x ... y ... z"

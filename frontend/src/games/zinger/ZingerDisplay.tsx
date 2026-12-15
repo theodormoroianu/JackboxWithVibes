@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useAudio } from "../../audio/hooks";
 import { Avatar } from "../../components/Avatar";
+import { Confetti } from "../../components/Confetti";
 import { Countdown } from "../../components/Countdown";
+import { Fit } from "../../components/Fit";
 import { PlayerStrip } from "../../components/PlayerStrip";
+import { Scoreboard, WinnerScreen } from "../../components/Scoreboard";
 import { listNames } from "../../lib/text";
 import type { PlayerInfo } from "../../protocol";
 import type { DisplayProps } from "../types";
-import { pick, stockZingerLines, zingerLines } from "./host";
+import { introKey, resultKey } from "./host";
 import type { ZingerDisplayView } from "./types";
 
 type Props = DisplayProps<ZingerDisplayView>;
@@ -19,72 +22,62 @@ function usePlayers(players: PlayerInfo[]) {
   }, [players]);
 }
 
-function resultLine(game: ZingerDisplayView, names: (ids: string[]) => string): string {
-  const winners = game.winners;
-  if (game.forfeit) return zingerLines.forfeit(names(winners));
-  if (winners.length === 0) return pick(zingerLines.noVotes);
-  if (winners.length > 1 && !game.isFinal) return pick(zingerLines.tie);
-  if (game.sweep) return zingerLines.sweep(names(winners));
-  return pick(zingerLines.winner(names(winners)));
-}
-
-function useZingerAudio(game: ZingerDisplayView, players: PlayerInfo[]) {
+function useZingerAudio(game: ZingerDisplayView) {
   const audio = useAudio();
-  const { names } = usePlayers(players);
   const key = `${game.phase}:${game.phaseStartedAt}`;
   const lastKey = useRef("");
   const lastDone = useRef(0);
-  const playerNames = useMemo(() => players.map((p) => p.name).join("|"), [players]);
-
-  useEffect(() => {
-    audio.prefetch(stockZingerLines(playerNames.split("|")), true);
-  }, [audio, playerNames]);
 
   useEffect(() => {
     if (key === lastKey.current) return;
     lastKey.current = key;
     lastDone.current = 0;
+    const host = (line: string) => audio.host("zinger", line);
     switch (game.phase) {
       case "intro":
         audio.music(null);
         audio.sfx("round_intro");
-        void audio.say(
-          game.isFinal
-            ? pick(zingerLines.final)
-            : pick(zingerLines.round(game.roundName, game.multiplier)),
-        );
+        void host(introKey(game.isFinal, game.multiplier));
         break;
       case "answer":
         audio.music("think_music");
         audio.sfx("question");
-        void audio.say(pick(zingerLines.answer));
+        void host("answer");
         break;
       case "vote":
         audio.music("reveal_music");
         audio.sfx("reveal");
-        if (game.voteLine) void audio.say(game.voteLine);
+        void (
+          game.promptSpoken ? audio.say(game.promptSpoken) : Promise.resolve()
+        ).then(() => {
+          // Skip the call to vote if the show has moved on meanwhile.
+          if (lastKey.current === key) void host("vote");
+        });
         break;
       case "result":
         audio.sfx(game.winners.length ? "truth" : "fooled");
-        void audio.say(resultLine(game, names));
+        if (game.sweep) audio.sfx("applause");
+        void host(resultKey(game));
         break;
       case "scores":
         audio.music("results_music");
         audio.sfx("scores");
-        void audio.say(pick(zingerLines.scores));
+        void host("scores");
         break;
       case "gameover":
         audio.music("results_music");
         audio.sfx("winner");
-        void audio.say(zingerLines.gameWinner(names(game.gameWinners)));
+        audio.sfx("applause");
+        void host("winner_game");
         break;
     }
-  }, [key, game, audio, names]);
+  }, [key, game, audio]);
 
   useEffect(() => {
-    if (game.done.length > lastDone.current) audio.sfx("submit");
+    if (game.done.length > lastDone.current)
+      audio.sfx(game.phase === "vote" ? "vote" : "submit");
     lastDone.current = game.done.length;
-  }, [game.done.length, audio]);
+  }, [game.done.length, game.phase, audio]);
 
   return useCallback(
     (seconds: number) => {
@@ -95,7 +88,7 @@ function useZingerAudio(game: ZingerDisplayView, players: PlayerInfo[]) {
 }
 
 export function ZingerDisplay({ room, game, send }: Props) {
-  const onTick = useZingerAudio(game, room.players);
+  const onTick = useZingerAudio(game);
   const scores = Object.fromEntries(game.scores.map((s) => [s.id, s.score]));
   const inMatchups = game.phase === "vote" || game.phase === "result";
   return (
@@ -107,14 +100,27 @@ export function ZingerDisplay({ room, game, send }: Props) {
             Matchup {game.matchupNumber} of {game.matchupCount}
           </span>
         )}
-        <Countdown deadline={game.deadline} onTick={onTick} />
+        <Countdown
+          deadline={game.deadline}
+          start={game.phaseStartedAt}
+          onTick={onTick}
+        />
       </header>
-      <main className="fakeout__stage" key={`${game.phase}-${game.phaseStartedAt}`}>
-        <Stage game={game} room={room} />
+      <main
+        className="fakeout__stage"
+        key={`${game.phase}-${game.phaseStartedAt}`}
+      >
+        <Fit>
+          <Stage game={game} room={room} />
+        </Fit>
       </main>
       {(game.phase === "answer" || game.phase === "vote") && (
         <footer className="fakeout__footer">
-          <PlayerStrip players={room.players} done={game.done} scores={scores} />
+          <PlayerStrip
+            players={room.players}
+            done={game.done}
+            scores={scores}
+          />
         </footer>
       )}
       <button
@@ -130,7 +136,13 @@ export function ZingerDisplay({ room, game, send }: Props) {
   );
 }
 
-function Stage({ game, room }: { game: ZingerDisplayView; room: Props["room"] }) {
+function Stage({
+  game,
+  room,
+}: {
+  game: ZingerDisplayView;
+  room: Props["room"];
+}) {
   const players = usePlayers(room.players);
   switch (game.phase) {
     case "intro":
@@ -139,19 +151,25 @@ function Stage({ game, room }: { game: ZingerDisplayView; room: Props["room"] })
           <h1 className="mega-title">{game.roundName}</h1>
           <div className="intro__rules">
             <div className="rule-card tilt-left">
-              {game.isFinal ? "Everyone answers the same prompt" : "Answer two prompts"}
+              {game.isFinal
+                ? "Everyone answers the same prompt"
+                : "Answer two prompts"}
             </div>
             <div className="rule-card tilt-right">
               Win the vote <strong>+{1000 * game.multiplier}</strong>
             </div>
           </div>
-          {game.multiplier > 1 && <div className="starburst">×{game.multiplier}</div>}
+          {game.multiplier > 1 && (
+            <div className="starburst">×{game.multiplier}</div>
+          )}
         </div>
       );
     case "answer":
       return (
         <div className="question-screen">
-          <h2 className="mega-title mega-title--small">Answer on your phones!</h2>
+          <h2 className="mega-title mega-title--small">
+            Answer on your phones!
+          </h2>
           <p className="hint">Funny beats correct. Every time.</p>
         </div>
       );
@@ -187,9 +205,15 @@ function Stage({ game, room }: { game: ZingerDisplayView; room: Props["room"] })
                   className={`option versus__card pop-in ${won ? "is-winner" : "is-loser"}`}
                   style={{ animationDelay: `${i * 150}ms` }}
                 >
-                  <span className="versus__text">{r.text ?? "(no answer)"}</span>
+                  <span className="versus__text">
+                    {r.text ?? "(no answer)"}
+                  </span>
                   <span className="versus__author">
-                    <Avatar color={p?.color ?? 0} size={56} mood={won ? "happy" : "sad"} />
+                    <Avatar
+                      color={p?.color ?? 0}
+                      size={56}
+                      mood={won ? "happy" : "sad"}
+                    />
                     {players.name(r.author)}
                     <span className="points-pop">+{r.points}</span>
                   </span>
@@ -207,57 +231,21 @@ function Stage({ game, room }: { game: ZingerDisplayView; room: Props["room"] })
               );
             })}
           </ul>
-          {game.sweep && <div className="starburst starburst--wide">SWEEP!</div>}
+          {game.sweep && (
+            <div className="starburst starburst--wide">SWEEP!</div>
+          )}
+          {game.sweep && <Confetti pieces={120} drizzle={false} />}
         </div>
       );
     case "scores":
-      return (
-        <div className="scoreboard">
-          <h2 className="mega-title mega-title--small">Scores</h2>
-          <ol className="scoreboard__list">
-            {game.scores.map((s, i) => {
-              const top = Math.max(1, ...game.scores.map((x) => x.score));
-              return (
-                <li
-                  key={s.id}
-                  className="score-row slide-in"
-                  style={{ animationDelay: `${i * 100}ms` }}
-                >
-                  <Avatar color={players.byId.get(s.id)?.color ?? 0} size={60} />
-                  <span className="score-row__name">{players.name(s.id)}</span>
-                  <span className="score-row__bar">
-                    <span style={{ width: `${(s.score / top) * 100}%` }} />
-                  </span>
-                  <span className="score-row__score">{s.score}</span>
-                  {s.delta > 0 && <span className="score-row__delta">+{s.delta}</span>}
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-      );
+      return <Scoreboard scores={game.scores} players={room.players} />;
     case "gameover":
       return (
-        <div className="gameover">
-          <div className="confetti" aria-hidden />
-          <h1 className="mega-title">{game.gameWinners.length > 1 ? "It's a tie!" : "Winner!"}</h1>
-          <div className="gameover__winners">
-            {game.gameWinners.map((id) => (
-              <div key={id} className="winner pop-in">
-                <Avatar color={players.byId.get(id)?.color ?? 0} size={180} />
-                <span className="winner__name">{players.name(id)}</span>
-              </div>
-            ))}
-          </div>
-          <ol className="final-scores">
-            {game.scores.map((s) => (
-              <li key={s.id}>
-                {players.name(s.id)} <strong>{s.score}</strong>
-              </li>
-            ))}
-          </ol>
-          <p className="hint">The VIP can play again or pick another game.</p>
-        </div>
+        <WinnerScreen
+          winners={game.gameWinners}
+          scores={game.scores}
+          players={room.players}
+        />
       );
   }
 }

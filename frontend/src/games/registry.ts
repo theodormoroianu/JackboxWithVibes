@@ -1,4 +1,7 @@
 import { fakeout } from "./fakeout";
+import { hotseat } from "./hotseat";
+import { impostor } from "./impostor";
+import { sketchy } from "./sketchy";
 import { zinger } from "./zinger";
 import type { GameModule } from "./types";
 
@@ -6,4 +9,7 @@ import type { GameModule } from "./types";
 export const GAME_MODULES: Record<string, GameModule | undefined> = {
   fakeout,
   zinger,
+  hotseat,
+  impostor,
+  sketchy,
 };

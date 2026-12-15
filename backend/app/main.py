@@ -13,18 +13,18 @@ from typing import Any
 from fastapi import FastAPI, HTTPException, Query, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
 
+from app import narration
 from app.env import load_env
 from app.room import Role, Room
 from app.scheduler import AsyncioScheduler
-from app.tts import PRIORITY_LATER, PRIORITY_SOON, Narrator, create_engine
 
 log = logging.getLogger("partybox")
 
 ROOT = Path(__file__).resolve().parents[2]
 DIST = ROOT / "frontend" / "dist"
 SOUNDS = ROOT / "sounds"
+ART = ROOT / "art"
 SOUND_EXTENSIONS = {".mp3", ".ogg", ".wav", ".m4a", ".webm", ".flac"}
 
 load_env(ROOT / ".env")
@@ -44,6 +44,9 @@ def public_url() -> str:
     return f"http://{lan_ip()}:{port}/"
 
 
+PING_SECONDS = 5
+
+
 class WsConnection:
     def __init__(self, ws: WebSocket) -> None:
         self.ws = ws
@@ -55,9 +58,21 @@ class WsConnection:
         self.queue.put_nowait(message)
 
     async def pump(self) -> None:
+        try:
+            while True:
+                message = await self.queue.get()
+                await self.ws.send_json(message)
+        except Exception:
+            # Without this, a phone could keep a socket that never gets updates again.
+            # Closing it makes the phone reconnect and receive the current state.
+            with contextlib.suppress(Exception):
+                await self.ws.close()
+
+    async def keepalive(self) -> None:
+        """Lets phones notice a silently dead connection (they reconnect when pings stop)."""
         while True:
-            message = await self.queue.get()
-            await self.ws.send_json(message)
+            await asyncio.sleep(PING_SECONDS)
+            self.send({"type": "ping"})
 
 
 class Broadcaster:
@@ -79,24 +94,8 @@ class Broadcaster:
             self.room.broadcast()
 
 
-class LazyNarrator:
-    """Loads the (slow to start) voice model on first use."""
-
-    def __init__(self) -> None:
-        self._narrator: Narrator | None = None
-
-    def get(self) -> Narrator:
-        if self._narrator is None:
-            self._narrator = Narrator(create_engine())
-        return self._narrator
-
-    def prefetch(self, texts: list[str]) -> None:
-        self.get().prefetch(texts, PRIORITY_SOON)
-
-
-narrator = LazyNarrator()
 broadcaster = Broadcaster()
-room = Room(AsyncioScheduler(), join_url=public_url(), notify=broadcaster, speech=narrator.prefetch)
+room = Room(AsyncioScheduler(), join_url=public_url(), notify=broadcaster)
 broadcaster.room = room
 
 app = FastAPI(title="Party Box")
@@ -108,6 +107,7 @@ async def websocket_endpoint(ws: WebSocket) -> None:
     conn = WsConnection(ws)
     room.connect(conn)
     pump = asyncio.create_task(conn.pump())
+    keepalive = asyncio.create_task(conn.keepalive())
     try:
         while True:
             data = await ws.receive_json()
@@ -117,6 +117,7 @@ async def websocket_endpoint(ws: WebSocket) -> None:
         pass
     finally:
         pump.cancel()
+        keepalive.cancel()
         room.disconnect(conn)
 
 
@@ -125,36 +126,18 @@ async def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@app.get("/api/tts/status")
-async def tts_status() -> dict[str, Any]:
-    n = await asyncio.to_thread(narrator.get)
-    return {"available": n.available, "voice": n.voice_name}
+@app.get("/api/narration")
+async def narration_line(text: str = Query(min_length=1, max_length=1000)) -> FileResponse:
+    """The pre-recorded host voice for a line; 404 if it hasn't been recorded."""
+    path = narration.recording(text)
+    if path is None:
+        raise HTTPException(status_code=404, detail="Not recorded")
+    return FileResponse(path, media_type="audio/wav", headers={"Cache-Control": "max-age=86400"})
 
 
-@app.get("/api/tts")
-async def tts(text: str = Query(min_length=1, max_length=600)) -> FileResponse:
-    n = await asyncio.to_thread(narrator.get)
-    job = n.request(text)
-    if job is None:
-        raise HTTPException(status_code=503, detail="Narrator voice not installed")
-    try:
-        path = await asyncio.wrap_future(job)
-    except Exception as err:
-        raise HTTPException(status_code=500, detail="Speech synthesis failed") from err
-    return FileResponse(path, media_type=n.media_type, headers={"Cache-Control": "max-age=86400"})
-
-
-class PrefetchRequest(BaseModel):
-    texts: list[str] = Field(max_length=200)
-    later: bool = False
-
-
-@app.post("/api/tts/prefetch")
-async def tts_prefetch(body: PrefetchRequest) -> dict[str, int]:
-    """Warm the cache for lines that will be spoken soon."""
-    n = await asyncio.to_thread(narrator.get)
-    n.prefetch(body.texts, PRIORITY_LATER if body.later else PRIORITY_SOON)
-    return {"queued": len(body.texts)}
+@app.get("/api/host-lines")
+async def host_lines() -> dict[str, dict[str, list[str]]]:
+    return narration.host_lines()
 
 
 @app.get("/api/sounds")
@@ -170,6 +153,8 @@ async def sounds() -> JSONResponse:
 
 SOUNDS.mkdir(exist_ok=True)
 app.mount("/sounds", StaticFiles(directory=SOUNDS), name="sounds")
+ART.mkdir(exist_ok=True)
+app.mount("/art", StaticFiles(directory=ART), name="art")
 
 if (DIST / "assets").is_dir():
     app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")

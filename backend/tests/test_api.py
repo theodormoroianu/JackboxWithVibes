@@ -3,11 +3,12 @@ from fastapi.testclient import TestClient
 from app.main import app
 
 
-def test_health_and_tts_status() -> None:
+def test_health_and_narration() -> None:
     client = TestClient(app)
     assert client.get("/api/health").json() == {"status": "ok"}
-    status = client.get("/api/tts/status").json()
-    assert set(status) == {"available", "voice"}
+    lines = client.get("/api/host-lines").json()
+    assert {"fakeout", "zinger"} <= set(lines)
+    assert client.get("/api/narration", params={"text": "never recorded xyz"}).status_code == 404
     assert isinstance(client.get("/api/sounds").json(), dict)
 
 

@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { Avatar } from "../components/Avatar";
 import { Backdrop } from "../components/Backdrop";
+import { Fit } from "../components/Fit";
+import { GameOptions } from "../components/GameOptions";
 import { GAME_MODULES } from "../games/registry";
 import { useRoom } from "../net/useRoom";
-import type { ClientMessage, RoomView, Send } from "../protocol";
+import type { ClientMessage, RejoinMessage, RoomView, Send } from "../protocol";
 import { loadIdentity, saveIdentity } from "./identity";
 import { JoinForm } from "./JoinForm";
 
@@ -14,7 +16,16 @@ export function PlayerApp() {
     const { name, playerId } = loadIdentity();
     return name ? { type: "hello", role: "player", name, playerId } : null;
   }, []);
-  const { state, connected, error, kicked, send, clearError } = useRoom(hello);
+  const {
+    state,
+    connected,
+    error,
+    kicked,
+    rejoin,
+    send,
+    clearError,
+    dismissRejoin,
+  } = useRoom(hello);
   const you = kicked ? null : (state?.you ?? null);
 
   useEffect(() => {
@@ -26,17 +37,33 @@ export function PlayerApp() {
     send({ type: "hello", role: "player", name, playerId: null });
   };
 
+  const claim = (playerId: string) => {
+    send({ type: "hello", role: "player", claim: playerId });
+  };
+
   const room = state?.room;
   const me = room?.players.find((p) => p.id === you);
   const game = state?.game ?? null;
   const module = game ? GAME_MODULES[game.gameId] : undefined;
 
   let body;
-  if (!me || !room) {
-    body = <JoinForm initialName={initialName} onJoin={join} disabled={!connected} />;
+  if (rejoin && !me) {
+    body = (
+      <RejoinPrompt offer={rejoin} onClaim={claim} onCancel={dismissRejoin} />
+    );
+  } else if (!me || !room) {
+    body = (
+      <JoinForm initialName={initialName} onJoin={join} disabled={!connected} />
+    );
   } else if (game && module) {
     body = (
-      <module.Controller room={room} game={game} me={me} isVip={room.vipId === me.id} send={send} />
+      <module.Controller
+        room={room}
+        game={game}
+        me={me}
+        isVip={room.vipId === me.id}
+        send={send}
+      />
     );
   } else {
     body = <PlayerLobby room={room} meId={me.id} send={send} />;
@@ -46,30 +73,43 @@ export function PlayerApp() {
     <Backdrop tone={me ? `p${me.color}` : "purple"}>
       <div className="phone">
         {!connected && <div className="banner">Reconnecting…</div>}
-        {kicked && !me && <div className="banner">You were removed from the room.</div>}
+        {kicked && !me && (
+          <div className="banner">You were removed from the room.</div>
+        )}
         {error && (
           <button type="button" className="toast" onClick={clearError}>
             {error}
           </button>
         )}
-        {body}
+        <Fit className="fit--phone">{body}</Fit>
       </div>
     </Backdrop>
   );
 }
 
-function PlayerLobby({ room, meId, send }: { room: RoomView; meId: string; send: Send }) {
+function PlayerLobby({
+  room,
+  meId,
+  send,
+}: {
+  room: RoomView;
+  meId: string;
+  send: Send;
+}) {
   const me = room.players.find((p) => p.id === meId);
   const isVip = room.vipId === meId;
   const selected = room.games.find((g) => g.id === room.selectedGameId);
-  const enough = selected !== undefined && room.players.length >= selected.minPlayers;
+  const enough =
+    selected !== undefined && room.players.length >= selected.minPlayers;
   return (
     <div className="stack pop-in">
       {me && <Avatar color={me.color} size={140} label={me.name} />}
       <h2 className="controller__title">{me?.name}</h2>
       {isVip ? (
         <>
-          <p className="hint">You're the VIP! Pick a game and start when everyone's in.</p>
+          <p className="hint">
+            You're the VIP! Pick a game and start when everyone's in.
+          </p>
           <select
             className="text-input"
             aria-label="Game"
@@ -84,6 +124,7 @@ function PlayerLobby({ room, meId, send }: { room: RoomView; meId: string; send:
               </option>
             ))}
           </select>
+          <GameOptions room={room} send={send} />
           <button
             type="button"
             className="big-button big-button--go"
@@ -92,13 +133,76 @@ function PlayerLobby({ room, meId, send }: { room: RoomView; meId: string; send:
               send({ type: "startGame" });
             }}
           >
-            {enough ? "Everybody's in" : `Need ${selected?.minPlayers ?? 2} players`}
+            {enough
+              ? "Everybody's in"
+              : `Need ${selected?.minPlayers ?? 2} players`}
           </button>
         </>
       ) : (
-        <p className="hint">Waiting for the VIP to start {selected?.title ?? "the game"}…</p>
+        <p className="hint">
+          Waiting for the VIP to start {selected?.title ?? "the game"}…
+        </p>
       )}
       <p className="hint">{room.players.length} player(s) in the room</p>
+    </div>
+  );
+}
+
+/** Shown when joining mid-game from a new device while some players' phones are gone. */
+export function RejoinPrompt({
+  offer,
+  onClaim,
+  onCancel,
+}: {
+  offer: RejoinMessage;
+  onClaim: (playerId: string) => void;
+  onCancel: () => void;
+}) {
+  const match = offer.players.find((p) => p.id === offer.match);
+  const others = offer.players.filter((p) => p !== match);
+  return (
+    <div className="join-form stack pop-in">
+      <h1 className="controller__title">A game is in progress</h1>
+      {match ? (
+        <>
+          <p className="hint">
+            {match.name} lost their connection. Is that you?
+          </p>
+          <button
+            type="button"
+            className="big-button big-button--go"
+            onClick={() => {
+              onClaim(match.id);
+            }}
+          >
+            Yes, I'm {match.name}
+          </button>
+        </>
+      ) : (
+        <p className="hint">
+          These players lost their connection. Are you one of them?
+        </p>
+      )}
+      {others.length > 0 && (
+        <div className="rejoin-list">
+          {others.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              className="rejoin-list__item"
+              onClick={() => {
+                onClaim(p.id);
+              }}
+            >
+              <Avatar color={p.color} size={36} label="" />
+              <span>{p.name}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      <button type="button" className="big-button" onClick={onCancel}>
+        {match ? "No, go back" : "None of these"}
+      </button>
     </div>
   );
 }

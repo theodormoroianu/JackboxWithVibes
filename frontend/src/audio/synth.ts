@@ -18,10 +18,17 @@ export const SFX_SLOTS = [
   "scores",
   "winner",
   "like",
+  "vote",
+  "applause",
 ] as const;
 export type SfxSlot = (typeof SFX_SLOTS)[number];
 
-export const MUSIC_SLOTS = ["lobby_music", "think_music", "reveal_music", "results_music"] as const;
+export const MUSIC_SLOTS = [
+  "lobby_music",
+  "think_music",
+  "reveal_music",
+  "results_music",
+] as const;
 export type MusicSlot = (typeof MUSIC_SLOTS)[number];
 
 export const midiToHz = (note: number): number => 440 * 2 ** ((note - 69) / 12);
@@ -41,14 +48,28 @@ export class Synth {
     readonly out: AudioNode,
   ) {}
 
-  tone(freq: number, start: number, duration: number, opts: ToneOptions = {}): void {
-    const { type = "sine", gain = 0.3, attack = 0.005, release = 0.08, detune = 0 } = opts;
+  tone(
+    freq: number,
+    start: number,
+    duration: number,
+    opts: ToneOptions = {},
+  ): void {
+    const {
+      type = "sine",
+      gain = 0.3,
+      attack = 0.005,
+      release = 0.08,
+      detune = 0,
+    } = opts;
     const osc = this.ctx.createOscillator();
     const amp = this.ctx.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, start);
     if (opts.slideTo !== undefined) {
-      osc.frequency.exponentialRampToValueAtTime(opts.slideTo, start + duration);
+      osc.frequency.exponentialRampToValueAtTime(
+        opts.slideTo,
+        start + duration,
+      );
     }
     osc.detune.value = detune;
     amp.gain.setValueAtTime(0, start);
@@ -63,21 +84,29 @@ export class Synth {
   keys(note: number, start: number, duration: number, gain = 0.08): void {
     const f = midiToHz(note);
     this.tone(f, start, duration, { gain, release: 0.4 });
-    this.tone(f * 2, start, duration * 0.6, { gain: gain * 0.25, release: 0.3 });
+    this.tone(f * 2, start, duration * 0.6, {
+      gain: gain * 0.25,
+      release: 0.3,
+    });
     this.tone(f * 3.5, start, 0.08, { gain: gain * 0.15, release: 0.1 });
   }
 
   bass(note: number, start: number, duration: number, gain = 0.22): void {
     const f = midiToHz(note);
     this.tone(f, start, duration, { type: "triangle", gain, release: 0.06 });
-    this.tone(f * 2, start, 0.05, { type: "sine", gain: gain * 0.3, release: 0.05 });
+    this.tone(f * 2, start, 0.05, {
+      type: "sine",
+      gain: gain * 0.3,
+      release: 0.05,
+    });
   }
 
   noise(start: number, duration: number, gain = 0.05, highpass = 6000): void {
     const length = Math.max(1, Math.floor(this.ctx.sampleRate * duration));
     const buffer = this.ctx.createBuffer(1, length, this.ctx.sampleRate);
     const data = buffer.getChannelData(0);
-    for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / length);
+    for (let i = 0; i < length; i++)
+      data[i] = (Math.random() * 2 - 1) * (1 - i / length);
     const src = this.ctx.createBufferSource();
     src.buffer = buffer;
     const filter = this.ctx.createBiquadFilter();
@@ -89,7 +118,12 @@ export class Synth {
     src.start(start);
   }
 
-  arpeggio(notes: number[], start: number, step: number, opts: ToneOptions = {}): void {
+  arpeggio(
+    notes: number[],
+    start: number,
+    step: number,
+    opts: ToneOptions = {},
+  ): void {
     notes.forEach((n, i) => {
       this.tone(midiToHz(n), start + i * step, step * 1.6, opts);
     });
@@ -106,18 +140,33 @@ export function playSynthSfx(s: Synth, slot: SfxSlot): void {
     case "round_intro":
       s.noise(t, 0.6, 0.06, 2000);
       [60, 64, 67, 72].forEach((n, i) => {
-        s.tone(midiToHz(n), t + i * 0.12, 0.5, { type: "sawtooth", gain: 0.05 });
+        s.tone(midiToHz(n), t + i * 0.12, 0.5, {
+          type: "sawtooth",
+          gain: 0.05,
+        });
       });
-      s.tone(midiToHz(84), t + 0.5, 0.9, { type: "square", gain: 0.06, release: 0.5 });
+      s.tone(midiToHz(84), t + 0.5, 0.9, {
+        type: "square",
+        gain: 0.06,
+        release: 0.5,
+      });
       [72, 76, 79].forEach((n) => {
-        s.tone(midiToHz(n), t + 0.5, 0.9, { type: "sawtooth", gain: 0.04, release: 0.5 });
+        s.tone(midiToHz(n), t + 0.5, 0.9, {
+          type: "sawtooth",
+          gain: 0.04,
+          release: 0.5,
+        });
       });
       break;
     case "category":
       s.arpeggio([67, 71, 74], t, 0.07, { type: "triangle", gain: 0.12 });
       break;
     case "question":
-      s.tone(midiToHz(55), t, 0.25, { type: "sawtooth", gain: 0.06, slideTo: midiToHz(67) });
+      s.tone(midiToHz(55), t, 0.25, {
+        type: "sawtooth",
+        gain: 0.06,
+        slideTo: midiToHz(67),
+      });
       s.keys(79, t + 0.22, 0.5, 0.12);
       break;
     case "submit":
@@ -139,7 +188,10 @@ export function playSynthSfx(s: Synth, slot: SfxSlot): void {
     case "fooled":
       // Sad slide-trombone "wah wah wahhh".
       [67, 66, 65].forEach((n, i) => {
-        s.tone(midiToHz(n - 12), t + i * 0.32, 0.28, { type: "sawtooth", gain: 0.08 });
+        s.tone(midiToHz(n - 12), t + i * 0.32, 0.28, {
+          type: "sawtooth",
+          gain: 0.08,
+        });
       });
       s.tone(midiToHz(52), t + 0.96, 0.8, {
         type: "sawtooth",
@@ -151,10 +203,17 @@ export function playSynthSfx(s: Synth, slot: SfxSlot): void {
     case "truth":
       s.noise(t, 0.5, 0.05, 5000);
       [72, 76, 79, 84, 88].forEach((n, i) => {
-        s.tone(midiToHz(n), t + i * 0.08, 0.9 - i * 0.08, { type: "triangle", gain: 0.09 });
+        s.tone(midiToHz(n), t + i * 0.08, 0.9 - i * 0.08, {
+          type: "triangle",
+          gain: 0.09,
+        });
       });
       [60, 64, 67].forEach((n) => {
-        s.tone(midiToHz(n), t + 0.4, 0.9, { type: "sawtooth", gain: 0.035, release: 0.6 });
+        s.tone(midiToHz(n), t + 0.4, 0.9, {
+          type: "sawtooth",
+          gain: 0.035,
+          release: 0.6,
+        });
       });
       break;
     case "points":
@@ -162,7 +221,8 @@ export function playSynthSfx(s: Synth, slot: SfxSlot): void {
       s.tone(1319, t + 0.08, 0.25, { type: "square", gain: 0.05 });
       break;
     case "scores":
-      for (let i = 0; i < 16; i++) s.noise(t + i * 0.05, 0.05, 0.04 + i * 0.003, 800);
+      for (let i = 0; i < 16; i++)
+        s.noise(t + i * 0.05, 0.05, 0.04 + i * 0.003, 800);
       s.tone(midiToHz(48), t + 0.8, 0.5, { type: "triangle", gain: 0.2 });
       s.keys(72, t + 0.8, 0.6, 0.1);
       s.keys(76, t + 0.8, 0.6, 0.1);
@@ -184,6 +244,14 @@ export function playSynthSfx(s: Synth, slot: SfxSlot): void {
       s.noise(t + 1.6, 1.2, 0.05, 3000);
       break;
     }
+    case "vote":
+      s.tone(660, t, 0.05, { type: "triangle", gain: 0.12 });
+      s.tone(990, t + 0.05, 0.08, { type: "triangle", gain: 0.1 });
+      break;
+    case "applause":
+      for (let i = 0; i < 40; i++)
+        s.noise(t + Math.random() * 2.5, 0.04, 0.05, 2500);
+      break;
     case "like":
       s.tone(1046, t, 0.08, { type: "sine", gain: 0.1, slideTo: 1568 });
       break;

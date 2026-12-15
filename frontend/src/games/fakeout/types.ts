@@ -1,13 +1,7 @@
 import type { GameViewBase } from "../../protocol";
 
 export type FakeoutPhase =
-  | "intro"
-  | "category"
-  | "lie"
-  | "choose"
-  | "reveal"
-  | "scores"
-  | "gameover";
+  "intro" | "category" | "lie" | "choose" | "reveal" | "scores" | "gameover";
 
 export interface OptionView {
   id: string;

@@ -1,0 +1,9 @@
+{
+  "chatterbox-puck": {
+    "description": "Chatterbox copying a Gemini 'Puck' clip; normal emotion",
+    "reference": "voices/puck.wav",
+    "exaggeration": 0.7,
+    "cfg_weight": 0.3,
+    "temperature": 0.85
+  }
+}

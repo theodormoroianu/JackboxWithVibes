@@ -1,0 +1,361 @@
+{
+  "description": "Sketchy prompts: each player secretly draws one. Prompts marked x-rated are only dealt with the 18+ option on, and then half of the prompts are 18+. Keep prompts at most 45 characters and drawable.",
+  "prompts": [
+    "A cat filing its taxes",
+    "A snowman on a beach holiday",
+    "Grandma's secret hobby",
+    "A haunted toaster",
+    "The world's saddest pizza",
+    "A dog who just got promoted",
+    "A vampire at the dentist",
+    "A giraffe stuck in a lift",
+    "A shark with stage fright",
+    "A robot learning to cry",
+    "A cactus that wants a hug",
+    "The last slice of cake",
+    "A ghost doing laundry",
+    "An octopus playing drums",
+    "A wizard's messy bedroom",
+    "A cow abducting an alien",
+    "A penguin on a first date",
+    "A sandwich with a secret",
+    "A volcano with hiccups",
+    "A pigeon stealing chips",
+    "Your neighbour's weird garden gnome",
+    "A knight afraid of horses",
+    "A banana slipping on a person",
+    "The moon on a diet",
+    "A snail in a hurry",
+    "A clown's day off",
+    "A dinosaur at a job interview",
+    "A sock that lost its partner",
+    "A pirate who gets seasick",
+    "A tiny horse with big dreams",
+    "A cloud having a bad day",
+    "The world's worst superhero",
+    "A hamster running for president",
+    "A baby with a moustache",
+    "A fish riding a bicycle",
+    "A broccoli bodybuilder",
+    "An angry bowl of cereal",
+    "The tooth fairy's debt collector",
+    "A lighthouse that's afraid of the dark",
+    "A mermaid stuck in a bathtub",
+    "A tree that just got a haircut",
+    "Santa on his summer holidays",
+    "A potato with ambition",
+    "A crab doing yoga",
+    "Bigfoot's selfie",
+    "A grumpy rainbow",
+    "A frog prince who prefers being a frog",
+    "A spider knitting a scarf",
+    "A sloth winning a race",
+    "An alien ordering a kebab",
+    "A bear who lost the remote",
+    "The Mona Lisa at the gym",
+    "A pineapple in a tuxedo",
+    "A mummy unravelling",
+    "A chicken crossing a motorway",
+    "A worm with a tiny hat",
+    "A burger falling in love",
+    "A cat pretending to be a loaf",
+    "A goldfish with a big secret",
+    "A zombie doing a job interview",
+    "A mosquito's dream holiday",
+    "An avocado's midlife crisis",
+    "A duck in a business meeting",
+    "A unicorn stuck in traffic",
+    "A wedding between two cakes",
+    "A camel who hates sand",
+    "The world's smallest bodyguard",
+    "A tired DJ",
+    "An elephant hiding behind a lamp post",
+    "A llama on a skateboard",
+    "A king with a terrible haircut",
+    "The fridge at 3 AM",
+    "A skeleton trying to get a tan",
+    "A parrot that knows too much",
+    "A traffic cone on vacation",
+    "A witch with a broken broom",
+    "A cookie escaping the oven",
+    "A dragon at a barbecue",
+    "A tortoise on a rollercoaster",
+    "A sumo wrestler doing ballet",
+    "A haunted bouncy castle",
+    "A gym bro squirrel",
+    "An onion who makes everyone cry",
+    "A hedgehog's hug",
+    "A smartphone with low battery anxiety",
+    "A nervous parachutist",
+    "A cheese sculpture contest",
+    "A ghost afraid of people",
+    "A raccoon raiding a wedding",
+    "A spaghetti monster",
+    "A teapot in a storm",
+    "A tiny planet with one resident",
+    "A cyclops at the opticians",
+    "A walrus at a spa day",
+    "A dog walking its human",
+    "A detective lost in his own house",
+    "A carrot hiding from a rabbit",
+    "A kangaroo with an empty pocket",
+    "A runaway shopping trolley",
+    "A pumpkin who hates Halloween",
+    "A monkey selling insurance",
+    "A snowflake's first day",
+    "A deep-sea fish at a disco",
+    "A grumpy garden hose",
+    "A ninja who is very loud",
+    "A flamingo standing on two legs",
+    "A bee on strike",
+    "A cheese that went to space",
+    "A fire breathing kitten",
+    "A hairy lemon",
+    "A penguin in the desert",
+    "A haunted vending machine",
+    "A muscular grandma",
+    "A melting ice cream at a funeral",
+    "A worm's birthday party",
+    "A hot dog in a sleeping bag",
+    "A sad sandcastle",
+    "A queen in pyjamas",
+    "A sneezing dragon",
+    "An owl who can't stay awake",
+    "A lion getting a manicure",
+    "A boat in a puddle",
+    "The world's longest sausage",
+    "A cupcake with an attitude",
+    "A lobster in a hot tub",
+    "A tornado at a picnic",
+    "A bald eagle with a toupee",
+    "A brain on holiday",
+    "A clumsy astronaut",
+    "A tiny door in a big wall",
+    "A suspicious cucumber",
+    "A tomato blushing",
+    "A cowboy riding a goose",
+    "A lamp that wants to be the sun",
+    "The Eiffel Tower doing the splits",
+    "A dog judging your outfit",
+    "A shy disco ball",
+    "A moose at a ballet recital",
+    "A vegetable rock band",
+    "A lost balloon",
+    "A worried egg",
+    "A bathtub full of spaghetti",
+    "A mime stuck in a real box",
+    "A horse in high heels",
+    "A fish out of water",
+    "A rat cooking dinner",
+    "An overenthusiastic lifeguard",
+    "A tired battery",
+    "A goat on a rooftop",
+    "A chef who's afraid of eggs",
+    "A ghost town that's actually full of ghosts",
+    "A banana split",
+    "A dog's worst nightmare",
+    "A party that nobody came to",
+    "A ladder to nowhere",
+    "A sock puppet revolution",
+    {
+      "text": "A nudist beach volleyball final",
+      "x-rated": true
+    },
+    {
+      "text": "A stripper who is a vampire",
+      "x-rated": true
+    },
+    {
+      "text": "The morning after a wild party",
+      "x-rated": true
+    },
+    {
+      "text": "A very awkward walk of shame",
+      "x-rated": true
+    },
+    {
+      "text": "A bachelorette party gone wrong",
+      "x-rated": true
+    },
+    {
+      "text": "A hickey in a bad place",
+      "x-rated": true
+    },
+    {
+      "text": "A naughty nun",
+      "x-rated": true
+    },
+    {
+      "text": "A sexy carrot",
+      "x-rated": true
+    },
+    {
+      "text": "A hot tub full of regrets",
+      "x-rated": true
+    },
+    {
+      "text": "A lingerie shop for dogs",
+      "x-rated": true
+    },
+    {
+      "text": "A skinny dipping accident",
+      "x-rated": true
+    },
+    {
+      "text": "A one night stand with a ghost",
+      "x-rated": true
+    },
+    {
+      "text": "A drunk text",
+      "x-rated": true
+    },
+    {
+      "text": "A pole dancing grandpa",
+      "x-rated": true
+    },
+    {
+      "text": "A banana and two peaches",
+      "x-rated": true
+    },
+    {
+      "text": "A love hotel for robots",
+      "x-rated": true
+    },
+    {
+      "text": "A booty call at 4 AM",
+      "x-rated": true
+    },
+    {
+      "text": "A mankini at a funeral",
+      "x-rated": true
+    },
+    {
+      "text": "A very suggestive cucumber",
+      "x-rated": true
+    },
+    {
+      "text": "The world's worst Tinder date",
+      "x-rated": true
+    },
+    {
+      "text": "A threesome of sausages",
+      "x-rated": true
+    },
+    {
+      "text": "A spicy dream about your boss",
+      "x-rated": true
+    },
+    {
+      "text": "A nipple slip at the opera",
+      "x-rated": true
+    },
+    {
+      "text": "Two cats doing it",
+      "x-rated": true
+    },
+    {
+      "text": "A walk-in on your parents",
+      "x-rated": true
+    },
+    {
+      "text": "A strip poker loser",
+      "x-rated": true
+    },
+    {
+      "text": "An eggplant on a first date",
+      "x-rated": true
+    },
+    {
+      "text": "A sexy pirate",
+      "x-rated": true
+    },
+    {
+      "text": "Hangover breakfast",
+      "x-rated": true
+    },
+    {
+      "text": "A wardrobe malfunction",
+      "x-rated": true
+    },
+    {
+      "text": "A naked chef",
+      "x-rated": true
+    },
+    {
+      "text": "A prude at an orgy",
+      "x-rated": true
+    },
+    {
+      "text": "A handcuffs mix-up",
+      "x-rated": true
+    },
+    {
+      "text": "A very happy massage",
+      "x-rated": true
+    },
+    {
+      "text": "A blow-up doll on a road trip",
+      "x-rated": true
+    },
+    {
+      "text": "A shower with a stranger",
+      "x-rated": true
+    },
+    {
+      "text": "A thong in a washing machine",
+      "x-rated": true
+    },
+    {
+      "text": "A kinky snowman",
+      "x-rated": true
+    },
+    {
+      "text": "Making out with a mirror",
+      "x-rated": true
+    },
+    {
+      "text": "A condom balloon animal",
+      "x-rated": true
+    },
+    {
+      "text": "A hairy chest contest",
+      "x-rated": true
+    },
+    {
+      "text": "A pervert telescope",
+      "x-rated": true
+    },
+    {
+      "text": "Sexting with autocorrect",
+      "x-rated": true
+    },
+    {
+      "text": "A sexy firefighter calendar",
+      "x-rated": true
+    },
+    {
+      "text": "A burlesque grandma",
+      "x-rated": true
+    },
+    {
+      "text": "A peeping tom pigeon",
+      "x-rated": true
+    },
+    {
+      "text": "The fanciest underwear in the world",
+      "x-rated": true
+    },
+    {
+      "text": "A naked yoga class",
+      "x-rated": true
+    },
+    {
+      "text": "A vibrator in airport security",
+      "x-rated": true
+    },
+    {
+      "text": "A cheeky bum tattoo",
+      "x-rated": true
+    }
+  ]
+}

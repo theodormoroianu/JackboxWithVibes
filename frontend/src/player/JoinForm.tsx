@@ -34,7 +34,11 @@ export function JoinForm({
           }}
         />
       </label>
-      <button className="big-button big-button--go" type="submit" disabled={disabled || !name.trim()}>
+      <button
+        className="big-button big-button--go"
+        type="submit"
+        disabled={disabled || !name.trim()}
+      >
         Play
       </button>
     </form>

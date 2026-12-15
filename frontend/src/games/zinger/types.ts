@@ -1,6 +1,7 @@
 import type { GameViewBase } from "../../protocol";
 
-export type ZingerPhase = "intro" | "answer" | "vote" | "result" | "scores" | "gameover";
+export type ZingerPhase =
+  "intro" | "answer" | "vote" | "result" | "scores" | "gameover";
 
 export interface AnswerView {
   id: string;
@@ -31,7 +32,7 @@ export interface ZingerDisplayView extends GameViewBase {
   matchupNumber: number;
   matchupCount: number;
   prompt: string | null;
-  voteLine: string | null;
+  promptSpoken: string | null;
   answers: AnswerView[];
   voters: string[];
   done: string[];

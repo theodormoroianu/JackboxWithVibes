@@ -1,0 +1,573 @@
+{
+  "description": "Impostor places. Each round shows a random selection of them; one is the secret place. 'query' is the image search used by scripts/get_places.py. Places with \"x-rated\": true are only used when the 18+ option is on.",
+  "places": [
+    {
+      "name": "Beach",
+      "emoji": "🏖️",
+      "query": "sandy beach"
+    },
+    {
+      "name": "Hospital",
+      "emoji": "🏥",
+      "query": "hospital room bed"
+    },
+    {
+      "name": "Airplane",
+      "emoji": "✈️",
+      "query": "airplane passenger cabin seats"
+    },
+    {
+      "name": "Cruise ship",
+      "emoji": "🚢",
+      "query": "cruise ship"
+    },
+    {
+      "name": "School",
+      "emoji": "🏫",
+      "query": "school classroom"
+    },
+    {
+      "name": "Circus",
+      "emoji": "🎪",
+      "query": "circus tent"
+    },
+    {
+      "name": "Bank",
+      "emoji": "🏦",
+      "query": "bank branch counter"
+    },
+    {
+      "name": "Pizzeria",
+      "emoji": "🍕",
+      "query": "pizzeria oven"
+    },
+    {
+      "name": "Movie theater",
+      "emoji": "🎬",
+      "query": "movie theater seats"
+    },
+    {
+      "name": "Space station",
+      "emoji": "🚀",
+      "query": "international space station"
+    },
+    {
+      "name": "Castle",
+      "emoji": "🏰",
+      "query": "castle"
+    },
+    {
+      "name": "Football stadium",
+      "emoji": "🏟️",
+      "query": "football stadium"
+    },
+    {
+      "name": "Night train",
+      "emoji": "🚂",
+      "query": "sleeper train compartment"
+    },
+    {
+      "name": "Hotel",
+      "emoji": "🏨",
+      "query": "hotel lobby reception"
+    },
+    {
+      "name": "Police station",
+      "emoji": "🚓",
+      "query": "police station"
+    },
+    {
+      "name": "Amusement park",
+      "emoji": "🎢",
+      "query": "roller coaster amusement park"
+    },
+    {
+      "name": "Museum",
+      "emoji": "🏛️",
+      "query": "museum gallery hall"
+    },
+    {
+      "name": "Science lab",
+      "emoji": "🧪",
+      "query": "laboratory scientist"
+    },
+    {
+      "name": "Wedding",
+      "emoji": "⛪",
+      "query": "wedding ceremony"
+    },
+    {
+      "name": "Barber shop",
+      "emoji": "💈",
+      "query": "barbershop interior chairs"
+    },
+    {
+      "name": "Gym",
+      "emoji": "🏋️",
+      "query": "gym weights"
+    },
+    {
+      "name": "Supermarket",
+      "emoji": "🛒",
+      "query": "supermarket shelves aisle"
+    },
+    {
+      "name": "Casino",
+      "emoji": "🎰",
+      "query": "casino slot machines"
+    },
+    {
+      "name": "Fire station",
+      "emoji": "🚒",
+      "query": "fire station trucks"
+    },
+    {
+      "name": "Volcano expedition",
+      "emoji": "🌋",
+      "query": "volcano crater eruption"
+    },
+    {
+      "name": "Antarctic base",
+      "emoji": "🐧",
+      "query": "antarctic station snow"
+    },
+    {
+      "name": "Aquarium",
+      "emoji": "🐠",
+      "query": "aquarium tunnel fish"
+    },
+    {
+      "name": "Zoo",
+      "emoji": "🦁",
+      "query": "zoo giraffe"
+    },
+    {
+      "name": "Sushi bar",
+      "emoji": "🍣",
+      "query": "sushi bar"
+    },
+    {
+      "name": "Coffee shop",
+      "emoji": "☕",
+      "query": "coffee shop interior"
+    },
+    {
+      "name": "Karaoke bar",
+      "emoji": "🎤",
+      "query": "karaoke singing"
+    },
+    {
+      "name": "Nightclub",
+      "emoji": "🪩",
+      "query": "nightclub lights dj"
+    },
+    {
+      "name": "Spa",
+      "emoji": "🧖",
+      "query": "spa massage"
+    },
+    {
+      "name": "Campsite",
+      "emoji": "🏕️",
+      "query": "camping tent forest"
+    },
+    {
+      "name": "Ski resort",
+      "emoji": "⛷️",
+      "query": "ski resort slope"
+    },
+    {
+      "name": "Desert island",
+      "emoji": "🏝️",
+      "query": "tropical beach palm island"
+    },
+    {
+      "name": "Pirate ship",
+      "emoji": "🏴‍☠️",
+      "query": "tall ship sails"
+    },
+    {
+      "name": "Subway",
+      "emoji": "🚇",
+      "query": "subway train platform"
+    },
+    {
+      "name": "Submarine",
+      "emoji": "🛳️",
+      "query": "submarine interior"
+    },
+    {
+      "name": "Factory",
+      "emoji": "🏭",
+      "query": "factory assembly line"
+    },
+    {
+      "name": "Library",
+      "emoji": "📚",
+      "query": "public library reading room"
+    },
+    {
+      "name": "Office",
+      "emoji": "🏢",
+      "query": "modern office desks"
+    },
+    {
+      "name": "Gas station",
+      "emoji": "🏪",
+      "query": "gas station night"
+    },
+    {
+      "name": "Airport",
+      "emoji": "🛫",
+      "query": "airport terminal departures hall"
+    },
+    {
+      "name": "Vineyard",
+      "emoji": "🍷",
+      "query": "vineyard"
+    },
+    {
+      "name": "Farm",
+      "emoji": "🌾",
+      "query": "farm barn"
+    },
+    {
+      "name": "Haunted house",
+      "emoji": "🏚️",
+      "query": "haunted house"
+    },
+    {
+      "name": "Theater",
+      "emoji": "🎭",
+      "query": "theatre auditorium stage"
+    },
+    {
+      "name": "Art gallery",
+      "emoji": "🎨",
+      "query": "art gallery paintings visitors"
+    },
+    {
+      "name": "TV studio",
+      "emoji": "📺",
+      "query": "television studio"
+    },
+    {
+      "name": "Rock concert",
+      "emoji": "🎸",
+      "query": "rock concert crowd"
+    },
+    {
+      "name": "Training camp",
+      "emoji": "⚽",
+      "query": "football practice drills"
+    },
+    {
+      "name": "Toy store",
+      "emoji": "🧸",
+      "query": "toy store shelves"
+    },
+    {
+      "name": "Dentist",
+      "emoji": "🦷",
+      "query": "dental clinic chair"
+    },
+    {
+      "name": "Courtroom",
+      "emoji": "⚖️",
+      "query": "courtroom"
+    },
+    {
+      "name": "Prison",
+      "emoji": "🔒",
+      "query": "prison cell bars"
+    },
+    {
+      "name": "Mine",
+      "emoji": "⛏️",
+      "query": "coal mine tunnel"
+    },
+    {
+      "name": "Army base",
+      "emoji": "🪖",
+      "query": "military base soldiers"
+    },
+    {
+      "name": "Mission control",
+      "emoji": "🛰️",
+      "query": "mission control room nasa"
+    },
+    {
+      "name": "Retirement home",
+      "emoji": "🏡",
+      "query": "elderly people playing cards"
+    },
+    {
+      "name": "Kindergarten",
+      "emoji": "👶",
+      "query": "preschool classroom toys"
+    },
+    {
+      "name": "University",
+      "emoji": "🎓",
+      "query": "university campus students"
+    },
+    {
+      "name": "Honeymoon suite",
+      "emoji": "💒",
+      "query": "hotel suite bedroom"
+    },
+    {
+      "name": "School bus",
+      "emoji": "🚌",
+      "query": "school bus children"
+    },
+    {
+      "name": "Taxi",
+      "emoji": "🚕",
+      "query": "yellow taxi new york"
+    },
+    {
+      "name": "Yacht party",
+      "emoji": "🛥️",
+      "query": "yacht deck party"
+    },
+    {
+      "name": "Swimming pool",
+      "emoji": "🏊",
+      "query": "swimming pool"
+    },
+    {
+      "name": "Climbing gym",
+      "emoji": "🧗",
+      "query": "indoor climbing wall"
+    },
+    {
+      "name": "Bowling alley",
+      "emoji": "🎳",
+      "query": "bowling alley"
+    },
+    {
+      "name": "Gaming convention",
+      "emoji": "🎮",
+      "query": "gaming expo crowd"
+    },
+    {
+      "name": "Magic show",
+      "emoji": "🧙",
+      "query": "magician performing show"
+    },
+    {
+      "name": "Bakery",
+      "emoji": "🥐",
+      "query": "pastries bakery counter"
+    },
+    {
+      "name": "Fast food drive-thru",
+      "emoji": "🍔",
+      "query": "drive-thru restaurant"
+    },
+    {
+      "name": "Rodeo",
+      "emoji": "🐄",
+      "query": "rodeo bull riding"
+    },
+    {
+      "name": "Temple",
+      "emoji": "🛕",
+      "query": "buddhist temple"
+    },
+    {
+      "name": "Lost luggage office",
+      "emoji": "🧳",
+      "query": "airport baggage claim"
+    },
+    {
+      "name": "Moon base",
+      "emoji": "🧑‍🚀",
+      "query": "apollo astronaut moon"
+    },
+    {
+      "name": "Food truck",
+      "emoji": "🌮",
+      "query": "food truck"
+    },
+    {
+      "name": "Ice rink",
+      "emoji": "🏒",
+      "query": "ice skating rink"
+    },
+    {
+      "name": "Cemetery",
+      "emoji": "🪦",
+      "query": "cemetery graves"
+    },
+    {
+      "name": "Strip club",
+      "emoji": "💃",
+      "query": "strip club",
+      "x-rated": true
+    },
+    {
+      "name": "Sex shop",
+      "emoji": "🛍️",
+      "query": "sex shop",
+      "x-rated": true
+    },
+    {
+      "name": "Nudist beach",
+      "emoji": "🍑",
+      "query": "nudist beach sign",
+      "x-rated": true
+    },
+    {
+      "name": "Love hotel",
+      "emoji": "🏩",
+      "query": "love hotel",
+      "x-rated": true
+    },
+    {
+      "name": "Bachelor party",
+      "emoji": "🍾",
+      "query": "bachelor party",
+      "x-rated": true
+    },
+    {
+      "name": "Hen party",
+      "emoji": "👰",
+      "query": "bachelorette party",
+      "x-rated": true
+    },
+    {
+      "name": "Swingers party",
+      "emoji": "🔑",
+      "query": "masquerade party masks",
+      "x-rated": true
+    },
+    {
+      "name": "Red light district",
+      "emoji": "🏮",
+      "query": "amsterdam red light district canal night",
+      "x-rated": true
+    },
+    {
+      "name": "Burlesque show",
+      "emoji": "🪶",
+      "query": "burlesque show stage",
+      "x-rated": true
+    },
+    {
+      "name": "Adult film set",
+      "emoji": "🎥",
+      "query": "film crew camera set",
+      "x-rated": true
+    },
+    {
+      "name": "Fetish club",
+      "emoji": "⛓️",
+      "query": "nightclub red lights dark",
+      "x-rated": true
+    },
+    {
+      "name": "Drag show",
+      "emoji": "👠",
+      "query": "drag queen show stage",
+      "x-rated": true
+    },
+    {
+      "name": "Drunk tank",
+      "emoji": "🥴",
+      "query": "jail cell",
+      "x-rated": true
+    },
+    {
+      "name": "Las Vegas chapel",
+      "emoji": "💒",
+      "query": "las vegas wedding chapel",
+      "x-rated": true
+    },
+    {
+      "name": "Sperm bank",
+      "emoji": "🧫",
+      "query": "laboratory liquid nitrogen tank",
+      "x-rated": true
+    },
+    {
+      "name": "Sex ed class",
+      "emoji": "🍌",
+      "query": "high school classroom",
+      "x-rated": true
+    },
+    {
+      "name": "Pole dancing class",
+      "emoji": "🩰",
+      "query": "pole dance studio",
+      "x-rated": true
+    },
+    {
+      "name": "Speed dating",
+      "emoji": "💘",
+      "query": "speed dating event",
+      "x-rated": true
+    },
+    {
+      "name": "Back seat of a car",
+      "emoji": "🚗",
+      "query": "car back seat interior",
+      "x-rated": true
+    },
+    {
+      "name": "Roadside motel",
+      "emoji": "🛏️",
+      "query": "roadside motel neon sign",
+      "x-rated": true
+    },
+    {
+      "name": "Sex museum",
+      "emoji": "🖼️",
+      "query": "erotic museum",
+      "x-rated": true
+    },
+    {
+      "name": "Nude art class",
+      "emoji": "🎨",
+      "query": "life drawing class easels",
+      "x-rated": true
+    },
+    {
+      "name": "Hot tub party",
+      "emoji": "🫧",
+      "query": "hot tub party",
+      "x-rated": true
+    },
+    {
+      "name": "Lingerie store",
+      "emoji": "👙",
+      "query": "lingerie store",
+      "x-rated": true
+    },
+    {
+      "name": "Frat party",
+      "emoji": "🍻",
+      "query": "college party red cups",
+      "x-rated": true
+    },
+    {
+      "name": "Cannabis café",
+      "emoji": "🌿",
+      "query": "amsterdam coffeeshop",
+      "x-rated": true
+    },
+    {
+      "name": "Spring break",
+      "emoji": "🌴",
+      "query": "spring break beach crowd",
+      "x-rated": true
+    },
+    {
+      "name": "Massage parlor",
+      "emoji": "💆",
+      "query": "massage parlor neon sign",
+      "x-rated": true
+    }
+  ]
+}

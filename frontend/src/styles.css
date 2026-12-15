@@ -86,12 +86,16 @@ button {
 .backdrop__glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 110%, rgb(255 204 51 / 25%), transparent 55%);
+  background: radial-gradient(
+    circle at 50% 110%,
+    rgb(255 204 51 / 25%),
+    transparent 55%
+  );
 }
 .backdrop__content {
   position: relative;
   height: 100%;
-  overflow: auto;
+  overflow: hidden;
 }
 
 /* ------------------------------------------------------------ type */
@@ -581,9 +585,26 @@ button {
   height: 190px;
   background: var(--pink);
   clip-path: polygon(
-    50% 0%, 61% 18%, 80% 7%, 79% 29%, 100% 32%, 86% 50%, 100% 68%, 79% 71%,
-    80% 93%, 61% 82%, 50% 100%, 39% 82%, 20% 93%, 21% 71%, 0% 68%, 14% 50%,
-    0% 32%, 21% 29%, 20% 7%, 39% 18%
+    50% 0%,
+    61% 18%,
+    80% 7%,
+    79% 29%,
+    100% 32%,
+    86% 50%,
+    100% 68%,
+    79% 71%,
+    80% 93%,
+    61% 82%,
+    50% 100%,
+    39% 82%,
+    20% 93%,
+    21% 71%,
+    0% 68%,
+    14% 50%,
+    0% 32%,
+    21% 29%,
+    20% 7%,
+    39% 18%
   );
   font-family: var(--font-display);
   font-size: 3.6rem;
@@ -857,8 +878,8 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-height: 100%;
-  padding: 1.5rem 1.1rem 2rem;
+  height: 100%;
+  padding: 1rem 1rem 1.2rem;
 }
 .phone > * {
   width: min(480px, 100%);
@@ -918,14 +939,30 @@ button {
   font-size: 1.8rem;
 }
 
-.backdrop--p0 { --bg-a: #a3213a; }
-.backdrop--p1 { --bg-a: #a86a00; }
-.backdrop--p2 { --bg-a: #12805a; }
-.backdrop--p3 { --bg-a: #1663a0; }
-.backdrop--p4 { --bg-a: #6630a8; }
-.backdrop--p5 { --bg-a: #a23387; }
-.backdrop--p6 { --bg-a: #5f7a10; }
-.backdrop--p7 { --bg-a: #a8481a; }
+.backdrop--p0 {
+  --bg-a: #a3213a;
+}
+.backdrop--p1 {
+  --bg-a: #a86a00;
+}
+.backdrop--p2 {
+  --bg-a: #12805a;
+}
+.backdrop--p3 {
+  --bg-a: #1663a0;
+}
+.backdrop--p4 {
+  --bg-a: #6630a8;
+}
+.backdrop--p5 {
+  --bg-a: #a23387;
+}
+.backdrop--p6 {
+  --bg-a: #5f7a10;
+}
+.backdrop--p7 {
+  --bg-a: #a8481a;
+}
 
 /* ------------------------------------------------------------ motion */
 
@@ -1093,4 +1130,1032 @@ button {
   color: var(--ink);
   text-shadow: none;
   box-shadow: var(--shadow);
+}
+
+/* ------------------------------------------------------------ stage art */
+
+.theme--fakeout {
+  --accent: #19d3c5;
+  --curtain: #8e1238;
+  --curtain-deep: #3d0418;
+}
+.theme--zinger {
+  --accent: #ffcc33;
+  --curtain: #2a4dbf;
+  --curtain-deep: #0d1a52;
+}
+.theme--hotseat {
+  --accent: #ff4f8b;
+  --curtain: #c2410c;
+  --curtain-deep: #4a1404;
+}
+.theme--party {
+  --accent: #ff4f8b;
+  --curtain: #7a1fa2;
+  --curtain-deep: #2b0640;
+}
+
+.doodles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.doodle {
+  position: absolute;
+  fill: rgb(255 255 255 / 12%);
+  stroke: rgb(255 255 255 / 16%);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: drift 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.doodle .stroke {
+  fill: none;
+}
+.doodle--1 {
+  fill: color-mix(in srgb, var(--gold) 30%, transparent);
+  stroke: color-mix(in srgb, var(--gold) 40%, transparent);
+}
+.doodle--2 {
+  fill: color-mix(in srgb, var(--accent, var(--pink)) 30%, transparent);
+  stroke: color-mix(in srgb, var(--accent, var(--pink)) 45%, transparent);
+}
+
+.backdrop--stage .backdrop__content {
+  padding: 0 clamp(2rem, 6vw, 7rem);
+}
+.stage-dressing {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(3rem, 7vw, 8rem);
+  background:
+    linear-gradient(
+        90deg,
+        rgb(0 0 0 / 35%),
+        transparent 30%,
+        rgb(255 255 255 / 10%) 50%,
+        transparent 70%,
+        rgb(0 0 0 / 35%)
+      )
+      0 0 / 33.3% 100%,
+    linear-gradient(var(--curtain), var(--curtain-deep));
+  box-shadow: 0 0 40px rgb(0 0 0 / 60%);
+  animation: sway 7s ease-in-out infinite alternate;
+}
+.curtain--left {
+  left: 0;
+  border-bottom-right-radius: 40% 12%;
+  transform-origin: top left;
+}
+.curtain--right {
+  right: 0;
+  border-bottom-left-radius: 40% 12%;
+  transform-origin: top right;
+  animation-delay: -3.5s;
+}
+.valance {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 38px;
+  background:
+    radial-gradient(circle at 50% 0, var(--curtain) 70%, transparent 71%) 0 0 /
+      60px 38px repeat-x,
+    linear-gradient(var(--curtain-deep), var(--curtain));
+  filter: drop-shadow(0 6px 6px rgb(0 0 0 / 45%));
+}
+.marquee {
+  position: absolute;
+  left: 8vw;
+  right: 8vw;
+  display: flex;
+  justify-content: space-between;
+}
+.marquee--top {
+  top: 46px;
+}
+.bulb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff2b0;
+  box-shadow:
+    0 0 8px 3px rgb(255 214 90 / 85%),
+    0 0 18px 6px rgb(255 170 0 / 35%);
+  animation: chase 1s steps(1) infinite;
+}
+.spotlight {
+  position: absolute;
+  top: -10%;
+  width: 34vw;
+  height: 130%;
+  background: linear-gradient(
+    rgb(255 255 230 / 18%),
+    rgb(255 255 230 / 0%) 80%
+  );
+  clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%);
+  mix-blend-mode: screen;
+  animation: sweep 9s ease-in-out infinite alternate;
+}
+.spotlight--left {
+  left: 8%;
+  transform-origin: 50% 0;
+  --from: -18deg;
+  --to: 14deg;
+}
+.spotlight--right {
+  right: 8%;
+  transform-origin: 50% 0;
+  --from: 18deg;
+  --to: -14deg;
+  animation-delay: -4.5s;
+}
+.floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14vh;
+  background:
+    radial-gradient(ellipse at 50% 0, rgb(255 230 160 / 22%), transparent 70%),
+    linear-gradient(transparent, rgb(0 0 0 / 45%));
+}
+
+/* Full-screen confetti canvas. */
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Countdown with a draining ring. */
+.countdown {
+  position: relative;
+}
+.countdown__ring {
+  position: absolute;
+  inset: -9px;
+  width: calc(100% + 18px);
+  height: calc(100% + 18px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+.countdown__track,
+.countdown__fill {
+  fill: none;
+  stroke-width: 7;
+}
+.countdown__track {
+  stroke: rgb(0 0 0 / 35%);
+}
+.countdown__fill {
+  stroke: var(--gold);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s linear;
+}
+.countdown--urgent .countdown__fill {
+  stroke: #fff;
+}
+.countdown__num {
+  animation: num-pop 0.3s ease-out;
+}
+
+/* A lie lands: the whole screen jolts. */
+.is-shaking {
+  animation: screen-shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+/* Cards glint when they appear. */
+.reveal__card::after,
+.versus__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+      115deg,
+      transparent 40%,
+      rgb(255 255 255 / 60%) 50%,
+      transparent 60%
+    )
+    no-repeat;
+  background-size: 300% 100%;
+  animation: glint 1.1s 0.3s ease-out both;
+  pointer-events: none;
+}
+.stamp {
+  z-index: 1;
+}
+.versus__card {
+  position: relative;
+}
+
+@keyframes drift {
+  from {
+    transform: translate(0, 0) rotate(-10deg);
+  }
+  to {
+    transform: translate(18px, -26px) rotate(14deg);
+  }
+}
+@keyframes sway {
+  from {
+    transform: skewY(0deg) scaleX(1);
+  }
+  to {
+    transform: skewY(0.6deg) scaleX(1.06);
+  }
+}
+@keyframes chase {
+  0% {
+    opacity: 1;
+  }
+  33% {
+    opacity: 0.35;
+  }
+}
+@keyframes sweep {
+  from {
+    transform: rotate(var(--from));
+  }
+  to {
+    transform: rotate(var(--to));
+  }
+}
+@keyframes screen-shake {
+  10%,
+  90% {
+    transform: translate(-2px, 1px);
+  }
+  20%,
+  80% {
+    transform: translate(5px, -2px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translate(-9px, 3px) rotate(-0.4deg);
+  }
+  40%,
+  60% {
+    transform: translate(9px, -3px) rotate(0.4deg);
+  }
+}
+@keyframes glint {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .backdrop--stage .backdrop__content {
+    padding: 0;
+  }
+  .curtain,
+  .spotlight {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------ hot seat */
+
+.backdrop--pick {
+  --bg-a: #b8430f;
+  --bg-b: #2a0a02;
+}
+.backdrop--guess {
+  --bg-a: #0f7a73;
+  --bg-b: #06202a;
+}
+.hot-seat-badge {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.hot-seat-badge__chair,
+.hot-seat-intro {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.hot-seat-badge__chair > .avatar,
+.hot-seat-intro > .avatar {
+  position: relative;
+  z-index: 1;
+}
+.hot-seat-badge__name {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  color: var(--gold);
+  -webkit-text-stroke: 2px var(--ink);
+}
+.badge--spicy {
+  background: #ff3d2e;
+  color: #fff;
+}
+.hint--hot {
+  color: #ffb199;
+  font-size: 1.1rem;
+}
+.hot-reveal {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.hot-reveal__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  transition:
+    transform 0.4s,
+    opacity 0.4s,
+    background 0.4s;
+}
+.hot-reveal__card.is-real {
+  background: linear-gradient(#c9ffe6, #7ff0bd);
+  transform: scale(1.08) rotate(-1deg);
+  z-index: 1;
+}
+.hot-reveal__card.is-fake {
+  opacity: 0.75;
+  transform: scale(0.94);
+}
+.hot-reveal__guessers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 38px;
+}
+.hot-reveal__authors {
+  font-size: 1rem;
+  text-transform: none;
+}
+.hot-reveal__points {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+}
+.points-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.9rem 0.3rem 0.3rem;
+  border: 4px solid var(--ink);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+}
+.points-chip strong {
+  color: #0b8a55;
+}
+
+/* ------------------------------------------------------------ game options */
+
+.game-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem 0.9rem;
+  border: 4px solid var(--ink);
+  border-radius: 16px;
+  background: rgb(255 255 255 / 10%);
+  text-align: left;
+}
+.toggle__knob {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 30px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: #5a4a6e;
+  transition: background 0.2s;
+}
+.toggle__knob::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--cream);
+  transition: transform 0.2s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.toggle.is-on .toggle__knob {
+  background: #ff3d2e;
+}
+.toggle.is-on .toggle__knob::after {
+  transform: translateX(22px);
+}
+.toggle__text {
+  display: flex;
+  flex-direction: column;
+}
+.toggle__text small {
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+@keyframes flicker {
+  from {
+    transform: scaleY(0.92) skewX(-2deg);
+  }
+  to {
+    transform: scaleY(1.06) skewX(2deg);
+  }
+}
+
+/* ------------------------------------------------------------ compact lobby */
+
+.lobby {
+  gap: 1rem;
+  padding-top: 3.6rem;
+}
+.lobby .mega-title {
+  font-size: clamp(3rem, 6.5vw, 5.8rem);
+}
+.game-list {
+  gap: 0.7rem;
+}
+.game-card {
+  padding: 0.6rem 1rem;
+}
+.game-card strong {
+  font-size: 1.6rem;
+}
+.lobby .seat {
+  min-height: 112px;
+}
+.countdown__num {
+  position: relative;
+  z-index: 1;
+}
+.hot-flames {
+  position: absolute;
+  left: 50%;
+  bottom: -12%;
+  width: 150%;
+  height: 120%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 16px rgb(255 110 20 / 75%));
+  pointer-events: none;
+}
+.hot-flames path {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 0.4s ease-in-out infinite alternate;
+}
+.hot-flames path:nth-child(2n) {
+  animation-duration: 0.31s;
+  animation-delay: -0.1s;
+}
+.hot-flames path:nth-child(3n) {
+  animation-duration: 0.47s;
+}
+
+/* ------------------------------------------------------------ impostor */
+
+.backdrop--discuss {
+  --bg-a: #1d5c4a;
+  --bg-b: #061a16;
+}
+.backdrop--lastChance {
+  --bg-a: #8c1d4a;
+  --bg-b: #1d0414;
+}
+.theme--impostor {
+  --accent: #3ddc97;
+  --curtain: #1f6b4f;
+  --curtain-deep: #082a1e;
+}
+/* Phones: 3 columns x 4 rows. The big screen: 4 columns x 3 rows. */
+.place-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.45rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.place-grid--big {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  width: min(1150px, 100%);
+}
+.place {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.35rem 0.6rem;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 0.95rem;
+  text-align: left;
+  box-shadow: 0 3px 0 var(--ink);
+  transition:
+    opacity 0.3s,
+    transform 0.3s,
+    background 0.3s;
+}
+/* Phone tiles: emoji on top, name below, so three fit across. */
+.place-grid--small .place {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 78px;
+  padding: 0.4rem 0.25rem;
+  font-size: 0.85rem;
+  line-height: 1.1;
+  text-align: center;
+}
+.place-grid--small .place__emoji {
+  font-size: 1.9rem;
+}
+.place-grid--big .place {
+  padding: 0.8rem 1rem;
+  font-size: 1.5rem;
+  box-shadow: 0 6px 0 var(--ink);
+}
+.place-grid--big .place__emoji {
+  font-size: 2.2rem;
+}
+.place__emoji {
+  font-size: 1.4em;
+}
+.place.is-crossed {
+  opacity: 0.4;
+  background: #b9aec8;
+}
+.place.is-crossed .place__name {
+  text-decoration: line-through 3px;
+}
+.place.is-secret {
+  background: linear-gradient(#c9ffe6, #7ff0bd);
+  transform: scale(1.08);
+}
+.place.is-missed {
+  background: #ffd3d3;
+}
+.place.is-dim {
+  opacity: 0.5;
+}
+.role-card {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 150px;
+  padding: 1rem;
+  border: 5px solid var(--ink);
+  border-radius: 22px;
+  background: repeating-linear-gradient(
+    45deg,
+    #3b2a55 0 14px,
+    #2f2146 14px 28px
+  );
+  color: var(--cream);
+  box-shadow: var(--shadow);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  transition: transform 0.15s;
+}
+.role-card:active {
+  transform: scale(0.98);
+}
+.role-card__inside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  pointer-events: none;
+}
+.role-card__emoji {
+  font-size: 2.6rem;
+}
+.role-card__hint {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+}
+.role-card__role {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  text-transform: uppercase;
+}
+.role-card__place {
+  font-size: 1.4rem;
+}
+.role-card--crew {
+  background: linear-gradient(#3ddc97, #12805a);
+  color: var(--ink);
+}
+.role-card--impostor {
+  background: linear-gradient(#ff4a4a, #a3213a);
+}
+.impostor-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  width: 100%;
+}
+.impostor-actions .big-button {
+  font-size: 1rem;
+}
+.suspects {
+  display: grid;
+  gap: 0.6rem;
+  width: 100%;
+}
+.suspect {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.headline .avatar {
+  vertical-align: middle;
+}
+.spy-mask {
+  font-size: 6rem;
+  animation:
+    pop 0.5s 0.6s both,
+    bob 2s ease-in-out infinite;
+}
+.accused {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.accused .stamp {
+  top: -2.6rem;
+  right: -4.5rem;
+  font-size: 1.8rem;
+}
+.impostor-result__reveal {
+  margin-top: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5rem;
+}
+.secret-place {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 2.5rem;
+  border: 5px solid var(--ink);
+  border-radius: 26px;
+  background: linear-gradient(#c9ffe6, #7ff0bd);
+  color: var(--ink);
+  box-shadow: 0 8px 0 var(--ink);
+  transform: rotate(2deg);
+}
+.secret-place .hint {
+  color: var(--ink);
+}
+.secret-place__emoji {
+  font-size: 4rem;
+}
+.secret-place__name {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  text-transform: uppercase;
+}
+.vote-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vote-list__item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+@keyframes num-pop {
+  from {
+    transform: scale(1.4);
+  }
+}
+
+/* ------------------------------------------------------------ fit to screen */
+
+.fit {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0.4rem 0;
+}
+.fit__sizer {
+  flex: none;
+  width: 100%;
+}
+.fit__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  transform-origin: top center;
+}
+.fakeout__stage {
+  align-self: stretch;
+  justify-self: stretch;
+  overflow: hidden;
+}
+.lobby {
+  min-height: 0;
+}
+.fit--phone {
+  flex: 1;
+  justify-content: flex-start;
+}
+.fit--phone > .fit__sizer > .fit__inner > * {
+  width: min(480px, 100%);
+}
+.wait {
+  margin-top: 4vh;
+}
+
+/* ------------------------------------------------------------ place photos */
+
+.place.has-image {
+  position: relative;
+  justify-content: flex-end;
+  background-color: #2a1d40;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  text-shadow:
+    0 2px 0 var(--ink),
+    0 0 10px rgb(0 0 0 / 80%);
+  overflow: hidden;
+}
+.place.has-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(0 0 0 / 0%) 30%, rgb(20 8 40 / 85%));
+}
+.place.has-image > * {
+  position: relative;
+}
+.place-grid--big .place.has-image {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  aspect-ratio: 16 / 9;
+  padding: 0.6rem 0.9rem;
+}
+.place-grid--big .place.has-image .place__emoji {
+  font-size: 1.8rem;
+}
+.place-grid--small .place.has-image {
+  min-height: 92px;
+}
+.place.has-image.is-crossed {
+  filter: grayscale(1) brightness(0.6);
+  opacity: 0.55;
+}
+.place.has-image.is-secret {
+  outline: 6px solid var(--truth);
+}
+.role-card {
+  background-size: cover;
+  background-position: center;
+}
+.secret-place {
+  background-size: cover;
+  background-position: center;
+  min-width: 340px;
+  min-height: 260px;
+  justify-content: flex-end;
+}
+
+/* Points on a winning (gold) Zinger card: gold-on-gold is unreadable. */
+.versus__card.is-winner .points-pop {
+  color: var(--ink);
+  text-shadow: 0 2px 0 rgb(255 255 255 / 50%);
+}
+
+/* Rejoining mid-game from a new device */
+.rejoin-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: 0.5rem;
+}
+.rejoin-list__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Hot Seat: the points summary after the last card is read from across the room. */
+.hot-reveal__points .points-chip {
+  font-size: 1.6rem;
+}
+.hot-reveal__points .points-chip svg {
+  width: 52px;
+  height: 52px;
+}
+
+/* Impostor "4×4 places": 16 places, four columns on phones too. */
+.place-grid--small.place-grid--4x4 {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+}
+.place-grid--small.place-grid--4x4 .place {
+  min-height: 68px;
+  font-size: 0.72rem;
+  padding: 0.3rem 0.15rem;
+}
+.place-grid--small.place-grid--4x4 .place.has-image {
+  min-height: 76px;
+}
+.place-grid--small.place-grid--4x4 .place__emoji {
+  font-size: 1.5rem;
+}
+.place-grid--big.place-grid--4x4 .place.has-image {
+  aspect-ratio: 2 / 1;
+}
+
+/* ------------------------------------------------------------ sketchy */
+.theme--sketchy {
+  --accent: #7ce35a;
+  --curtain: #0f7a6c;
+  --curtain-deep: #04302a;
+}
+.sketch {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.draw-pad {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.draw-pad__surface {
+  overflow: hidden;
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 0 6px 0 var(--ink);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.draw-pad__tools {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.swatch {
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.swatch.is-on {
+  outline: 4px solid var(--cream);
+  outline-offset: 2px;
+}
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.6rem;
+  padding: 0.3rem 0.8rem;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tool.is-on {
+  background: var(--accent);
+}
+.tool:disabled {
+  opacity: 0.45;
+}
+.tool__dot {
+  display: inline-block;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.sketchy-draw .prompt-card {
+  padding: 0.6rem 1rem;
+}
+.artwork {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0;
+}
+.artwork__frame {
+  width: min(56vh, 620px);
+  padding: 14px;
+  border: 6px solid var(--ink);
+  border-radius: 10px;
+  background: #c8873c;
+  box-shadow:
+    inset 0 0 0 6px #e0a95a,
+    0 12px 0 var(--ink);
+  transform: rotate(-1.2deg);
+  animation: pop 0.5s;
+}
+.artwork--small .artwork__frame {
+  width: min(48vh, 480px);
+}
+.artwork figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.4rem;
+}
+.sketchy-guess {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  width: min(1500px, 100%);
+}
+.sketchy-guess > .question-screen,
+.sketchy-guess > .reveal {
+  flex: 1;
+  min-width: 0;
+}
+.sketchy-guess .reveal__card {
+  min-width: 0;
+  width: 100%;
+  font-size: clamp(1.6rem, 3.2vw, 3.2rem);
+}
+.options--single {
+  grid-template-columns: 1fr;
+  gap: 1.8rem;
+}
+.sketchy-guess > .reveal {
+  padding: 0 2.5rem 0 0;
+}
+.sketchy-pencil {
+  font-size: 9rem;
+  animation: scribble 0.9s ease-in-out infinite alternate;
+}
+@keyframes scribble {
+  from {
+    transform: translateX(-30px) rotate(-12deg);
+  }
+  to {
+    transform: translateX(30px) rotate(8deg);
+  }
 }

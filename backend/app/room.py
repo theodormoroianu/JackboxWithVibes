@@ -51,6 +51,8 @@ class RoomView(CamelModel):
     vip_id: str | None
     games: list[GameInfo]
     selected_game_id: str
+    options: dict[str, dict[str, bool]]
+    """Current option values, per game id."""
     join_url: str
 
 
@@ -58,7 +60,10 @@ class HelloMessage(CamelModel):
     type: Literal["hello"]
     role: Role
     player_id: str | None = None
+    """The player this device was before (from its local storage): resumes that seat."""
     name: str | None = None
+    claim: str | None = None
+    """Id of a dropped-out player another device wants to take over, after confirming."""
 
 
 def default_factory(game_id: str, ctx: GameContext) -> Game:
@@ -72,9 +77,7 @@ class Room:
         join_url: str = "",
         notify: Callable[[], None] | None = None,
         factory: GameFactory = default_factory,
-        speech: Callable[[list[str]], None] | None = None,
     ) -> None:
-        self.speech = speech or (lambda _texts: None)
         self.scheduler = scheduler
         self.join_url = join_url
         self.factory = factory
@@ -85,6 +88,9 @@ class Room:
         self.selected_game_id = next(iter(GAMES))
         self.game: Game | None = None
         self.storage: dict[str, JsonDict] = {}
+        self.options: dict[str, dict[str, bool]] = {
+            gid: {o.id: o.default for o in cls.info.options} for gid, cls in GAMES.items()
+        }
 
     # ------------------------------------------------------------ plumbing
     def notify(self) -> None:
@@ -125,6 +131,7 @@ class Room:
             vip_id=self.vip_id,
             games=game_infos(),
             selected_game_id=self.selected_game_id,
+            options=self.options,
             join_url=self.join_url,
         )
 
@@ -171,6 +178,11 @@ class Room:
             case "selectGame":
                 self._require_host(is_display or is_vip)
                 self._select_game(message.get("gameId"))
+            case "setOption":
+                self._require_host(is_display or is_vip)
+                self._set_option(
+                    message.get("gameId"), message.get("optionId"), message.get("value")
+                )
             case "startGame":
                 self._require_host(is_display or is_vip)
                 self.start_game()
@@ -195,27 +207,47 @@ class Room:
             conn.role = "display"
             conn.player_id = None
         else:
-            player = self._join(hello.player_id, hello.name)
+            player = self._join(conn, hello)
+            if player is None:
+                return
+            player.connected = True
             conn.role = "player"
             conn.player_id = player.id
         self.notify()
 
-    def _join(self, player_id: str | None, name: str | None) -> Player:
-        if player_id and player_id in self.players:
-            player = self.players[player_id]
-            player.connected = True
+    def _join(self, conn: Connection, hello: HelloMessage) -> Player | None:
+        # Same device (page reload, network blip): its stored id resumes the seat.
+        if hello.player_id and hello.player_id in self.players:
+            return self.players[hello.player_id]
+        # Another device taking over a seat whose phone dropped out.
+        if hello.claim is not None:
+            player = self.players.get(hello.claim)
+            if player is None:
+                raise GameError("That player has left")
+            if player.connected:
+                raise GameError(f"{player.name} is still connected")
             return player
-        clean = " ".join((name or "").split())[:MAX_NAME_LENGTH].upper()
+        clean = " ".join((hello.name or "").split())[:MAX_NAME_LENGTH].upper()
         if not clean:
             raise GameError("Enter a name")
         existing = next((p for p in self.players.values() if p.name == clean), None)
-        if existing is not None:
-            if existing.connected:
-                raise GameError("That name is taken")
-            existing.connected = True  # reclaim a dropped seat
-            return existing
+        if existing is not None and existing.connected:
+            raise GameError("That name is taken")
         if self.game is not None:
-            raise GameError("A game is in progress. Wait for the next one!")
+            away = [p for p in self.players.values() if not p.connected]
+            if not away:
+                raise GameError("A game is in progress. Wait for the next one!")
+            # Ask the device whether it is one of the dropped players.
+            conn.send(
+                {
+                    "type": "rejoin",
+                    "match": existing.id if existing is not None else None,
+                    "players": [{"id": p.id, "name": p.name, "color": p.color} for p in away],
+                }
+            )
+            return None
+        if existing is not None:  # lobby: dropped players are already gone
+            raise GameError("That name is taken")
         if len(self.players) >= MAX_PLAYERS:
             raise GameError("The room is full")
         used = {p.color for p in self.players.values()}
@@ -247,6 +279,17 @@ class Room:
         self.selected_game_id = game_id
         self.notify()
 
+    def _set_option(self, game_id: object, option_id: object, value: object) -> None:
+        if self.game is not None:
+            raise GameError("A game is already running")
+        if not isinstance(game_id, str) or game_id not in self.options:
+            raise GameError("Unknown game")
+        values = self.options[game_id]
+        if not isinstance(option_id, str) or option_id not in values or not isinstance(value, bool):
+            raise GameError("Unknown option")
+        values[option_id] = value
+        self.notify()
+
     def start_game(self) -> None:
         if self.game is not None and not self.game.finished:
             raise GameError("A game is already running")
@@ -266,7 +309,7 @@ class Room:
             names={p.id: p.name for p in self.players.values()},
             notify=self.notify,
             storage=self.storage.setdefault(info.id, {}),
-            prefetch_speech=self.speech,
+            options=dict(self.options.get(info.id, {})),
         )
         self.game = self.factory(info.id, ctx)
         self.game.start()

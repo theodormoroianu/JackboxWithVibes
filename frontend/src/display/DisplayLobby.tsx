@@ -2,6 +2,7 @@ import QRCode from "qrcode";
 import { useEffect, useRef, useState } from "react";
 import { useAudio } from "../audio/hooks";
 import { Avatar } from "../components/Avatar";
+import { GameOptions } from "../components/GameOptions";
 import type { RoomView, Send } from "../protocol";
 
 const SLOTS = 8;
@@ -25,7 +26,8 @@ export function DisplayLobby({ room, send }: { room: RoomView; send: Send }) {
     void QRCode.toDataURL(room.joinUrl, { margin: 1, width: 240 }).then(setQr);
   }, [room.joinUrl]);
 
-  const canStart = selected !== undefined && room.players.length >= selected.minPlayers;
+  const canStart =
+    selected !== undefined && room.players.length >= selected.minPlayers;
 
   return (
     <div className="lobby">
@@ -52,18 +54,26 @@ export function DisplayLobby({ room, send }: { room: RoomView; send: Send }) {
               </li>
             ))}
           </ul>
+          <GameOptions room={room} send={send} />
         </section>
         <section className="panel panel--join">
           <h2 className="panel__title">Join on your phone</h2>
-          {qr && <img className="qr" src={qr} alt={`QR code for ${room.joinUrl}`} />}
-          <div className="join-url">{room.joinUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}</div>
+          {qr && (
+            <img className="qr" src={qr} alt={`QR code for ${room.joinUrl}`} />
+          )}
+          <div className="join-url">
+            {room.joinUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+          </div>
         </section>
       </div>
       <ul className="lobby__players">
         {Array.from({ length: SLOTS }, (_, i) => {
           const p = room.players[i];
           return (
-            <li key={p?.id ?? `empty-${i}`} className={`seat ${p ? "seat--taken pop-in" : ""}`}>
+            <li
+              key={p?.id ?? `empty-${i}`}
+              className={`seat ${p ? "seat--taken pop-in" : ""}`}
+            >
               {p ? (
                 <>
                   <Avatar color={p.color} size={72} label={p.name} />

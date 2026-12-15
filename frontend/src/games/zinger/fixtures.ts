@@ -1,6 +1,8 @@
 import type { ZingerDisplayView, ZingerPlayerView } from "./types";
 
-export function zPlayerView(patch: Partial<ZingerPlayerView> = {}): ZingerPlayerView {
+export function zPlayerView(
+  patch: Partial<ZingerPlayerView> = {},
+): ZingerPlayerView {
   return {
     gameId: "zinger",
     phase: "answer",
@@ -22,7 +24,9 @@ export function zPlayerView(patch: Partial<ZingerPlayerView> = {}): ZingerPlayer
   };
 }
 
-export function zDisplayView(patch: Partial<ZingerDisplayView> = {}): ZingerDisplayView {
+export function zDisplayView(
+  patch: Partial<ZingerDisplayView> = {},
+): ZingerDisplayView {
   return {
     gameId: "zinger",
     phase: "vote",
@@ -34,7 +38,7 @@ export function zDisplayView(patch: Partial<ZingerDisplayView> = {}): ZingerDisp
     matchupNumber: 1,
     matchupCount: 3,
     prompt: "A bad name for a gym",
-    voteLine: "A bad name for a gym. Sweat Lodge... or... Planet Fitness Lite?",
+    promptSpoken: "A bad name for a gym",
     answers: [
       { id: "m0a0", text: "Sweat Lodge" },
       { id: "m0a1", text: "Planet Fitness Lite" },

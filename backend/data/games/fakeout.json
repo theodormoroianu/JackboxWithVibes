@@ -1,5 +1,5 @@
 {
-  "description": "Fakeout questions. 'normal' are used in rounds one and two, 'final' in the last round. Write <BLANK> where the answer goes. 'answer' is the truth; 'alternateSpellings' are also treated as the truth (so players can't submit them as lies); 'suggestions' are lies the game uses for 'Lie for me' and to fill in missing lies.",
+  "description": "Fakeout questions. 'normal' are used in rounds one and two, 'final' in the last round. Write <BLANK> where the answer goes. 'answer' is the truth; 'alternateSpellings' are also treated as the truth (so players can't submit them as lies); 'suggestions' are lies the game uses for 'Lie for me' and to fill in missing lies. Questions with \"x-rated\": true are only used when the 18+ option is on.",
   "normal": [
     {
       "category": "recall",
@@ -8161,6 +8161,758 @@
         "sneezing",
         "khaki pants"
       ]
+    },
+    {
+      "category": "Breakfast",
+      "question": "John Harvey Kellogg promoted his bland corn flakes partly as a way to stop people from <BLANK>.",
+      "answer": "masturbating",
+      "alternateSpellings": [
+        "masturbation",
+        "self-pleasure",
+        "touching themselves",
+        "wanking",
+        "jerking off"
+      ],
+      "suggestions": [
+        "eating meat",
+        "drinking",
+        "swearing",
+        "dancing",
+        "snacking",
+        "smoking",
+        "gambling",
+        "overeating",
+        "oversleeping",
+        "reading novels",
+        "flirting",
+        "gossiping",
+        "daydreaming",
+        "kissing"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Ancient Egypt",
+      "question": "Ancient Egyptian medical texts recommend a contraceptive made from <BLANK> dung.",
+      "answer": "crocodile",
+      "alternateSpellings": [
+        "crocodile dung",
+        "croc"
+      ],
+      "suggestions": [
+        "camel",
+        "hippo",
+        "elephant",
+        "cat",
+        "baboon",
+        "goat",
+        "donkey",
+        "ibis",
+        "scarab",
+        "bat",
+        "lion",
+        "cow",
+        "falcon",
+        "jackal"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Animal kingdom",
+      "question": "Relative to its body size, the animal with the longest penis is the <BLANK>.",
+      "answer": "barnacle",
+      "alternateSpellings": [
+        "barnacles"
+      ],
+      "suggestions": [
+        "blue whale",
+        "giraffe",
+        "Argentine lake duck",
+        "elephant",
+        "slug",
+        "octopus",
+        "horse",
+        "dolphin",
+        "snail",
+        "sea cucumber",
+        "flea",
+        "stick insect",
+        "bed bug",
+        "walrus"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Avocados",
+      "question": "The Aztec word for avocado, 'ahuacatl', also meant <BLANK>.",
+      "answer": "testicle",
+      "alternateSpellings": [
+        "testicles",
+        "balls",
+        "ball"
+      ],
+      "suggestions": [
+        "green gold",
+        "butter fruit",
+        "heart",
+        "egg",
+        "breast",
+        "lover",
+        "soft stone",
+        "sunrise",
+        "alligator pear",
+        "fertility",
+        "fat tree",
+        "god's fruit",
+        "jewel",
+        "belly"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Little blue pill",
+      "question": "Viagra was originally developed as a treatment for <BLANK>.",
+      "answer": "angina",
+      "alternateSpellings": [
+        "chest pain",
+        "heart disease",
+        "high blood pressure",
+        "hypertension",
+        "heart problems"
+      ],
+      "suggestions": [
+        "baldness",
+        "jet lag",
+        "snoring",
+        "altitude sickness",
+        "depression",
+        "asthma",
+        "migraines",
+        "insomnia",
+        "hay fever",
+        "seasickness",
+        "acne",
+        "arthritis",
+        "nail fungus",
+        "gout"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Magazines",
+      "question": "Since 1970, the U.S. Library of Congress has produced a <BLANK> edition of Playboy.",
+      "answer": "braille",
+      "alternateSpellings": [
+        "Braille"
+      ],
+      "suggestions": [
+        "Latin",
+        "pocket",
+        "microfilm",
+        "audio",
+        "Klingon",
+        "Esperanto",
+        "large-print",
+        "waterproof",
+        "children's",
+        "Amish",
+        "Morse code",
+        "sign language",
+        "scratch-and-sniff",
+        "pop-up"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Napoleon",
+      "question": "In 1977, an American urologist paid about $3,000 for what was said to be Napoleon's <BLANK>.",
+      "answer": "penis",
+      "alternateSpellings": [
+        "willy",
+        "member",
+        "dick",
+        "manhood"
+      ],
+      "suggestions": [
+        "toothbrush",
+        "left ear",
+        "pajamas",
+        "hat",
+        "appendix",
+        "toenail",
+        "wig",
+        "love letters",
+        "pinky finger",
+        "underwear",
+        "kidney stone",
+        "hair",
+        "bathtub",
+        "tooth"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Wartime",
+      "question": "During World War II, soldiers often stretched condoms over their <BLANK> to keep out sand and water.",
+      "answer": "rifle barrels",
+      "alternateSpellings": [
+        "rifles",
+        "guns",
+        "gun barrels",
+        "muzzles",
+        "barrels",
+        "rifle muzzles"
+      ],
+      "suggestions": [
+        "boots",
+        "canteens",
+        "cigarettes",
+        "radios",
+        "binoculars",
+        "maps",
+        "noses",
+        "helmets",
+        "sandwiches",
+        "watches",
+        "feet",
+        "letters",
+        "pipes",
+        "harmonicas"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Gym class",
+      "question": "The word 'gymnasium' comes from a Greek word meaning <BLANK>.",
+      "answer": "naked",
+      "alternateSpellings": [
+        "nude",
+        "nakedness",
+        "to train naked",
+        "exercise naked",
+        "exercising naked"
+      ],
+      "suggestions": [
+        "sweaty",
+        "strong",
+        "young men",
+        "school",
+        "to wrestle",
+        "olive oil",
+        "hall of heroes",
+        "bodies",
+        "place of pain",
+        "sport",
+        "to sweat",
+        "to run",
+        "glory",
+        "muscle"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Etymology",
+      "question": "The word 'pornography' comes from Greek words meaning 'writing about <BLANK>'.",
+      "answer": "prostitutes",
+      "alternateSpellings": [
+        "prostitute",
+        "harlots",
+        "whores",
+        "sex workers",
+        "courtesans"
+      ],
+      "suggestions": [
+        "lovers",
+        "bodies",
+        "desire",
+        "nymphs",
+        "bedrooms",
+        "shameful things",
+        "beauty",
+        "goddesses",
+        "the night",
+        "pleasure",
+        "sins",
+        "flesh",
+        "secrets",
+        "forbidden fruit"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Anatomy",
+      "question": "Gabriele Falloppio, after whom the fallopian tubes are named, also ran one of the first trials of the <BLANK>.",
+      "answer": "condom",
+      "alternateSpellings": [
+        "condoms",
+        "linen condom",
+        "linen sheath"
+      ],
+      "suggestions": [
+        "tampon",
+        "bra",
+        "speculum",
+        "toothbrush",
+        "stethoscope",
+        "pregnancy test",
+        "birth control pill",
+        "corset",
+        "vibrator",
+        "thermometer",
+        "enema",
+        "fork",
+        "IUD",
+        "lube"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Casanova",
+      "question": "The famous lover Casanova claimed he used half a <BLANK> as a contraceptive.",
+      "answer": "lemon",
+      "alternateSpellings": [
+        "lemons"
+      ],
+      "suggestions": [
+        "walnut shell",
+        "orange",
+        "onion",
+        "potato",
+        "sponge",
+        "peach",
+        "grapefruit",
+        "fig",
+        "coconut",
+        "lime",
+        "apple",
+        "pear",
+        "melon",
+        "egg shell"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Bees",
+      "question": "When a male honeybee mates with the queen, his <BLANK> snaps off and he dies.",
+      "answer": "penis",
+      "alternateSpellings": [
+        "genitals",
+        "endophallus",
+        "sex organ",
+        "member"
+      ],
+      "suggestions": [
+        "wings",
+        "stinger",
+        "antennae",
+        "legs",
+        "head",
+        "heart",
+        "tongue",
+        "abdomen",
+        "eyes",
+        "wing",
+        "back leg",
+        "jaw",
+        "fuzz",
+        "belly"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Cave finds",
+      "question": "One of the oldest known sex toys, found in a German cave, is about 28,000 years old and made of <BLANK>.",
+      "answer": "siltstone",
+      "alternateSpellings": [
+        "stone",
+        "silt stone",
+        "rock"
+      ],
+      "suggestions": [
+        "mammoth ivory",
+        "antler",
+        "bone",
+        "wood",
+        "flint",
+        "amber",
+        "clay",
+        "bear tooth",
+        "horn",
+        "jade",
+        "reindeer bone",
+        "obsidian",
+        "shell",
+        "limestone"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Ben Franklin",
+      "question": "Benjamin Franklin advised a young friend to choose <BLANK> women as mistresses.",
+      "answer": "older",
+      "alternateSpellings": [
+        "old",
+        "older women",
+        "old women",
+        "elderly",
+        "mature"
+      ],
+      "suggestions": [
+        "married",
+        "French",
+        "rich",
+        "quiet",
+        "short",
+        "widowed",
+        "ugly",
+        "religious",
+        "tall",
+        "younger",
+        "fat",
+        "foreign",
+        "Quaker",
+        "shy"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Science",
+      "question": "Benjamin Franklin suggested that scientists invent a drug to make <BLANK> smell pleasant.",
+      "answer": "farts",
+      "alternateSpellings": [
+        "fart",
+        "flatulence",
+        "gas",
+        "farting"
+      ],
+      "suggestions": [
+        "feet",
+        "armpits",
+        "breath",
+        "horses",
+        "cities",
+        "rivers",
+        "bathrooms",
+        "wet dogs",
+        "cheese",
+        "sailors",
+        "sweat",
+        "cabbage",
+        "Parliament",
+        "ink"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Punk",
+      "question": "The Sex Pistols were partly named to promote a London <BLANK> called SEX.",
+      "answer": "boutique",
+      "alternateSpellings": [
+        "clothing store",
+        "clothes shop",
+        "shop",
+        "store",
+        "fashion boutique",
+        "clothing shop",
+        "clothes store"
+      ],
+      "suggestions": [
+        "nightclub",
+        "pub",
+        "record shop",
+        "sex shop",
+        "tattoo parlor",
+        "barbershop",
+        "magazine",
+        "radio show",
+        "comic shop",
+        "strip club",
+        "cinema",
+        "café",
+        "gym",
+        "hair salon"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Olympics",
+      "question": "At the 2016 Rio Olympics, organizers handed out about <BLANK> free condoms to athletes.",
+      "answer": "450,000",
+      "alternateSpellings": [
+        "450000",
+        "450 thousand",
+        "four hundred fifty thousand"
+      ],
+      "suggestions": [
+        "10,000",
+        "50,000",
+        "100,000",
+        "1 million",
+        "25,000",
+        "2 million",
+        "75,000",
+        "200,000",
+        "5,000",
+        "3,000",
+        "800,000",
+        "120,000",
+        "60,000",
+        "1,500"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Antarctica",
+      "question": "An Antarctic scientist was so shocked by the sex lives of <BLANK> that he wrote his notes about them in Greek.",
+      "answer": "penguins",
+      "alternateSpellings": [
+        "Adélie penguins",
+        "Adelie penguins",
+        "penguin"
+      ],
+      "suggestions": [
+        "seals",
+        "sled dogs",
+        "his crew",
+        "walruses",
+        "sailors",
+        "albatrosses",
+        "whales",
+        "krill",
+        "seagulls",
+        "huskies",
+        "the cook",
+        "explorers",
+        "polar bears",
+        "snow petrels"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Mozart",
+      "question": "Mozart wrote a six-part canon whose title translates as '<BLANK> me in the arse'.",
+      "answer": "Lick",
+      "alternateSpellings": [
+        "lick"
+      ],
+      "suggestions": [
+        "Kick",
+        "Bite",
+        "Kiss",
+        "Spank",
+        "Pinch",
+        "Slap",
+        "Tickle",
+        "Poke",
+        "Paddle",
+        "Sing",
+        "Smack",
+        "Pat",
+        "Shoot",
+        "Blow"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Austria",
+      "question": "In 2021, the Austrian village of Fucking officially changed its name to <BLANK>.",
+      "answer": "Fugging",
+      "alternateSpellings": [
+        "Fuging"
+      ],
+      "suggestions": [
+        "Fucksberg",
+        "Funking",
+        "Fickdorf",
+        "Fuchsing",
+        "Fockingen",
+        "Fudging",
+        "Fuking",
+        "Ficking",
+        "Frogging",
+        "Fun",
+        "Fuggedaboutit",
+        "Fuggingen",
+        "Fluking",
+        "Bucking"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Pennsylvania",
+      "question": "The town of Intercourse, Pennsylvania, is in the heart of <BLANK> country.",
+      "answer": "Amish",
+      "alternateSpellings": [
+        "Amish country",
+        "the Amish",
+        "amish"
+      ],
+      "suggestions": [
+        "coal",
+        "steel",
+        "Quaker",
+        "chocolate",
+        "horse",
+        "Mennonite",
+        "pretzel",
+        "dairy",
+        "oil",
+        "whiskey",
+        "mushroom",
+        "tobacco",
+        "cheesesteak",
+        "potato chip"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Deep sea",
+      "question": "Some male anglerfish mate by permanently <BLANK> with the female's body.",
+      "answer": "fusing",
+      "alternateSpellings": [
+        "fuse",
+        "merging",
+        "merge",
+        "attaching",
+        "attach",
+        "becoming one",
+        "melting together"
+      ],
+      "suggestions": [
+        "glowing",
+        "dancing",
+        "wrestling",
+        "swimming",
+        "biting",
+        "hugging",
+        "singing",
+        "swapping skin",
+        "sharing gills",
+        "spinning",
+        "shocking",
+        "cuddling",
+        "swallowing",
+        "racing"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Bonobos",
+      "question": "Bonobos often settle arguments by <BLANK>.",
+      "answer": "having sex",
+      "alternateSpellings": [
+        "sex",
+        "mating",
+        "having sex with each other",
+        "rubbing genitals",
+        "sexual contact"
+      ],
+      "suggestions": [
+        "grooming",
+        "screaming",
+        "throwing poop",
+        "sharing food",
+        "hugging",
+        "clapping",
+        "dancing",
+        "wrestling",
+        "sulking",
+        "kissing",
+        "staring contests",
+        "climbing trees",
+        "laughing",
+        "drumming"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Lingerie",
+      "question": "Roy Raymond founded Victoria's Secret after feeling <BLANK> buying lingerie for his wife in a department store.",
+      "answer": "embarrassed",
+      "alternateSpellings": [
+        "awkward",
+        "uncomfortable",
+        "ashamed",
+        "embarrassment",
+        "mortified"
+      ],
+      "suggestions": [
+        "ripped off",
+        "bored",
+        "aroused",
+        "confused",
+        "jealous",
+        "lost",
+        "inspired",
+        "underdressed",
+        "sweaty",
+        "furious",
+        "old",
+        "lonely",
+        "cheap",
+        "excited"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Ancient Rome",
+      "question": "The ancient Romans liked the contraceptive plant silphium so much that they made it <BLANK>.",
+      "answer": "extinct",
+      "alternateSpellings": [
+        "go extinct",
+        "die out",
+        "disappear"
+      ],
+      "suggestions": [
+        "illegal",
+        "their currency",
+        "a god",
+        "sacred",
+        "a pizza topping",
+        "a perfume",
+        "an emperor",
+        "holy",
+        "a wine",
+        "a tax",
+        "tea",
+        "a holiday",
+        "famous",
+        "a weapon"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Archaeology",
+      "question": "The oldest condoms ever found, at Dudley Castle in England, were made from <BLANK>.",
+      "answer": "animal intestines",
+      "alternateSpellings": [
+        "intestines",
+        "animal intestine",
+        "pig intestines",
+        "fish intestines",
+        "sheep intestines",
+        "animal gut",
+        "gut",
+        "guts",
+        "intestine"
+      ],
+      "suggestions": [
+        "linen",
+        "leather",
+        "tortoise shell",
+        "silk",
+        "wax",
+        "pig bladders",
+        "paper",
+        "goat skin",
+        "fish scales",
+        "tree bark",
+        "horn",
+        "wool",
+        "snake skin",
+        "tin"
+      ],
+      "x-rated": true
     }
   ],
   "final": [
@@ -9538,6 +10290,84 @@
         "Funny Felonies",
         "Mugshot Masters"
       ]
+    },
+    {
+      "category": "Jimmy Carter",
+      "question": "In a 1976 Playboy interview, Jimmy Carter admitted he had committed <BLANK> in his heart.",
+      "answer": "adultery",
+      "alternateSpellings": [
+        "lust",
+        "sins of lust"
+      ],
+      "suggestions": [
+        "murder",
+        "treason",
+        "fraud",
+        "gluttony",
+        "perjury",
+        "the worst sins",
+        "crimes",
+        "atrocities",
+        "tax evasion",
+        "sins against peanuts",
+        "vanity",
+        "envy",
+        "greed",
+        "blasphemy"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Landmarks",
+      "question": "In 2007, an American woman held a commitment ceremony to marry the <BLANK>.",
+      "answer": "Eiffel Tower",
+      "alternateSpellings": [
+        "Eiffel tower",
+        "eiffel tower"
+      ],
+      "suggestions": [
+        "Statue of Liberty",
+        "Golden Gate Bridge",
+        "Berlin Wall",
+        "Leaning Tower of Pisa",
+        "Empire State Building",
+        "Space Needle",
+        "Hoover Dam",
+        "Big Ben",
+        "Grand Canyon",
+        "Brooklyn Bridge",
+        "Sydney Opera House",
+        "Mount Rushmore",
+        "Great Wall of China",
+        "London Eye"
+      ],
+      "x-rated": true
+    },
+    {
+      "category": "Hugh Hefner",
+      "question": "Hugh Hefner is buried in the crypt right next to <BLANK>.",
+      "answer": "Marilyn Monroe",
+      "alternateSpellings": [
+        "Monroe",
+        "Marilyn"
+      ],
+      "suggestions": [
+        "his mother",
+        "Elvis",
+        "Playboy bunnies",
+        "his dog",
+        "Frank Sinatra",
+        "John Wayne",
+        "his first wife",
+        "James Dean",
+        "Charlie Chaplin",
+        "Bob Hope",
+        "Dean Martin",
+        "his butler",
+        "Walt Disney",
+        "Bettie Page"
+      ],
+      "x-rated": true
     }
   ]
 }
