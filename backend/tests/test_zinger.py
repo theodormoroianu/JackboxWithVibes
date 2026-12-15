@@ -1,0 +1,181 @@
+from __future__ import annotations
+
+import random
+from typing import Any
+
+import pytest
+
+from app.games.base import GameContext, GameError
+from app.games.zinger.game import (
+    PROMPTS_PATH,
+    Phase,
+    PromptBank,
+    Timings,
+    ZingerGame,
+    load_prompts,
+    spoken_vote_line,
+)
+from app.scheduler import FakeScheduler
+
+BANK = PromptBank(
+    normal=tuple(f"Prompt {i}" for i in range(30)),
+    personal=("Secret of {player}",),
+    final=("Final prompt",),
+)
+
+
+class Z:
+    def __init__(self, players: list[str]) -> None:
+        self.scheduler = FakeScheduler()
+        self.spoken: list[str] = []
+        ctx = GameContext(
+            scheduler=self.scheduler,
+            player_ids=players,
+            names={p: p.upper() for p in players},
+            notify=lambda: None,
+            rng=random.Random(7),
+            prefetch_speech=self.spoken.extend,
+        )
+        self.game = ZingerGame(ctx, bank=BANK, timings=Timings())
+        self.game.start()
+
+    def act(self, player: str, **action: Any) -> None:
+        self.game.handle_player_action(player, action)
+
+    def answer_all(self, skip: frozenset[str] = frozenset()) -> None:
+        assert self.game.phase is Phase.ANSWER
+        for p in self.game.players:
+            if p in skip:
+                continue
+            for pending in self.game.player_view(p)["pending"]:
+                self.act(p, type="answer", matchupId=pending["matchupId"], text=f"{p} says hi")
+
+    def vote_first(self) -> None:
+        """Every eligible voter votes for the first answer they can see."""
+        assert self.game.phase is Phase.VOTE
+        for p in self.game.players:
+            if self.game.phase is not Phase.VOTE:
+                return
+            view = self.game.player_view(p)
+            if view["canVote"]:
+                self.act(p, type="vote", answerId=view["answers"][0]["id"])
+
+
+@pytest.fixture
+def z() -> Z:
+    h = Z(["a", "b", "c"])
+    h.scheduler.run_next()  # intro -> answer
+    return h
+
+
+def test_prompt_file_loads() -> None:
+    bank = load_prompts(PROMPTS_PATH)
+    assert len(bank.normal) >= 100
+    assert all("{player}" in p for p in bank.personal)
+
+
+def test_each_player_gets_two_prompts_each_prompt_two_players(z: Z) -> None:
+    assert len(z.game.matchups) == 3
+    for p in "abc":
+        assert z.game.player_view(p)["toAnswer"] == 2
+    for m in z.game.matchups:
+        assert len(set(m.players)) == 2
+        assert "{player}" not in m.prompt
+
+
+def test_answers_validated(z: Z) -> None:
+    mid = z.game.player_view("a")["pending"][0]["matchupId"]
+    with pytest.raises(GameError, match="Type something"):
+        z.act("a", type="answer", matchupId=mid, text="   ")
+    other = next(m for m in z.game.matchups if "a" not in m.players)
+    with pytest.raises(GameError, match="not your prompt"):
+        z.act("a", type="answer", matchupId=other.id, text="hey")
+    z.act("a", type="answer", matchupId=mid, text="hey")
+    with pytest.raises(GameError, match="already answered"):
+        z.act("a", type="answer", matchupId=mid, text="again")
+
+
+def test_duel_voting_and_sweep(z: Z) -> None:
+    z.answer_all()
+    assert z.game.phase is Phase.VOTE
+    assert len(z.spoken) == 3  # vote lines prefetched for the narrator
+    m = z.game.matchups[0]
+    voter = next(p for p in "abc" if p not in m.players)
+    authors = z.game.player_view(m.players[0])
+    assert authors["canVote"] is False
+    view = z.game.player_view(voter)
+    # answers are anonymous
+    assert all(a["id"] not in "abc" for a in view["answers"])
+    with pytest.raises(GameError, match="can't vote"):
+        z.act(m.players[0], type="vote", answerId=view["answers"][0]["id"])
+    z.act(voter, type="vote", answerId=view["answers"][0]["id"])
+    assert z.game.phase is Phase.RESULT
+    winner = m.order[0]
+    # 1 voter of 1 = 100%, but a single voter can't make a sweep
+    assert m.points[winner] == 1000 + 100
+    assert not m.sweep
+    assert z.game.display_view()["results"][0]["author"] in m.players
+
+
+def test_forfeit_and_empty_matchups(z: Z) -> None:
+    z.answer_all(skip=frozenset({"a"}))
+    z.scheduler.run_next()  # answer timeout
+    # matchups with 'a' are forfeits won by the other player; no vote needed
+    phases = []
+    while z.game.phase is not Phase.SCORES:
+        phases.append(z.game.phase)
+        if z.game.phase is Phase.VOTE:
+            z.vote_first()
+        else:
+            z.scheduler.run_next()
+    assert Phase.RESULT in phases
+    assert z.game.scores["a"] == 0
+    assert z.game.scores["b"] > 0
+    assert z.game.scores["c"] > 0
+
+
+def test_full_game_with_final(z: Z) -> None:
+    for _ in range(2):
+        z.answer_all()
+        while z.game.phase is not Phase.SCORES:
+            if z.game.phase is Phase.VOTE:
+                z.vote_first()
+            else:
+                z.scheduler.run_next()
+        z.scheduler.run_next()  # scores -> intro
+        z.scheduler.run_next()  # intro -> answer
+    assert z.game.round.final
+    assert len(z.game.matchups) == 1
+    assert z.game.player_view("a")["toAnswer"] == 1
+    z.answer_all()
+    assert z.game.phase is Phase.VOTE
+    # In the final everyone votes, but never for themselves.
+    for p in "abc":
+        ids = [a["id"] for a in z.game.player_view(p)["answers"]]
+        assert z.game.matchups[0].answer_id(p) not in ids
+    z.vote_first()
+    assert z.game.phase is Phase.RESULT
+    z.scheduler.run_next()
+    z.scheduler.run_next()
+    assert z.game.phase is Phase.GAMEOVER
+    assert z.game.display_view()["gameWinners"]
+    assert z.scheduler.pending == 0
+
+
+def test_sweep_bonus_with_two_voters() -> None:
+    h = Z(["a", "b", "c", "d"])
+    h.scheduler.run_next()
+    h.answer_all()
+    m = h.game.matchups[0]
+    target = m.answer_id(m.order[0])
+    for p in "abcd":
+        if p not in m.players:
+            h.act(p, type="vote", answerId=target)
+    assert m.sweep
+    assert m.points[m.order[0]] == 1000 + 100 + 250
+    assert m.points[m.order[1]] == 0
+
+
+def test_spoken_vote_line() -> None:
+    assert spoken_vote_line("P", ["x", "y"]) == "P. x... or... y?"
+    assert spoken_vote_line("P", ["x", "y", "z"]) == "P. x ... y ... z"

@@ -1,0 +1,14 @@
+node_modules/
+frontend/dist/
+backend/.venv/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+backend/data/tts_cache/
+backend/data/voices/
+backend/data/kokoro/
+sounds/*
+!sounds/README.md
+.env
+*.tsbuildinfo

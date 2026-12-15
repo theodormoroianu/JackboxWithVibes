@@ -1,0 +1,125 @@
+import { useState } from "react";
+import { Countdown } from "../../components/Countdown";
+import { GameOverControls } from "../../components/GameOverControls";
+import { ScorePill, Wait } from "../../components/Wait";
+import type { ControllerProps } from "../types";
+import type { ZingerAction, ZingerPlayerView } from "./types";
+
+type Props = ControllerProps<ZingerPlayerView>;
+
+const MAX_ANSWER = 60;
+
+export function ZingerController({ game, me, isVip, send }: Props) {
+  const act = (action: ZingerAction): void => {
+    if ("vibrate" in navigator) navigator.vibrate(30);
+    send({ type: "game", action });
+  };
+  return (
+    <div className="controller">
+      <div className="controller__top">
+        <span className="badge badge--small">{game.roundName}</span>
+        <Countdown deadline={game.deadline} small />
+      </div>
+      {(() => {
+        switch (game.phase) {
+          case "intro":
+            return <Wait title="Get ready!" text="Look at the big screen." />;
+          case "answer": {
+            const next = game.pending[0];
+            if (!next) return <Wait title="All done!" text="Waiting for the slowpokes…" />;
+            return (
+              <AnswerForm
+                key={next.matchupId}
+                prompt={next.prompt}
+                progress={`${game.answered + 1} of ${game.toAnswer}`}
+                onSubmit={(text) => {
+                  act({ type: "answer", matchupId: next.matchupId, text });
+                }}
+              />
+            );
+          }
+          case "vote":
+            if (game.votedFor) return <Wait title="Vote locked in!" />;
+            if (game.canVote) {
+              return (
+                <div className="stack">
+                  <p className="question">{game.prompt}</p>
+                  <h2 className="controller__title">Which is funnier?</h2>
+                  {game.answers.map((a) => (
+                    <button
+                      key={a.id}
+                      type="button"
+                      className="big-button"
+                      onClick={() => {
+                        act({ type: "vote", answerId: a.id });
+                      }}
+                    >
+                      {a.text}
+                    </button>
+                  ))}
+                </div>
+              );
+            }
+            return game.isAuthor ? (
+              <Wait title="Your answer is up!" text="Sit back and look innocent." />
+            ) : (
+              <Wait title="Look at the screen!" />
+            );
+          case "result":
+          case "scores":
+            return (
+              <Wait title="Look at the screen!">
+                <ScorePill score={game.score} rank={game.rank} />
+              </Wait>
+            );
+          case "gameover":
+            return (
+              <Wait title={game.rank === 1 ? "You win!" : `You came #${game.rank}`}>
+                <ScorePill score={game.score} rank={game.rank} />
+                {isVip && <GameOverControls send={send} />}
+              </Wait>
+            );
+        }
+      })()}
+      <div className="controller__me">{me.name}</div>
+    </div>
+  );
+}
+
+function AnswerForm({
+  prompt,
+  progress,
+  onSubmit,
+}: {
+  prompt: string;
+  progress: string;
+  onSubmit: (text: string) => void;
+}) {
+  const [text, setText] = useState("");
+  return (
+    <form
+      className="stack"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (text.trim()) onSubmit(text.trim());
+      }}
+    >
+      <span className="hint">Prompt {progress}</span>
+      <p className="question prompt-card">{prompt}</p>
+      <input
+        className="text-input"
+        value={text}
+        maxLength={MAX_ANSWER}
+        placeholder="Something funny"
+        aria-label="Your answer"
+        autoComplete="off"
+        onChange={(e) => {
+          setText(e.target.value);
+        }}
+      />
+      <button type="submit" className="big-button big-button--go" disabled={!text.trim()}>
+        Send
+      </button>
+    </form>
+  );
+}

@@ -1,0 +1,529 @@
+"""Zinger: answer prompts, then battle head-to-head for the crowd's votes."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from enum import StrEnum
+from functools import cache
+from pathlib import Path
+from typing import ClassVar, Literal
+
+from app.games.base import CamelModel, Game, GameContext, GameError, GameInfo, JsonDict
+
+PROMPTS_PATH = Path(__file__).resolve().parents[3] / "data" / "games" / "zinger.json"
+MAX_ANSWER = 60
+BASE_POINTS = 1000
+WIN_BONUS = 100
+SWEEP_BONUS = 250
+PERSONAL_CHANCE = 0.25
+
+
+class Phase(StrEnum):
+    INTRO = "intro"
+    ANSWER = "answer"
+    VOTE = "vote"
+    RESULT = "result"
+    SCORES = "scores"
+    GAMEOVER = "gameover"
+
+
+@dataclass(frozen=True)
+class Timings:
+    intro: float = 5
+    answer: float = 90
+    final_answer: float = 60
+    vote: float = 20
+    result: float = 8
+    scores: float = 7
+
+
+@dataclass(frozen=True)
+class RoundPlan:
+    name: str
+    multiplier: int
+    final: bool = False
+
+
+ROUNDS = (
+    RoundPlan("Round One", 1),
+    RoundPlan("Round Two", 2),
+    RoundPlan("The Final Zinger", 3, final=True),
+)
+
+
+@dataclass(frozen=True)
+class PromptBank:
+    normal: tuple[str, ...]
+    personal: tuple[str, ...]
+    final: tuple[str, ...]
+
+
+def load_prompts(path: Path = PROMPTS_PATH) -> PromptBank:
+    with path.open(encoding="utf-8") as fh:
+        data = json.load(fh)
+    bank = PromptBank(
+        normal=tuple(str(p) for p in data.get("normal", [])),
+        personal=tuple(str(p) for p in data.get("personal", [])),
+        final=tuple(str(p) for p in data.get("final", [])),
+    )
+    if not bank.normal:
+        raise ValueError("prompt file has no 'normal' prompts")
+    return bank
+
+
+@cache
+def _default_bank() -> PromptBank:
+    return load_prompts()
+
+
+@dataclass
+class Matchup:
+    id: str
+    prompt: str
+    players: list[str]
+    answers: dict[str, str] = field(default_factory=dict)
+    votes: dict[str, str] = field(default_factory=dict)
+    """voter -> author voted for"""
+    points: dict[str, int] = field(default_factory=dict)
+    winners: list[str] = field(default_factory=list)
+    sweep: bool = False
+    order: list[str] = field(default_factory=list)
+    """Contenders in the (shuffled) order their answers are shown."""
+
+    @property
+    def contenders(self) -> list[str]:
+        """Authors who actually answered, in display order once voting starts."""
+        return self.order or [p for p in self.players if p in self.answers]
+
+    def answer_id(self, author: str) -> str:
+        return f"{self.id}a{self.contenders.index(author)}"
+
+    def author_of(self, answer_id: object) -> str | None:
+        for author in self.contenders:
+            if self.answer_id(author) == answer_id:
+                return author
+        return None
+
+
+# ---------------------------------------------------------------- views
+class AnswerView(CamelModel):
+    id: str
+    """Opaque per-matchup id; authors are revealed only in results."""
+    text: str
+
+
+class ResultLine(CamelModel):
+    author: str
+    text: str | None
+    voters: list[str]
+    points: int
+
+
+class ScoreLine(CamelModel):
+    id: str
+    score: int
+    delta: int
+
+
+class DisplayView(CamelModel):
+    game_id: Literal["zinger"] = "zinger"
+    phase: Phase
+    phase_started_at: int
+    deadline: int | None
+    round_name: str
+    multiplier: int
+    is_final: bool
+    matchup_number: int
+    matchup_count: int
+    prompt: str | None
+    vote_line: str | None
+    answers: list[AnswerView]
+    voters: list[str]
+    done: list[str]
+    results: list[ResultLine]
+    winners: list[str]
+    sweep: bool
+    forfeit: bool
+    scores: list[ScoreLine]
+    game_winners: list[str]
+
+
+class PendingPrompt(CamelModel):
+    matchup_id: str
+    prompt: str
+
+
+class PlayerView(CamelModel):
+    game_id: Literal["zinger"] = "zinger"
+    phase: Phase
+    deadline: int | None
+    round_name: str
+    is_final: bool
+    pending: list[PendingPrompt]
+    answered: int
+    to_answer: int
+    prompt: str | None
+    answers: list[AnswerView]
+    is_author: bool
+    can_vote: bool
+    voted_for: str | None
+    score: int
+    delta: int
+    rank: int
+
+
+def spoken_vote_line(prompt: str, answers: list[str]) -> str:
+    if len(answers) == 2:
+        return f"{prompt}. {answers[0]}... or... {answers[1]}?"
+    return f"{prompt}. " + " ... ".join(answers)
+
+
+class ZingerGame(Game):
+    info: ClassVar[GameInfo] = GameInfo(
+        id="zinger",
+        title="Zinger",
+        tagline="Write the funniest answer. Win the crowd.",
+        min_players=3,
+        max_players=8,
+    )
+
+    def __init__(
+        self,
+        ctx: GameContext,
+        bank: PromptBank | None = None,
+        timings: Timings | None = None,
+    ) -> None:
+        super().__init__(ctx)
+        self.bank = bank or _default_bank()
+        self.timings = timings or Timings()
+        self.players = list(ctx.player_ids)
+        self.phase = Phase.INTRO
+        self.phase_started_at = ctx.scheduler.now()
+        self.round_index = 0
+        self.matchups: list[Matchup] = []
+        self.current = 0
+        self.answer_order: list[str] = []
+        self.scores: dict[str, int] = dict.fromkeys(self.players, 0)
+        self.deltas: dict[str, int] = dict.fromkeys(self.players, 0)
+        used = ctx.storage.setdefault("used_prompts", set())
+        assert isinstance(used, set)
+        self.used: set[str] = used
+
+    # ------------------------------------------------------------ helpers
+    @property
+    def round(self) -> RoundPlan:
+        return ROUNDS[self.round_index]
+
+    @property
+    def finished(self) -> bool:
+        return self.phase is Phase.GAMEOVER
+
+    @property
+    def matchup(self) -> Matchup | None:
+        if self.phase in (Phase.VOTE, Phase.RESULT) and self.current < len(self.matchups):
+            return self.matchups[self.current]
+        return None
+
+    def _enter(
+        self,
+        phase: Phase,
+        seconds: float | None = None,
+        on_timeout: Callable[[], None] | None = None,
+    ) -> None:
+        self.phase = phase
+        self.phase_started_at = self.ctx.scheduler.now()
+        self.clear_timer()
+        if seconds is not None and on_timeout is not None:
+            self.set_timer(seconds, on_timeout)
+        self.ctx.notify()
+
+    def _require(self, *phases: Phase) -> None:
+        if self.phase not in phases:
+            raise GameError("Not right now!")
+
+    def _draw(self, pool: tuple[str, ...], count: int) -> list[str]:
+        fresh = [p for p in pool if p not in self.used]
+        if len(fresh) < count:
+            self.used.difference_update(pool)
+            fresh = list(pool)
+        self.ctx.rng.shuffle(fresh)
+        picked = fresh[:count]
+        self.used.update(picked)
+        return picked
+
+    def _personalise(self, prompt: str, authors: list[str]) -> str:
+        others = [p for p in self.players if p not in authors] or self.players
+        name = self.ctx.names.get(self.ctx.rng.choice(others), "someone")
+        return prompt.replace("{player}", name)
+
+    # ------------------------------------------------------------ flow
+    def start(self) -> None:
+        self._start_round()
+
+    def _start_round(self) -> None:
+        self.deltas = dict.fromkeys(self.players, 0)
+        self._enter(Phase.INTRO, self.timings.intro, self._start_answering)
+
+    def _build_matchups(self) -> list[Matchup]:
+        if self.round.final:
+            prompt = self._draw(self.bank.final or self.bank.normal, 1)[0]
+            return [
+                Matchup(id="m0", prompt=self._personalise(prompt, []), players=list(self.players))
+            ]
+        order = list(self.players)
+        self.ctx.rng.shuffle(order)
+        n = len(order)
+        # Each player gets two prompts; each prompt goes to two neighbours in the circle.
+        personal_count = sum(1 for _ in range(n) if self.ctx.rng.random() < PERSONAL_CHANCE)
+        personal_count = min(personal_count, len(self.bank.personal))
+        prompts = self._draw(self.bank.personal, personal_count) + self._draw(
+            self.bank.normal, n - personal_count
+        )
+        self.ctx.rng.shuffle(prompts)
+        matchups = []
+        for i, prompt in enumerate(prompts):
+            pair = [order[i], order[(i + 1) % n]]
+            matchups.append(
+                Matchup(id=f"m{i}", prompt=self._personalise(prompt, pair), players=pair)
+            )
+        return matchups
+
+    def _start_answering(self) -> None:
+        self.matchups = self._build_matchups()
+        self.current = 0
+        seconds = self.timings.final_answer if self.round.final else self.timings.answer
+        self._enter(Phase.ANSWER, seconds, self._finish_answering)
+
+    def _prompts_for(self, pid: str) -> list[Matchup]:
+        return [m for m in self.matchups if pid in m.players]
+
+    def _all_answered(self, pid: str) -> bool:
+        return all(pid in m.answers for m in self._prompts_for(pid))
+
+    def _finish_answering(self) -> None:
+        for m in self.matchups:
+            order = [p for p in m.players if p in m.answers]
+            self.ctx.rng.shuffle(order)
+            m.order = order
+        self.ctx.prefetch_speech(
+            [self._vote_line(m) for m in self.matchups if len(m.contenders) > 1]
+        )
+        self.current = 0
+        self._start_matchup()
+
+    def _start_matchup(self) -> None:
+        while self.current < len(self.matchups):
+            m = self.matchups[self.current]
+            if len(m.contenders) > 1:
+                self._enter(Phase.VOTE, self.timings.vote, self._score_matchup)
+                return
+            if m.contenders:  # forfeit: the only answer wins outright
+                self._award(m, {m.contenders[0]: BASE_POINTS * self.round.multiplier})
+                m.winners = list(m.contenders)
+                self._enter(Phase.RESULT, self.timings.result, self._next_matchup)
+                return
+            self.current += 1  # nobody answered at all: skip silently
+        self._enter(Phase.SCORES, self.timings.scores, self._advance)
+
+    def _voters(self, m: Matchup) -> list[str]:
+        if self.round.final:
+            return list(self.players)
+        return [p for p in self.players if p not in m.players]
+
+    def _award(self, m: Matchup, points: dict[str, int]) -> None:
+        m.points = points
+        for pid, pts in points.items():
+            self.scores[pid] += pts
+            self.deltas[pid] += pts
+
+    def _score_matchup(self) -> None:
+        m = self.matchups[self.current]
+        mult = self.round.multiplier
+        counts = dict.fromkeys(m.contenders, 0)
+        for author in m.votes.values():
+            counts[author] += 1
+        total = sum(counts.values())
+        points = {
+            a: round(BASE_POINTS * mult * c / total) if total else 0 for a, c in counts.items()
+        }
+        best = max(counts.values(), default=0)
+        if best > 0:
+            m.winners = [a for a, c in counts.items() if c == best]
+            for w in m.winners:
+                points[w] += WIN_BONUS * mult
+            if not self.round.final and best == total and len(self._voters(m)) > 1:
+                m.sweep = True
+                points[m.winners[0]] += SWEEP_BONUS * mult
+        self._award(m, points)
+        self._enter(Phase.RESULT, self.timings.result, self._next_matchup)
+
+    def _next_matchup(self) -> None:
+        self.current += 1
+        self._start_matchup()
+
+    def _advance(self) -> None:
+        if self.round_index + 1 < len(ROUNDS):
+            self.round_index += 1
+            self._start_round()
+        else:
+            self._enter(Phase.GAMEOVER)
+
+    # ------------------------------------------------------------ actions
+    def handle_player_action(self, player_id: str, action: JsonDict) -> None:
+        if player_id not in self.scores:
+            raise GameError("You are not in this game")
+        match action.get("type"):
+            case "answer":
+                self._act_answer(player_id, action.get("matchupId"), action.get("text"))
+            case "vote":
+                self._act_vote(player_id, action.get("answerId"))
+            case _:
+                raise GameError("Unknown action")
+
+    def _act_answer(self, pid: str, matchup_id: object, text: object) -> None:
+        self._require(Phase.ANSWER)
+        m = next((m for m in self.matchups if m.id == matchup_id), None)
+        if m is None or pid not in m.players:
+            raise GameError("That's not your prompt")
+        if pid in m.answers:
+            raise GameError("You already answered that one")
+        if not isinstance(text, str) or not text.strip():
+            raise GameError("Type something!")
+        m.answers[pid] = " ".join(text.split())[:MAX_ANSWER]
+        self.ctx.notify()
+        if all(self._all_answered(p) for p in self.players):
+            self._finish_answering()
+
+    def _act_vote(self, pid: str, answer_id: object) -> None:
+        self._require(Phase.VOTE)
+        m = self.matchups[self.current]
+        if pid not in self._voters(m):
+            raise GameError("You can't vote on this one")
+        if pid in m.votes:
+            raise GameError("You already voted")
+        author = m.author_of(answer_id)
+        if author is None:
+            raise GameError("Unknown answer")
+        if author == pid:
+            raise GameError("You can't vote for yourself!")
+        m.votes[pid] = author
+        self.ctx.notify()
+        if all(v in m.votes for v in self._voters(m)):
+            self._score_matchup()
+
+    def handle_display_action(self, action: JsonDict) -> None:
+        if action.get("type") != "skip":
+            raise GameError("Unknown action")
+        match self.phase:
+            case Phase.INTRO:
+                self._start_answering()
+            case Phase.ANSWER:
+                self._finish_answering()
+            case Phase.VOTE:
+                self._score_matchup()
+            case Phase.RESULT:
+                self._next_matchup()
+            case Phase.SCORES:
+                self._advance()
+            case Phase.GAMEOVER:
+                pass
+
+    # ------------------------------------------------------------ views
+    def _answers(self, m: Matchup) -> list[AnswerView]:
+        return [AnswerView(id=m.answer_id(a), text=m.answers[a]) for a in m.contenders]
+
+    def _vote_line(self, m: Matchup) -> str:
+        return spoken_vote_line(m.prompt, [m.answers[a] for a in m.contenders])
+
+    def _done(self) -> list[str]:
+        if self.phase is Phase.ANSWER:
+            return [p for p in self.players if self._all_answered(p)]
+        m = self.matchup
+        if self.phase is Phase.VOTE and m is not None:
+            return list(m.votes)
+        return []
+
+    def _score_lines(self) -> list[ScoreLine]:
+        lines = [ScoreLine(id=p, score=self.scores[p], delta=self.deltas[p]) for p in self.players]
+        return sorted(lines, key=lambda s: -s.score)
+
+    def _results(self, m: Matchup) -> list[ResultLine]:
+        lines = [
+            ResultLine(
+                author=a,
+                text=m.answers.get(a),
+                voters=[v for v, c in m.votes.items() if c == a],
+                points=m.points.get(a, 0),
+            )
+            for a in m.players
+        ]
+        if self.round.final:
+            lines = [line for line in lines if line.text is not None]
+            lines.sort(key=lambda line: -line.points)
+        return lines
+
+    def display_view(self) -> JsonDict:
+        m = self.matchup
+        voting = self.phase is Phase.VOTE and m is not None
+        over = self.phase is Phase.GAMEOVER
+        best = max(self.scores.values(), default=0)
+        return DisplayView(
+            phase=self.phase,
+            phase_started_at=int(self.phase_started_at * 1000),
+            deadline=self.deadline_ms(),
+            round_name=self.round.name,
+            multiplier=self.round.multiplier,
+            is_final=self.round.final,
+            matchup_number=self.current + 1,
+            matchup_count=len(self.matchups),
+            prompt=m.prompt if m else None,
+            vote_line=self._vote_line(m) if voting and m else None,
+            answers=self._answers(m) if m else [],
+            voters=self._voters(m) if m else [],
+            done=self._done(),
+            results=self._results(m) if m and self.phase is Phase.RESULT else [],
+            winners=m.winners if m and self.phase is Phase.RESULT else [],
+            sweep=bool(m and m.sweep and self.phase is Phase.RESULT),
+            forfeit=bool(m and self.phase is Phase.RESULT and len(m.contenders) == 1),
+            scores=self._score_lines(),
+            game_winners=[p for p in self.players if self.scores[p] == best] if over else [],
+        ).dump()
+
+    def player_view(self, player_id: str) -> JsonDict:
+        m = self.matchup
+        mine = self._prompts_for(player_id) if self.phase is Phase.ANSWER else []
+        lines = self._score_lines()
+        rank = next((i + 1 for i, s in enumerate(lines) if s.id == player_id), 0)
+        is_author = bool(m and player_id in m.contenders)
+        voting = self.phase is Phase.VOTE and m is not None
+        answers: list[AnswerView] = []
+        voted_for: str | None = None
+        if m is not None:
+            own = m.answer_id(player_id) if player_id in m.contenders else None
+            if voting:
+                answers = [a for a in self._answers(m) if a.id != own]
+            if player_id in m.votes:
+                voted_for = m.answer_id(m.votes[player_id])
+        return PlayerView(
+            phase=self.phase,
+            deadline=self.deadline_ms(),
+            round_name=self.round.name,
+            is_final=self.round.final,
+            pending=[
+                PendingPrompt(matchup_id=x.id, prompt=x.prompt)
+                for x in mine
+                if player_id not in x.answers
+            ],
+            answered=sum(1 for x in mine if player_id in x.answers),
+            to_answer=len(mine),
+            prompt=m.prompt if m else None,
+            answers=answers,
+            is_author=is_author,
+            can_vote=bool(voting and m and player_id in self._voters(m) and answers),
+            voted_for=voted_for,
+            score=self.scores.get(player_id, 0),
+            delta=self.deltas.get(player_id, 0),
+            rank=rank,
+        ).dump()
