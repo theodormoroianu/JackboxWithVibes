@@ -4,6 +4,7 @@ import { useAudio, useAudioState } from "../audio/hooks";
 import { AudioEngine } from "../audio/engine";
 import { Backdrop } from "../components/Backdrop";
 import { Fit } from "../components/Fit";
+import { FullscreenButton } from "../components/FullscreenButton";
 import { GAME_MODULES } from "../games/registry";
 import { useRoom } from "../net/useRoom";
 import type { ClientMessage } from "../protocol";
@@ -108,6 +109,7 @@ function AudioToggles() {
           {k === "music" ? "♫" : k === "sfx" ? "🔔" : "🎙"} {k}
         </button>
       ))}
+      <FullscreenButton />
     </div>
   );
 }
