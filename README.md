@@ -1,144 +1,205 @@
-# Party Box
+<div align="center">
 
-A local party-game server in the style of couch party games: one shared screen
-(TV / laptop) and everyone plays on their phones in the browser. Ships with:
+# 🎉 Party Box
 
-- **Fakeout** (2–8 players): bluffing trivia. Write fake answers, find the real one.
-- **Zinger** (3–8 players): write funny answers to prompts, then face off head-to-head for
-  the crowd's votes.
-- **Hot Seat** (3–8 players): everyone answers a question about one player, then guesses
-  which answer that player really wrote.
-- **Impostor** (3–8 players): everyone knows the secret place except the impostor. Talk,
-  ask questions, and vote them out before they figure out where you are.
-- **Sketchy** (3–8 players): everyone draws a secret prompt on their phone, then makes up
-  titles for the others' drawings. Spot the real title, fool everyone with yours.
+**Five party games for one TV and a room full of phones.**<br>
+No app to install, no accounts: scan the QR code and play in the browser.
 
-Every game has an **18+** toggle in the lobby (off by default). With it on, half the
-content is adults-only: every other Fakeout question and Hot Seat turn, half of each
-Zinger round's prompts, half of the Impostor places shown and half of the Sketchy prompts dealt. In the game files, those entries are marked `"x-rated": true`
-(Hot Seat keeps them in its `spicy` list).
+![The lobby: pick a game on the TV, join from your phone](docs/screenshots/lobby.jpg)
 
-## Run it
+**Fakeout** · **Zinger** · **Hot Seat** · **Impostor** · **Sketchy**
+
+</div>
+
+---
+
+## ⚡ Quick start
 
 ```bash
 ./run.sh
 ```
 
-It prints two URLs:
+1. Open **`http://<your-lan-ip>:8000/display/`** on the TV or laptop and click once (browsers need
+   a click before they play sound).
+2. Everyone scans the QR code on screen (or opens `http://<your-lan-ip>:8000/`) and types a name.
+3. The first player in is the **VIP**: they pick the game and press start.
 
-- **Players**: `http://<your-lan-ip>:8000/` (or scan the QR code on the display)
-- **Display**: `http://<your-lan-ip>:8000/display/`. Open it on the TV and click once to enable sound.
+Phones must be on the same Wi-Fi as the server. Firewall in the way? `sudo ufw allow 8000/tcp`.
+Settings (env vars): `PORT`, `PARTYBOX_URL` (overrides the join URL), `NARRATION_VOICE`.
 
-Phones must be on the same Wi-Fi. If your firewall blocks it: `sudo ufw allow 8000/tcp`.
-Env vars: `PORT`, `PARTYBOX_URL` (override the join URL), `NARRATION_VOICE`.
+---
 
-## Fakeout rules
+## 🎮 The games
+
+### 🤥 Fakeout: *lie to your friends, find the truth* (2–8 players)
+
+![Fakeout: pick the truth among everyone's lies](docs/screenshots/fakeout.jpg)
+
+A weird-but-true fact goes up with a blank. Everyone writes a **lie** good enough to pass for
+the real answer, then tries to spot the truth among all the lies.
+
+![Fakeout reveal: the truth gets stamped](docs/screenshots/fakeout-reveal.jpg)
+
+<details>
+<summary><b>Rules & scoring</b></summary>
 
 1. A player picks a category.
-2. Everyone writes a **lie** that sounds like the real answer. Type the truth and you
-   get told to try again. Stuck? **Lie for me** offers suggestions.
-3. All lies and the truth are shown. Pick what you think is true, and ♥ the lies you love.
-4. Find the truth: **+1000**. Each player who falls for your lie: **+500**.
-5. Round two doubles points; the Final Fakeout triples them.
+2. Everyone writes a lie. Type the actual truth and you're told to try again. Stuck? **Lie for
+   me** offers suggestions.
+3. All the lies plus the truth are shown. Pick what you think is true, and ♥ the lies you love.
+4. Find the truth: **+1000**. Every player who falls for your lie: **+500**.
+5. Round two doubles the points; the Final Fakeout triples them.
 
-Questions live in `backend/data/games/fakeout.json`.
+Questions: `backend/data/games/fakeout.json`.
+</details>
 
-## Zinger rules
+### 🎤 Zinger: *the funniest answer wins* (3–8 players)
+
+![Zinger: two answers face off and the room votes](docs/screenshots/zinger.jpg)
+
+Everyone answers silly prompts on their phone. Then the answers face off **head-to-head** on
+the TV and the room votes for the funnier one. Win every vote for a **SWEEP!**
+
+![Zinger: a clean sweep](docs/screenshots/zinger-sweep.jpg)
+
+<details>
+<summary><b>Rules & scoring</b></summary>
 
 1. Every player gets two prompts; each prompt goes to two players.
-2. Matchups are shown one by one. Everyone else votes for the funnier answer.
+2. Matchups are shown one at a time and everyone else votes.
 3. Points: your share of the votes × 1000, +100 for winning, +250 for a clean sweep.
-4. Round two doubles points. In the Final Zinger everyone answers the same prompt and votes
-   for their favourite (triple points).
+4. Round two doubles points. In the **Final Zinger** everyone answers the same prompt and
+   votes for their favourite (triple points).
 
-Prompts are in `backend/data/games/zinger.json` (`normal`, `personal` with a `{player}`
-placeholder filled with a random player's name, and `final`). Add your own there.
+Prompts: `backend/data/games/zinger.json` (`normal`, `personal` with a `{player}` placeholder
+filled with a random player's name, and `final`).
+</details>
 
-## Hot Seat rules
+### 🔥 Hot Seat: *how well do you really know your friends?* (3–8 players)
 
-1. Each turn one player is in the hot seat; the next player picks one of three questions
-   about them ("How often does BO actually shower?").
-2. Everyone answers, the hot seat honestly, the others with what they think the hot seat said.
+![Hot Seat: someone's in the hot seat](docs/screenshots/hotseat.jpg)
+
+One player is in the hot seat. Everyone answers a question about them: the hot seat answers
+honestly, everyone else writes what they *think* the hot seat said. Then: which answer is
+the real one? The answers are revealed one by one, the real one last.
+
+![Hot Seat: the real answer is revealed last](docs/screenshots/hotseat-reveal.jpg)
+
+<details>
+<summary><b>Rules & scoring</b></summary>
+
+1. Each turn, one player is in the hot seat and the next player picks one of three questions
+   about them ("How often does MIRA actually shower?").
+2. Everyone answers: the hot seat honestly, the others with what they think the hot seat said.
 3. Everyone else guesses which answer is real.
-4. Right guess: **+1000**. Each player who picks your fake as the real one: **+500**.
-   Same answer as the hot seat ("mind reader"): **+1000**. The hot seat gets **+250** per
-   player who knew them.
+4. Right guess: **+1000**. Every player who picks your fake: **+500**. Same answer as the hot
+   seat ("mind reader"): **+1000**. The hot seat gets **+250** per player who knew them.
 
-Questions are in `backend/data/games/hotseat.json` (`normal` and `spicy`, `{name}` is the
-player in the hot seat). Turn on *18+* in the lobby for the NSFW ones.
+Questions: `backend/data/games/hotseat.json` (`normal` and `spicy`; `{name}` is the player in
+the hot seat).
+</details>
 
-## Impostor rules
+### 🕵️ Impostor: *one of you has no idea where you are* (3–8 players)
 
-1. Every round, phones and the TV show 12 places (a fresh selection each time). One player
-   is secretly the impostor; everyone else (the crew) knows which place it is. Hold your
-   card on the phone to see your role; it hides again when you let go.
-2. Out loud, players take turns asking each other questions about the place. The crew
-   proves they know it without saying it; the impostor bluffs. Tap places on your phone to
-   cross them off.
-3. Anyone can **call a vote**, and the timer running out forces one. Catch the impostor
-   and they get one last guess at the place. A tie or a wrong accusation and they escape.
-4. The impostor can also **guess the place** at any time (the button is on every phone so it
-   doesn't give them away). Right: they win; wrong: the crew wins.
-5. Crew win: **+1000** each, **+250** if you voted for the impostor. Impostor: **+2000**
-   for escaping, **+1500** for a last-chance steal, **+3000** for naming the place
-   mid-round. *Quick game* in the lobby plays 3 rounds of 3 minutes instead of 5 of 5.
+![Impostor: the places on the TV, your secret role on the phone](docs/screenshots/impostor.jpg)
 
-Places are in `backend/data/games/impostor.json`. `scripts/get_places.py` downloads a photo
-for each one (openly licensed, via Openverse; `query` is the search used) into
-`art/places/`, with credits in `art/places/CREDITS.txt`. Without them the cards show just the
-emoji. Don't like a picture? `scripts/get_places.py --redo "Bank" --pick 2` takes another
-search result.
+Everyone knows the secret place, except the **impostor**. Take turns asking each other
+questions out loud. The crew has to prove they know the place without giving it away, while
+the impostor bluffs and tries to work it out.
 
-## Sketchy rules
+<details>
+<summary><b>Rules & scoring</b></summary>
 
-1. Everyone gets a different secret prompt ("A cat filing its taxes") and draws it on their
-   phone in 90 seconds: black ink and your own colour, thin or thick, undo, no eraser. The
-   drawing is saved as you go, so a reload or the timer running out doesn't lose it.
+1. Every round the TV and phones show 12 places (or 16 with the *4×4 places* option). Hold
+   your card on the phone to see your role; it hides again when you let go.
+2. Ask each other questions about the place. Tap places on your phone to cross them off.
+3. Anyone can **call a vote**, and the timer running out forces one. Catch the impostor and
+   they get one last guess at the place. A tie or a wrong accusation and they escape.
+4. The impostor can **guess the place** at any time (the button is on every phone, so it
+   doesn't give them away). Right: they win. Wrong: the crew wins.
+5. Crew win: **+1000** each, **+250** for voting for the impostor. Impostor: **+2000** for
+   escaping, **+1500** for a last-chance steal, **+3000** for naming the place mid-round.
+   *Quick game* plays 3 rounds of 3 minutes instead of 5 of 5.
+
+Places: `backend/data/games/impostor.json`. The photos in `art/places/` are openly licensed
+(found via Openverse by `scripts/get_places.py`; credits in `art/places/CREDITS.txt`).
+Don't like one? `scripts/get_places.py --redo "Bank" --pick 2` takes another search result.
+</details>
+
+### ✏️ Sketchy: *bad drawings, good lies* (3–8 players)
+
+![Sketchy: draw your secret prompt, then everyone makes up a title](docs/screenshots/sketchy.jpg)
+
+Everyone gets a secret prompt and draws it with their finger. Each masterpiece then goes up
+on the TV, and everyone else makes up a **fake title** for it. Can you spot what the artist
+was *actually* trying to draw?
+
+<details>
+<summary><b>Rules & scoring</b></summary>
+
+1. Everyone gets a different secret prompt ("A cat filing its taxes") and has 90 seconds to
+   draw it: black ink plus your own colour, thin or thick, undo, no eraser. The drawing is
+   saved as you go, so a reload or the timer running out doesn't lose it.
 2. One drawing at a time goes up on the TV. Everyone except the artist writes a fake title.
-   Write the real one by accident and you score **+1000** straight away (and skip voting).
-   With fewer than 3 titles the house adds decoys.
+   Write the real one by accident and you score **+1000** straight away. If fewer than 3
+   titles come in, the house adds decoys.
 3. Everyone except the artist votes for the title they think is real.
-4. Right vote: **+1000**, and the artist gets **+500** for each player who found it. Each
-   vote for your fake title: **+500**. *2 rounds* in the lobby plays a second round worth
-   double.
+4. Right vote: **+1000**, and the artist gets **+500** for each player who found it. Every
+   vote for your fake title: **+500**. *2 rounds* adds a second round worth double.
 
-Prompts are in `backend/data/games/sketchy.json` (at most 45 characters; `"x-rated": true`
-for 18+).
+Prompts: `backend/data/games/sketchy.json` (at most 45 characters each).
+</details>
 
-## Voice & sound
+---
 
-**Narrator.** Nothing is synthesised during a game: every line the host can say is recorded
-ahead of time and played from `backend/data/narration/<voice>/<hash>.wav`. That covers the
-host lines in `backend/data/host.json` and the Fakeout/Zinger questions. Player answers,
-names and Hot Seat questions are never read aloud. Unrecorded lines are skipped silently.
+## 🌶️ 18+ mode
 
-Record (or top up after editing questions or `host.json`) with the offline tool. It's slow
-and CPU-heavy, so limit the cores:
+Every game has an **18+** toggle in the lobby (off by default). With it on, **half** the
+content is adults-only: every other Fakeout question and Hot Seat turn, half of each Zinger
+round's prompts, half of the Impostor places shown, and half of the Sketchy prompts dealt.
+In the game files these entries are marked `"x-rated": true` (Hot Seat keeps them in its
+`spicy` list).
+
+## 🔌 Dropped connections
+
+Phones lock, Wi-Fi blips, people reload. Each phone remembers its player, so a reload puts it
+straight back in its seat. Mid-game, a player whose phone died can rejoin **from another
+device**: joining asks *"MIRA lost their connection. Is that you?"* A seat whose phone is still
+connected can't be taken. In the lobby, a dropped player simply joins again with their name.
+
+## 🔊 Voice, music & sound
+
+**The host talks.** Every line the host says is pre-recorded and played from
+`backend/data/narration/<voice>/`. That covers the host lines in `backend/data/host.json` and
+the Fakeout/Zinger questions. Nothing is synthesised during a game, and player names and
+answers are never read aloud. Lines that aren't recorded yet are skipped silently.
+
+To record new or edited lines (slow and CPU-heavy, so limit the cores):
 
 ```bash
 cd tools/narrate && uv run narrate.py --cores 8
 cd backend && uv run python -m app.narration status   # how much is recorded
 ```
 
-`NARRATION_VOICE` (default `chatterbox-puck`) picks the folder; voices are configured in
-`tools/narrate/voices.json`.
+`NARRATION_VOICE` (default `chatterbox-puck`) picks the voice folder; voices are configured
+in `tools/narrate/voices.json`.
 
-**Sound effects.** `scripts/get_sounds.sh` downloads CC0/CC-BY effect packs from
-OpenGameArt (joins, votes, reveals, fanfares, applause) into `sounds/`, credits in
-`sounds/SFX-CREDITS.txt`. Without them the display uses synthesised effects.
+**Music and effects** are included in `sounds/`: tracks by Kevin MacLeod (incompetech.com,
+CC BY 4.0) and CC0/CC-BY effects from OpenGameArt. Credits are in `sounds/CREDITS.txt` and
+`sounds/SFX-CREDITS.txt`. Any of them can be replaced with your own file; see
+[`sounds/README.md`](sounds/README.md). Without the files, the display falls back to
+synthesised sounds.
 
-**Music.** `scripts/get_music.sh` downloads lounge/jazz tracks by Kevin MacLeod
-(incompetech.com, CC BY 4.0) into `sounds/`. Without them the display plays built-in
-synthesised loops. Any music or effect can be replaced with your own file, see [`sounds/README.md`](sounds/README.md).
+The display has music / sfx / voice toggles (bottom-right) and host controls (bottom-left:
+skip, back to the menu).
 
-The display has music / sfx / voice toggles (bottom-right) and host controls
-(bottom-left: skip, back to menu).
+---
 
-## Development
+## 🛠️ Development
 
 ```bash
 # backend (FastAPI, Python 3.12+)
-cd backend && uv sync && ../scripts/get_music.sh && ../scripts/get_sounds.sh
+cd backend && uv sync
 uv run ruff check . && uv run ruff format --check . && uv run mypy app tests && uv run pytest
 uv run uvicorn app.main:app --reload --host 0.0.0.0     # :8000
 
@@ -148,27 +209,20 @@ npm run check      # tsc + eslint (strict type-checked) + vitest
 npm run dev        # :5173, proxies /ws /api /sounds to :8000
 ```
 
-## Adding a game
+### Adding a game
+
+The room (lobby, joining, VIP, reconnects, picking a game, play again) is shared by every
+game. A new game is three pieces:
 
 1. **Backend**: subclass `Game` (`backend/app/games/base.py`) in
-   `backend/app/games/<id>/game.py`: implement `start`, `handle_player_action`,
-   `handle_display_action`, `display_view`, `player_view`, `finished`. Use
-   `self.set_timer()` for phases and `self.ctx.notify()` after state changes. Register it in
+   `backend/app/games/<id>/game.py` and implement `start`, `handle_player_action`,
+   `handle_display_action`, `display_view`, `player_view` and `finished`. Use
+   `self.set_timer()` for phases and `self.ctx.notify()` after state changes. Lobby toggles go
+   in `GameInfo.options` and arrive in `ctx.options`. Register the game in
    `backend/app/games/registry.py`.
-2. **Frontend**: create `frontend/src/games/<id>/` with a `Display` (shared screen) and a
-   `Controller` (phone) component, and add it to `frontend/src/games/registry.ts`.
-   Use `useAudio()` for music, effects and `host(game, key)` lines from `backend/data/host.json`.
-   On/off settings go in `GameInfo.options`; the lobby shows them as toggles and the
-   game reads them from `ctx.options`.
-
-3. **Content**: put the game's questions/prompts in `backend/data/games/<id>.json`, one file
-   per game, with a `description` explaining the fields. Mark adult entries `"x-rated": true` and add
+2. **Frontend**: create `frontend/src/games/<id>/` with a `Display` (TV) and a `Controller`
+   (phone) component, and add it to `frontend/src/games/registry.ts`. `useAudio()` gives you
+   music, effects and `host(game, key)` lines from `backend/data/host.json`.
+3. **Content**: put the questions/prompts in `backend/data/games/<id>.json` with a
+   `description` explaining the fields. Mark adult entries `"x-rated": true` and add
    `spicy_option()` to the game's options so the 18+ toggle controls them.
-
-The room (lobby, joining, VIP, reconnects, picking a game, play again) is shared by all games.
-
-Reconnects: each phone remembers its player in local storage, so a reload or a network
-blip puts it straight back in its seat. During a game, a seat whose phone dropped out can
-be taken by another device: joining asks "ANA lost their connection. Is that you?" (or
-lists everyone who dropped out). A seat whose phone is still connected can't be taken. In
-the lobby, a dropped player is simply removed and joins again with their name.
