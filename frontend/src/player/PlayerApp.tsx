@@ -7,7 +7,7 @@ import { GAME_MODULES } from "../games/registry";
 import { useRoom } from "../net/useRoom";
 import type { ClientMessage, RejoinMessage, RoomView, Send } from "../protocol";
 import { loadIdentity, saveIdentity } from "./identity";
-import { JoinForm } from "./JoinForm";
+import { JoinForm, MAX_NAME } from "./JoinForm";
 
 export function PlayerApp() {
   const [initialName] = useState(() => loadIdentity().name);
@@ -43,6 +43,11 @@ export function PlayerApp() {
 
   const room = state?.room;
   const me = room?.players.find((p) => p.id === you);
+
+  // Remember the name the server settled on, e.g. after a rename.
+  useEffect(() => {
+    if (me?.name) saveIdentity({ ...loadIdentity(), name: me.name });
+  }, [me?.name]);
   const game = state?.game ?? null;
   const module = game ? GAME_MODULES[game.gameId] : undefined;
 
@@ -87,7 +92,7 @@ export function PlayerApp() {
   );
 }
 
-function PlayerLobby({
+export function PlayerLobby({
   room,
   meId,
   send,
@@ -104,7 +109,7 @@ function PlayerLobby({
   return (
     <div className="stack pop-in">
       {me && <Avatar color={me.color} size={140} label={me.name} />}
-      <h2 className="controller__title">{me?.name}</h2>
+      {me && <NameEditor name={me.name} send={send} />}
       {isVip ? (
         <>
           <p className="hint">
@@ -145,6 +150,60 @@ function PlayerLobby({
       )}
       <p className="hint">{room.players.length} player(s) in the room</p>
     </div>
+  );
+}
+
+function NameEditor({ name, send }: { name: string; send: Send }) {
+  const [draft, setDraft] = useState<string | null>(null);
+  if (draft === null) {
+    return (
+      <button
+        type="button"
+        className="name-button"
+        aria-label="Change your name"
+        onClick={() => {
+          setDraft(name);
+        }}
+      >
+        <span className="controller__title">{name}</span>
+        <span className="name-button__pencil">✏️ edit</span>
+      </button>
+    );
+  }
+  const clean = draft.trim();
+  return (
+    <form
+      className="name-edit"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (clean && clean.toUpperCase() !== name)
+          send({ type: "rename", name: clean });
+        setDraft(null);
+      }}
+    >
+      <input
+        className="text-input"
+        value={draft}
+        maxLength={MAX_NAME}
+        autoFocus
+        autoComplete="nickname"
+        autoCapitalize="characters"
+        aria-label="New name"
+        onChange={(e) => {
+          setDraft(e.target.value);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") setDraft(null);
+        }}
+      />
+      <button
+        type="submit"
+        className="big-button big-button--go"
+        disabled={!clean}
+      >
+        Save
+      </button>
+    </form>
   );
 }
 

@@ -46,7 +46,11 @@ class Z:
             if p in skip:
                 continue
             for pending in self.game.player_view(p)["pending"]:
-                self.act(p, type="answer", matchupId=pending["matchupId"], text=f"{p} says hi")
+                if self.game.round.final:
+                    texts = [f"{p} says hi {i}" for i in range(3)]
+                    self.act(p, type="answer", matchupId=pending["matchupId"], texts=texts)
+                else:
+                    self.act(p, type="answer", matchupId=pending["matchupId"], text=f"{p} says hi")
 
     def vote_first(self) -> None:
         """Every eligible voter votes for the first answer they can see."""
@@ -160,8 +164,16 @@ def test_full_game_with_final(z: Z) -> None:
     assert z.game.round.final
     assert len(z.game.matchups) == 1
     assert z.game.player_view("a")["toAnswer"] == 1
-    z.answer_all()
+    mid = z.game.matchups[0].id
+    with pytest.raises(GameError, match="all 3"):
+        z.act("a", type="answer", matchupId=mid, text="just one")
+    with pytest.raises(GameError, match="all 3"):
+        z.act("a", type="answer", matchupId=mid, texts=["one", "two", "  "])
+    z.act("a", type="answer", matchupId=mid, texts=["  one ", "two", "three"])
+    assert z.game.matchups[0].answers["a"] == "one\ntwo\nthree"
+    z.answer_all(skip=frozenset("a"))
     assert z.game.phase is Phase.VOTE
+    assert z.game.deadline_ms() == int((z.scheduler.now() + 90) * 1000)
     # In the final everyone votes, but never for themselves.
     for p in "abc":
         ids = [a["id"] for a in z.game.player_view(p)["answers"]]

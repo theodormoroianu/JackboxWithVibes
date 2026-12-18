@@ -107,3 +107,34 @@ it("picks the host's result line", () => {
     "winner",
   );
 });
+
+it("asks for three numbered answers in the final", async () => {
+  const send = phone(zPlayerView({ isFinal: true, answered: 0, toAnswer: 1 }));
+  const send3 = screen.getByRole("button", { name: "Send all three" });
+  await userEvent.type(screen.getByLabelText("Answer 1"), "One");
+  await userEvent.type(screen.getByLabelText("Answer 2"), "Two");
+  expect(send3).toBeDisabled();
+  await userEvent.type(screen.getByLabelText("Answer 3"), "Three");
+  await userEvent.click(send3);
+  expect(send).toHaveBeenCalledWith({
+    type: "game",
+    action: { type: "answer", matchupId: "m0", texts: ["One", "Two", "Three"] },
+  });
+});
+
+it("shows final answers one below the other", () => {
+  tv(
+    zDisplayView({
+      isFinal: true,
+      answers: [
+        { id: "m0a0", text: "One\nTwo\nThree" },
+        { id: "m0a1", text: "Uno\nDos\nTres" },
+      ],
+    }),
+  );
+  expect(screen.getAllByRole("list").some((l) => l.tagName === "OL")).toBe(
+    true,
+  );
+  expect(screen.getByText("Two").tagName).toBe("LI");
+  expect(screen.getByText("Tres").tagName).toBe("LI");
+});

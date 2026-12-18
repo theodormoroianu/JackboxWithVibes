@@ -9,6 +9,7 @@ import { Scoreboard, WinnerScreen } from "../../components/Scoreboard";
 import { listNames } from "../../lib/text";
 import type { PlayerInfo } from "../../protocol";
 import type { DisplayProps } from "../types";
+import { AnswerText } from "./AnswerText";
 import { introKey, resultKey } from "./host";
 import type { ZingerDisplayView } from "./types";
 
@@ -152,7 +153,7 @@ function Stage({
           <div className="intro__rules">
             <div className="rule-card tilt-left">
               {game.isFinal
-                ? "Everyone answers the same prompt"
+                ? "Same prompt for everyone: write three answers"
                 : "Answer two prompts"}
             </div>
             <div className="rule-card tilt-right">
@@ -177,14 +178,18 @@ function Stage({
       return (
         <div className="question-screen">
           <p className="question question--big">{game.prompt}</p>
-          <ul className={game.answers.length === 2 ? "versus" : "options"}>
+          <ul
+            className={
+              game.answers.length === 2 && !game.isFinal ? "versus" : "options"
+            }
+          >
             {game.answers.map((a, i) => (
               <li
                 key={a.id}
                 className={`option versus__card pop-in ${i % 2 ? "tilt-right" : "tilt-left"}`}
                 style={{ animationDelay: `${i * 150}ms` }}
               >
-                {a.text}
+                <AnswerText text={a.text} />
               </li>
             ))}
           </ul>
@@ -195,7 +200,11 @@ function Stage({
       return (
         <div className="question-screen">
           <p className="question">{game.prompt}</p>
-          <ul className={game.results.length === 2 ? "versus" : "options"}>
+          <ul
+            className={
+              game.results.length === 2 && !game.isFinal ? "versus" : "options"
+            }
+          >
             {game.results.map((r, i) => {
               const won = game.winners.includes(r.author);
               const p = players.byId.get(r.author);
@@ -206,7 +215,11 @@ function Stage({
                   style={{ animationDelay: `${i * 150}ms` }}
                 >
                   <span className="versus__text">
-                    {r.text ?? "(no answer)"}
+                    {r.text === null ? (
+                      "(no answer)"
+                    ) : (
+                      <AnswerText text={r.text} />
+                    )}
                   </span>
                   <span className="versus__author">
                     <Avatar

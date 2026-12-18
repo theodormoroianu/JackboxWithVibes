@@ -201,3 +201,20 @@ def test_switching_games_keeps_everyone_connected(room: Room) -> None:
     assert phones[1].errors == ["Only the VIP can do that"]
     assert all(not ph.errors or ph is phones[1] for ph in phones)
     assert all(ph.last_state["you"] == ph.player_id for ph in phones)
+
+
+def test_rename_in_lobby_only(room: Room) -> None:
+    screen = display(room)
+    a = join(room, "alice")
+    join(room, "bob")
+    room.handle(a, {"type": "rename", "name": "  ally  cat "})
+    assert [p["name"] for p in screen.last_state["room"]["players"]] == ["ALLY CAT", "BOB"]
+    room.handle(a, {"type": "rename", "name": "Bob"})
+    room.handle(a, {"type": "rename", "name": "   "})
+    assert a.errors == ["That name is taken", "Enter a name"]
+    room.handle(a, {"type": "startGame"})
+    room.handle(a, {"type": "rename", "name": "zed"})
+    assert a.errors[-1] == "You can change your name between games"
+    assert room.players[a.player_id or ""].name == "ALLY CAT"
+    room.handle(screen, {"type": "rename", "name": "tv"})
+    assert screen.errors == ["Join first"]

@@ -71,6 +71,7 @@ export type ClientMessage =
   | { type: "startGame" }
   | { type: "backToLobby" }
   | { type: "kick"; playerId: string }
+  | { type: "rename"; name: string }
   | { type: "game"; action: { type: string } & Record<string, unknown> };
 
 export type Send = (message: ClientMessage) => void;

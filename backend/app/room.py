@@ -21,6 +21,12 @@ Role = Literal["display", "player"]
 GameFactory = Callable[[str, GameContext], Game]
 
 
+def _clean_name(name: object) -> str:
+    if not isinstance(name, str):
+        return ""
+    return " ".join(name.split())[:MAX_NAME_LENGTH].upper()
+
+
 class Connection(Protocol):
     role: Role | None
     player_id: str | None
@@ -189,6 +195,10 @@ class Room:
             case "backToLobby":
                 self._require_host(is_display or is_vip)
                 self.end_game()
+            case "rename":
+                if conn.player_id is None:
+                    raise GameError("Join first")
+                self._rename(conn.player_id, message.get("name"))
             case "kick":
                 self._require_host(is_display)
                 self._kick(message.get("playerId"))
@@ -227,7 +237,7 @@ class Room:
             if player.connected:
                 raise GameError(f"{player.name} is still connected")
             return player
-        clean = " ".join((hello.name or "").split())[:MAX_NAME_LENGTH].upper()
+        clean = _clean_name(hello.name)
         if not clean:
             raise GameError("Enter a name")
         existing = next((p for p in self.players.values() if p.name == clean), None)
@@ -257,6 +267,20 @@ class Room:
         if self.vip_id is None:
             self.vip_id = player.id
         return player
+
+    def _rename(self, player_id: str, name: object) -> None:
+        if self.game is not None:
+            raise GameError("You can change your name between games")
+        player = self.players.get(player_id)
+        if player is None:
+            raise GameError("You are not in the room")
+        clean = _clean_name(name)
+        if not clean:
+            raise GameError("Enter a name")
+        if any(p.name == clean and p.id != player_id for p in self.players.values()):
+            raise GameError("That name is taken")
+        player.name = clean
+        self.notify()
 
     def _kick(self, player_id: object) -> None:
         if not isinstance(player_id, str) or player_id not in self.players:

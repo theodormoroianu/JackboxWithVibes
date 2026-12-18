@@ -25,6 +25,8 @@ from app.games.base import (
 
 PROMPTS_PATH = Path(__file__).resolve().parents[3] / "data" / "games" / "zinger.json"
 MAX_ANSWER = 60
+FINAL_PARTS = 3
+"""In the final each player writes this many answers, stored joined by newlines."""
 BASE_POINTS = 1000
 WIN_BONUS = 100
 SWEEP_BONUS = 250
@@ -47,6 +49,7 @@ class Timings:
     answer: float = 90
     final_answer: float = 60
     vote: float = 20
+    final_vote: float = 90
     result: float = 8
     scores: float = 7
 
@@ -147,6 +150,7 @@ class AnswerView(CamelModel):
     id: str
     """Opaque per-matchup id; authors are revealed only in results."""
     text: str
+    """In the final: the FINAL_PARTS answers, one per line."""
 
 
 class ResultLine(CamelModel):
@@ -360,7 +364,8 @@ class ZingerGame(Game):
         while self.current < len(self.matchups):
             m = self.matchups[self.current]
             if len(m.contenders) > 1:
-                self._enter(Phase.VOTE, self.timings.vote, self._score_matchup)
+                seconds = self.timings.final_vote if self.round.final else self.timings.vote
+                self._enter(Phase.VOTE, seconds, self._score_matchup)
                 return
             if m.contenders:  # forfeit: the only answer wins outright
                 self._award(m, {m.contenders[0]: BASE_POINTS * self.round.multiplier})
@@ -419,22 +424,30 @@ class ZingerGame(Game):
             raise GameError("You are not in this game")
         match action.get("type"):
             case "answer":
-                self._act_answer(player_id, action.get("matchupId"), action.get("text"))
+                self._act_answer(
+                    player_id, action.get("matchupId"), action.get("text"), action.get("texts")
+                )
             case "vote":
                 self._act_vote(player_id, action.get("answerId"))
             case _:
                 raise GameError("Unknown action")
 
-    def _act_answer(self, pid: str, matchup_id: object, text: object) -> None:
+    def _act_answer(self, pid: str, matchup_id: object, text: object, texts: object) -> None:
         self._require(Phase.ANSWER)
         m = next((m for m in self.matchups if m.id == matchup_id), None)
         if m is None or pid not in m.players:
             raise GameError("That's not your prompt")
         if pid in m.answers:
             raise GameError("You already answered that one")
-        if not isinstance(text, str) or not text.strip():
-            raise GameError("Type something!")
-        m.answers[pid] = " ".join(text.split())[:MAX_ANSWER]
+        if self.round.final:
+            parts = texts if isinstance(texts, list) else []
+            if len(parts) != FINAL_PARTS or not all(isinstance(t, str) and t.strip() for t in parts):
+                raise GameError(f"Write all {FINAL_PARTS} answers!")
+            m.answers[pid] = "\n".join(" ".join(t.split())[:MAX_ANSWER] for t in parts)
+        else:
+            if not isinstance(text, str) or not text.strip():
+                raise GameError("Type something!")
+            m.answers[pid] = " ".join(text.split())[:MAX_ANSWER]
         self.ctx.notify()
         if all(self._all_answered(p) for p in self.players):
             self._finish_answering()

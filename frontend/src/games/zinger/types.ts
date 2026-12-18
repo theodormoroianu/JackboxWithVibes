@@ -70,4 +70,5 @@ export interface ZingerPlayerView extends GameViewBase {
 
 export type ZingerAction =
   | { type: "answer"; matchupId: string; text: string }
+  | { type: "answer"; matchupId: string; texts: string[] }
   | { type: "vote"; answerId: string };

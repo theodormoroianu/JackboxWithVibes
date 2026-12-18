@@ -3,6 +3,7 @@ import { Countdown } from "../../components/Countdown";
 import { GameOverControls } from "../../components/GameOverControls";
 import { ScorePill, Wait } from "../../components/Wait";
 import type { ControllerProps } from "../types";
+import { AnswerText } from "./AnswerText";
 import type { ZingerAction, ZingerPlayerView } from "./types";
 
 type Props = ControllerProps<ZingerPlayerView>;
@@ -29,6 +30,16 @@ export function ZingerController({ game, me, isVip, send }: Props) {
             if (!next)
               return (
                 <Wait title="All done!" text="Waiting for the slowpokes…" />
+              );
+            if (game.isFinal)
+              return (
+                <FinalForm
+                  key={next.matchupId}
+                  prompt={next.prompt}
+                  onSubmit={(texts) => {
+                    act({ type: "answer", matchupId: next.matchupId, texts });
+                  }}
+                />
               );
             return (
               <AnswerForm
@@ -57,7 +68,7 @@ export function ZingerController({ game, me, isVip, send }: Props) {
                         act({ type: "vote", answerId: a.id });
                       }}
                     >
-                      {a.text}
+                      <AnswerText text={a.text} />
                     </button>
                   ))}
                 </div>
@@ -131,6 +142,61 @@ function AnswerForm({
         disabled={!text.trim()}
       >
         Send
+      </button>
+    </form>
+  );
+}
+
+const FINAL_PARTS = 3;
+
+function FinalForm({
+  prompt,
+  onSubmit,
+}: {
+  prompt: string;
+  onSubmit: (texts: string[]) => void;
+}) {
+  const [texts, setTexts] = useState<string[]>(() =>
+    Array<string>(FINAL_PARTS).fill(""),
+  );
+  const ready = texts.every((t) => t.trim());
+  return (
+    <form
+      className="stack"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (ready) onSubmit(texts.map((t) => t.trim()));
+      }}
+    >
+      <span className="hint">Write three answers</span>
+      <p className="question prompt-card">{prompt}</p>
+      {texts.map((text, i) => (
+        <label key={i} className="numbered-input">
+          <span className="numbered-input__number">{i + 1}.</span>
+          <textarea
+            className="text-input"
+            rows={2}
+            value={text}
+            maxLength={MAX_ANSWER}
+            placeholder={
+              ["Something funny", "Something funnier", "The big finish"][i]
+            }
+            aria-label={`Answer ${i + 1}`}
+            autoComplete="off"
+            onChange={(e) => {
+              const next = [...texts];
+              next[i] = e.target.value;
+              setTexts(next);
+            }}
+          />
+        </label>
+      ))}
+      <button
+        type="submit"
+        className="big-button big-button--go"
+        disabled={!ready}
+      >
+        Send all three
       </button>
     </form>
   );
