@@ -85,7 +85,9 @@ it("toggles likes after choosing", async () => {
       liked: ["o0"],
     }),
   );
-  expect(screen.queryByText("pizza")).not.toBeInTheDocument();
+  // The pick stays listed, so a glance at the phone doesn't give it away.
+  expect(screen.getByText("pizza")).toBeInTheDocument();
+  expect(screen.queryByText(/lie submitted|you accused/i)).toBeNull();
   await userEvent.click(screen.getByRole("button", { pressed: true }));
   expect(send).toHaveBeenCalledWith({
     type: "game",

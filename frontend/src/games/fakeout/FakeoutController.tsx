@@ -59,10 +59,7 @@ export function FakeoutController({ room, game, me, isVip, send }: Props) {
             );
           case "lie":
             return game.lie !== null ? (
-              <Wait
-                title="Lie submitted!"
-                text={`“${game.lie}”. Waiting for the others…`}
-              />
+              <Wait title="Lie submitted!" text="Waiting for the others…" />
             ) : (
               <LieForm game={game} act={act} />
             );
@@ -192,26 +189,25 @@ function ChooseTruth({
   }
   return (
     <div className="stack">
-      <h2 className="controller__title">Like any funny lies?</h2>
-      {game.options
-        .filter((o) => o.id !== game.chosenOptionId)
-        .map((o) => {
-          const liked = game.liked.includes(o.id);
-          return (
-            <button
-              key={o.id}
-              type="button"
-              aria-pressed={liked}
-              className={`big-button big-button--like ${liked ? "is-liked" : ""}`}
-              onClick={() => {
-                act({ type: "like", optionId: o.id });
-              }}
-            >
-              <span>{o.text}</span>
-              <span aria-hidden>{liked ? "♥" : "♡"}</span>
-            </button>
-          );
-        })}
+      {/* Every option stays listed, so a peek at the phone doesn't give the pick away. */}
+      <h2 className="controller__title">Locked in! Like any funny lies?</h2>
+      {game.options.map((o) => {
+        const liked = game.liked.includes(o.id);
+        return (
+          <button
+            key={o.id}
+            type="button"
+            aria-pressed={liked}
+            className={`big-button big-button--like ${liked ? "is-liked" : ""}`}
+            onClick={() => {
+              act({ type: "like", optionId: o.id });
+            }}
+          >
+            <span>{o.text}</span>
+            <span aria-hidden>{liked ? "♥" : "♡"}</span>
+          </button>
+        );
+      })}
     </div>
   );
 }

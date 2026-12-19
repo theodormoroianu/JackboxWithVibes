@@ -6,6 +6,7 @@ import { Backdrop } from "../components/Backdrop";
 import { Fit } from "../components/Fit";
 import { FullscreenButton } from "../components/FullscreenButton";
 import { GAME_MODULES } from "../games/registry";
+import { useWakeLock } from "../lib/wakeLock";
 import { useRoom } from "../net/useRoom";
 import type { ClientMessage } from "../protocol";
 import { DisplayLobby } from "./DisplayLobby";
@@ -28,6 +29,8 @@ function DisplayShell() {
   const audio = useAudio();
   const { unlocked } = useAudioState();
   const [started, setStarted] = useState(false);
+  // The TV stays on all evening: don't let the laptop blank the screen.
+  useWakeLock(started);
 
   const start = () => {
     setStarted(true);

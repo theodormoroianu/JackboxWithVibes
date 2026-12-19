@@ -61,10 +61,7 @@ export function ImpostorController({ room, game, me, isVip, send }: Props) {
           case "vote":
             if (game.votedFor) {
               return (
-                <Wait
-                  title="Vote locked in!"
-                  text={`You accused ${players.name(game.votedFor)}.`}
-                />
+                <Wait title="Vote locked in!" text="Waiting for the others…" />
               );
             }
             return (
