@@ -102,6 +102,37 @@ def test_slowest_player_is_skipped_and_wrong_answers_cost() -> None:
     assert RIGHT * 1 + WRONG * 3 < 0
 
 
+def test_skipping_scores_nothing_and_is_not_an_answer() -> None:
+    q = Q(["a", "b", "c"])
+    q.scheduler.run_next()
+    q.game.handle_player_action("a", {"type": "skip"})
+    assert q.game.player_view("a")["skipped"] is True
+    assert q.game.display_view()["answered"] == ["a"]
+    with pytest.raises(GameError, match="already answered"):
+        q.answer("a", right=True)
+    q.answer("b", right=False)
+    assert q.game.phase is Phase.QUESTION  # a skip isn't an answer: c still gets to play
+    q.answer("c", right=True)
+    assert q.game.phase is Phase.REVEAL
+    assert q.game.scores == {"a": 0, "b": WRONG, "c": RIGHT}
+    reveal = q.game.display_view()["reveal"]
+    assert reveal["skipped"] == ["a"]
+    assert reveal["tooSlow"] == []
+    assert q.game.player_view("a")["skipped"] is True
+    assert q.game.player_view("a")["tooSlow"] is False
+
+
+def test_everyone_skipping_closes_the_question() -> None:
+    q = Q(["a", "b", "c"])
+    q.scheduler.run_next()
+    q.game.handle_player_action("a", {"type": "skip"})
+    q.game.handle_player_action("b", {"type": "skip"})
+    assert q.game.phase is Phase.QUESTION  # c can still answer
+    q.game.handle_player_action("c", {"type": "skip"})
+    assert q.game.phase is Phase.REVEAL
+    assert q.game.scores == {"a": 0, "b": 0, "c": 0}
+
+
 def test_two_players_first_answer_closes_and_timeout_reveals() -> None:
     q = Q(["a", "b"])
     q.scheduler.run_next()

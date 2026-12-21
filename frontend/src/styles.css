@@ -2575,3 +2575,13 @@ button {
 .quiz-answer .quiz-option__letter {
   font-size: 1rem;
 }
+
+/* Know-It-All: skip */
+.quiz-skip {
+  margin-top: 0.6rem;
+  justify-content: center;
+  font-size: 1rem;
+}
+.quiz-skipped {
+  background: #e6dcff;
+}

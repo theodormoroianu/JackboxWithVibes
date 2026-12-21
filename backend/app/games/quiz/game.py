@@ -150,12 +150,18 @@ class Asked:
     """Shuffled answer texts; an option's id is its index as a string."""
     picks: dict[str, int] = field(default_factory=dict)
     """Player -> option index, in answering order."""
+    skipped: list[str] = field(default_factory=list)
+    """Players who passed: no points either way, and they don't count as answers."""
     too_slow: list[str] = field(default_factory=list)
     points: dict[str, int] = field(default_factory=dict)
 
     @property
     def right(self) -> int:
         return self.options.index(self.question.right)
+
+    @property
+    def responded(self) -> list[str]:
+        return [*self.picks, *self.skipped]
 
 
 # ------------------------------------------------------------------ views
@@ -175,6 +181,7 @@ class RevealView(CamelModel):
     picks: dict[str, str]
     """Player -> option id."""
     points: dict[str, int]
+    skipped: list[str]
     too_slow: list[str]
 
 
@@ -207,6 +214,7 @@ class PlayerView(CamelModel):
     question: str | None
     options: list[OptionView]
     picked: str | None
+    skipped: bool
     too_slow: bool
     right: bool | None
     """After the reveal: whether this player got it (None when they didn't answer)."""
@@ -295,8 +303,11 @@ class QuizGame(Game):
         return picked
 
     def _quota(self) -> int:
-        """How many answers close a question: everyone but the slowest player."""
-        return max(1, len(self.players) - 1)
+        """How many answers close a question: everyone but the slowest player. Skips
+        don't count as answers, so with a skip in play everyone else must answer
+        (and if nobody is left to answer, the question closes)."""
+        skipped = len(self.asked.skipped) if self.asked else 0
+        return min(max(1, len(self.players) - 1), len(self.players) - skipped)
 
     # ------------------------------------------------------------ flow
     def start(self) -> None:
@@ -320,7 +331,7 @@ class QuizGame(Game):
     def _reveal(self) -> None:
         a = self.asked
         assert a is not None
-        a.too_slow = [p for p in self.players if p not in a.picks]
+        a.too_slow = [p for p in self.players if p not in a.responded]
         for pid, pick in a.picks.items():
             a.points[pid] = RIGHT if pick == a.right else WRONG
             self.scores[pid] += a.points[pid]
@@ -338,17 +349,21 @@ class QuizGame(Game):
     def handle_player_action(self, player_id: str, action: JsonDict) -> None:
         if player_id not in self.scores:
             raise GameError("You are not in this game")
-        if action.get("type") != "answer":
+        kind = action.get("type")
+        if kind not in ("answer", "skip"):
             raise GameError("Unknown action")
         if self.phase is not Phase.QUESTION or self.asked is None:
             raise GameError("Not right now!")
         a = self.asked
-        if player_id in a.picks:
+        if player_id in a.responded:
             raise GameError("You already answered")
-        option = action.get("optionId")
-        if not isinstance(option, str) or not option.isdigit() or int(option) >= len(a.options):
-            raise GameError("Pick one of the answers")
-        a.picks[player_id] = int(option)
+        if kind == "skip":
+            a.skipped.append(player_id)
+        else:
+            option = action.get("optionId")
+            if not isinstance(option, str) or not option.isdigit() or int(option) >= len(a.options):
+                raise GameError("Pick one of the answers")
+            a.picks[player_id] = int(option)
         if len(a.picks) >= self._quota():
             self._reveal()
         else:
@@ -384,6 +399,7 @@ class QuizGame(Game):
             right_id=str(a.right),
             picks={p: str(i) for p, i in a.picks.items()},
             points=dict(a.points),
+            skipped=list(a.skipped),
             too_slow=list(a.too_slow),
         )
 
@@ -407,7 +423,7 @@ class QuizGame(Game):
             level=a.question.level if asking and a else None,
             question=a.question.text if asking and a else None,
             options=self._option_views() if asking else [],
-            answered=list(a.picks) if asking and a else [],
+            answered=a.responded if asking and a else [],
             reveal=self._reveal_view(),
             scores=self._score_lines(),
             winners=[p for p in self.players if self.scores[p] == best] if over else [],
@@ -428,6 +444,7 @@ class QuizGame(Game):
             question=a.question.text if asking and a else None,
             options=self._option_views() if asking else [],
             picked=None if pick is None else str(pick),
+            skipped=bool(a and asking and player_id in a.skipped),
             too_slow=bool(revealed and a and player_id in a.too_slow),
             right=(pick == a.right) if revealed and a and pick is not None else None,
             points=a.points.get(player_id, 0) if revealed and a else 0,

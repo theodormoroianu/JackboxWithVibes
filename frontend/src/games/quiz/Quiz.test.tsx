@@ -54,6 +54,19 @@ it("tells the phone how it went", () => {
   expect(screen.getByText("−500 points")).toBeInTheDocument();
 });
 
+it("lets a player skip a question", async () => {
+  const send = phone(qPlayerView());
+  await userEvent.click(screen.getByRole("button", { name: /Skip/ }));
+  expect(send).toHaveBeenCalledWith({
+    type: "game",
+    action: { type: "skip" },
+  });
+  phone(qPlayerView({ skipped: true }));
+  expect(screen.getByText("Skipped")).toBeInTheDocument();
+  phone(qPlayerView({ phase: "reveal", skipped: true }));
+  expect(screen.getByText("You skipped")).toBeInTheDocument();
+});
+
 it("tells the slowest player they were skipped", () => {
   phone(qPlayerView({ phase: "reveal", tooSlow: true }));
   expect(screen.getByText("Too slow!")).toBeInTheDocument();
@@ -64,6 +77,7 @@ it("reveals the right answer, who picked what and who was too slow", () => {
     rightId: "1",
     picks: { a: "1", b: "0" },
     points: { a: 1000, b: -500 },
+    skipped: ["d"],
     tooSlow: ["c"],
   };
   tv(qDisplayView({ phase: "reveal", reveal }));
@@ -72,6 +86,7 @@ it("reveals the right answer, who picked what and who was too slow", () => {
   expect(screen.getByText("+1000")).toBeInTheDocument();
   expect(screen.getByText("−500")).toBeInTheDocument();
   expect(screen.getByText(/Too slow:/)).toBeInTheDocument();
+  expect(screen.getByText(/Skipped:/)).toBeInTheDocument();
   expect(revealKey(reveal)).toBe("someRight");
 });
 

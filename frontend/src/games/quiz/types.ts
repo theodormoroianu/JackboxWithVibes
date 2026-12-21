@@ -18,6 +18,7 @@ export interface QuizReveal {
   /** Player id -> option id. */
   picks: Record<string, string>;
   points: Record<string, number>;
+  skipped: string[];
   tooSlow: string[];
 }
 
@@ -49,6 +50,7 @@ export interface QuizPlayerView extends GameViewBase {
   question: string | null;
   options: QuizOption[];
   picked: string | null;
+  skipped: boolean;
   tooSlow: boolean;
   right: boolean | null;
   points: number;
@@ -56,6 +58,5 @@ export interface QuizPlayerView extends GameViewBase {
   rank: number;
 }
 
-// A type alias, not an interface: actions must fit Record<string, unknown>.
-// eslint-disable-next-line @typescript-eslint/consistent-type-definitions
-export type QuizAction = { type: "answer"; optionId: string };
+export type QuizAction =
+  { type: "answer"; optionId: string } | { type: "skip" };

@@ -72,6 +72,7 @@ export function qPlayerView(
     question: "Which river flows through Vienna?",
     options: OPTIONS,
     picked: null,
+    skipped: false,
     tooSlow: false,
     right: null,
     points: 0,

@@ -33,6 +33,8 @@ export function QuizController({ game, me, isVip, send }: Props) {
             );
           case "question":
             // Never show which answer was picked: neighbours can see the phone.
+            if (game.skipped)
+              return <Wait title="Skipped" text="No points either way." />;
             if (game.picked !== null)
               return <Wait title="Locked in!" text="Look at the screen." />;
             return (
@@ -51,9 +53,24 @@ export function QuizController({ game, me, isVip, send }: Props) {
                     <span>{o.text}</span>
                   </button>
                 ))}
+                <button
+                  type="button"
+                  className="big-button big-button--soft quiz-skip"
+                  onClick={() => {
+                    act({ type: "skip" });
+                  }}
+                >
+                  Skip · no points either way
+                </button>
               </div>
             );
           case "reveal":
+            if (game.skipped)
+              return (
+                <Wait title="You skipped" text="0 points">
+                  <ScorePill score={game.score} rank={game.rank} />
+                </Wait>
+              );
             if (game.tooSlow)
               return (
                 <Wait title="Too slow!" text="The others beat you to it.">

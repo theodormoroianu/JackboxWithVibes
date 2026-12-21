@@ -47,7 +47,7 @@ class Phase(StrEnum):
 class Timings:
     intro: float = 5
     answer: float = 90
-    final_answer: float = 60
+    final_answer: float = 120
     vote: float = 20
     final_vote: float = 90
     result: float = 8

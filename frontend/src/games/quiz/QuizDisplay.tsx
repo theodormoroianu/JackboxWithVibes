@@ -210,6 +210,11 @@ function Stage({ game, room }: { game: QuizDisplayView; room: Props["room"] }) {
               );
             })}
           </ul>
+          {reveal && reveal.skipped.length > 0 && (
+            <p className="quiz-too-slow quiz-skipped pop-in">
+              Skipped: {listNames(reveal.skipped.map(name))}
+            </p>
+          )}
           {reveal && reveal.tooSlow.length > 0 && (
             <p className="quiz-too-slow pop-in">
               Too slow: {listNames(reveal.tooSlow.map(name))}
