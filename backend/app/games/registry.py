@@ -6,11 +6,20 @@ from app.games.base import Game, GameInfo
 from app.games.fakeout.game import FakeoutGame
 from app.games.hotseat.game import HotSeatGame
 from app.games.impostor.game import ImpostorGame
+from app.games.quiz.game import QuizGame
 from app.games.sketchy.game import SketchyGame
 from app.games.zinger.game import ZingerGame
 
 GAMES: dict[str, type[Game]] = {
-    cls.info.id: cls for cls in (FakeoutGame, ZingerGame, HotSeatGame, ImpostorGame, SketchyGame)
+    cls.info.id: cls
+    for cls in (
+        FakeoutGame,
+        ZingerGame,
+        HotSeatGame,
+        ImpostorGame,
+        SketchyGame,
+        QuizGame,
+    )
 }
 
 

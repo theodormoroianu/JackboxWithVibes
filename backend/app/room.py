@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import secrets
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -9,7 +10,15 @@ from typing import Literal, Protocol
 
 from pydantic import ValidationError
 
-from app.games.base import CamelModel, Game, GameContext, GameError, GameInfo, JsonDict
+from app.games.base import (
+    CamelModel,
+    Game,
+    GameContext,
+    GameError,
+    GameInfo,
+    JsonDict,
+    OptionValue,
+)
 from app.games.registry import GAMES, game_infos
 from app.scheduler import Scheduler
 
@@ -57,7 +66,7 @@ class RoomView(CamelModel):
     vip_id: str | None
     games: list[GameInfo]
     selected_game_id: str
-    options: dict[str, dict[str, bool]]
+    options: dict[str, dict[str, OptionValue]]
     """Current option values, per game id."""
     join_url: str
 
@@ -94,7 +103,7 @@ class Room:
         self.selected_game_id = next(iter(GAMES))
         self.game: Game | None = None
         self.storage: dict[str, JsonDict] = {}
-        self.options: dict[str, dict[str, bool]] = {
+        self.options: dict[str, dict[str, OptionValue]] = {
             gid: {o.id: o.default for o in cls.info.options} for gid, cls in GAMES.items()
         }
 
@@ -308,10 +317,10 @@ class Room:
             raise GameError("A game is already running")
         if not isinstance(game_id, str) or game_id not in self.options:
             raise GameError("Unknown game")
-        values = self.options[game_id]
-        if not isinstance(option_id, str) or option_id not in values or not isinstance(value, bool):
+        option = next((o for o in GAMES[game_id].info.options if o.id == option_id), None)
+        if option is None:
             raise GameError("Unknown option")
-        values[option_id] = value
+        self.options[game_id][option.id] = option.check(value)
         self.notify()
 
     def start_game(self) -> None:
@@ -333,7 +342,7 @@ class Room:
             names={p.id: p.name for p in self.players.values()},
             notify=self.notify,
             storage=self.storage.setdefault(info.id, {}),
-            options=dict(self.options.get(info.id, {})),
+            options=copy.deepcopy(self.options.get(info.id, {})),
         )
         self.game = self.factory(info.id, ctx)
         self.game.start()

@@ -218,3 +218,27 @@ def test_rename_in_lobby_only(room: Room) -> None:
     assert room.players[a.player_id or ""].name == "ALLY CAT"
     room.handle(screen, {"type": "rename", "name": "tv"})
     assert screen.errors == ["Join first"]
+
+
+def test_choice_and_multi_options(room: Room) -> None:
+    a = join(room, "alice")
+    join(room, "bob")
+    room.handle(a, {"type": "selectGame", "gameId": "quiz"})
+    opts = a.last_state["room"]["options"]["quiz"]
+    assert opts["difficulty"] == "4"
+    assert len(opts["topics"]) > 1
+    topics = opts["topics"]
+    room.handle(a, {"type": "setOption", "gameId": "quiz", "optionId": "topics", "value": []})
+    room.handle(a, {"type": "setOption", "gameId": "quiz", "optionId": "topics", "value": ["x"]})
+    room.handle(a, {"type": "setOption", "gameId": "quiz", "optionId": "difficulty", "value": "11"})
+    room.handle(a, {"type": "setOption", "gameId": "quiz", "optionId": "difficulty", "value": 5})
+    assert len(a.errors) == 4
+    pick = [topics[1], topics[0]]
+    room.handle(a, {"type": "setOption", "gameId": "quiz", "optionId": "topics", "value": pick})
+    room.handle(a, {"type": "setOption", "gameId": "quiz", "optionId": "difficulty", "value": "9"})
+    opts = a.last_state["room"]["options"]["quiz"]
+    assert opts["topics"] == topics[:2]  # kept in the listed order
+    assert opts["difficulty"] == "9"
+    room.handle(a, {"type": "startGame"})
+    assert room.game is not None
+    assert room.game.ctx.options["difficulty"] == "9"

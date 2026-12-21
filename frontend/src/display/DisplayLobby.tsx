@@ -2,7 +2,8 @@ import QRCode from "qrcode";
 import { useEffect, useRef, useState } from "react";
 import { useAudio } from "../audio/hooks";
 import { Avatar } from "../components/Avatar";
-import { GameOptions } from "../components/GameOptions";
+import { GameOptionsButton } from "../components/GameOptions";
+import { optionSummary } from "../lib/options";
 import type { RoomView, Send } from "../protocol";
 
 const SLOTS = 8;
@@ -37,7 +38,7 @@ export function DisplayLobby({ room, send }: { room: RoomView; send: Send }) {
           <h2 className="panel__title">Pick a game</h2>
           <ul className="game-list">
             {room.games.map((g) => (
-              <li key={g.id}>
+              <li key={g.id} className="game-list__item">
                 <button
                   type="button"
                   className={`game-card ${g.id === room.selectedGameId ? "is-selected" : ""}`}
@@ -49,12 +50,22 @@ export function DisplayLobby({ room, send }: { room: RoomView; send: Send }) {
                   <span>{g.tagline}</span>
                   <small>
                     {g.minPlayers}–{g.maxPlayers} players
+                    {optionSummary(room, g) && ` · ${optionSummary(room, g)}`}
                   </small>
                 </button>
+                <GameOptionsButton
+                  room={room}
+                  game={g}
+                  send={send}
+                  placement="side"
+                  onOpen={() => {
+                    if (g.id !== room.selectedGameId)
+                      send({ type: "selectGame", gameId: g.id });
+                  }}
+                />
               </li>
             ))}
           </ul>
-          <GameOptions room={room} send={send} />
         </section>
         <section className="panel panel--join">
           <h2 className="panel__title">Join on your phone</h2>

@@ -22,7 +22,20 @@ from app.games.sketchy.game import (
 )
 from app.scheduler import FakeScheduler
 
-WORDS = "apple bridge castle donkey engine forest guitar hammer island jacket kettle lemon".split()
+WORDS = [
+    "apple",
+    "bridge",
+    "castle",
+    "donkey",
+    "engine",
+    "forest",
+    "guitar",
+    "hammer",
+    "island",
+    "jacket",
+    "kettle",
+    "lemon",
+]
 PROMPTS = tuple(
     Prompt(f"A {w} {v}") for w in WORDS[:5] for v in ("dancing", "sleeping", "flying", "crying")
 ) + tuple(Prompt(f"A naked {w}", x_rated=True) for w in WORDS[2:])

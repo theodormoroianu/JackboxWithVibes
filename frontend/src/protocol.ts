@@ -7,11 +7,21 @@ export interface PlayerInfo {
   connected: boolean;
 }
 
+/** A toggle is a boolean, a choice one value, a multi-select a list of values. */
+export type OptionValue = boolean | string | string[];
+
+export interface OptionChoice {
+  value: string;
+  label: string;
+}
+
 export interface GameOption {
   id: string;
   label: string;
   description: string;
-  default: boolean;
+  kind: "toggle" | "choice" | "multi";
+  choices: OptionChoice[];
+  default: OptionValue;
 }
 
 export interface GameInfo {
@@ -30,7 +40,7 @@ export interface RoomView {
   games: GameInfo[];
   selectedGameId: string;
   /** Current option values, per game id. */
-  options: Record<string, Record<string, boolean> | undefined>;
+  options: Record<string, Record<string, OptionValue | undefined> | undefined>;
   joinUrl: string;
 }
 
@@ -67,7 +77,12 @@ export type ClientMessage =
   | { type: "hello"; role: "player"; name: string; playerId: string | null }
   | { type: "hello"; role: "player"; claim: string }
   | { type: "selectGame"; gameId: string }
-  | { type: "setOption"; gameId: string; optionId: string; value: boolean }
+  | {
+      type: "setOption";
+      gameId: string;
+      optionId: string;
+      value: OptionValue;
+    }
   | { type: "startGame" }
   | { type: "backToLobby" }
   | { type: "kick"; playerId: string }

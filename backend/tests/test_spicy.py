@@ -1,4 +1,5 @@
-"""Every game has a 18+ toggle; x-rated content only shows up when it is on."""
+"""Every game with adult content has a 18+ toggle; x-rated content only shows up when it
+is on. The quiz has no adult content, so no toggle."""
 
 from __future__ import annotations
 
@@ -33,7 +34,10 @@ def ctx(spicy: bool, seed: int = 0) -> GameContext:
     )
 
 
-@pytest.mark.parametrize("game_id", sorted(GAMES))
+NO_ADULT_CONTENT = {"quiz"}
+
+
+@pytest.mark.parametrize("game_id", sorted(set(GAMES) - NO_ADULT_CONTENT))
 def test_every_game_has_the_toggle_off_by_default(game_id: str) -> None:
     option = next(o for o in GAMES[game_id].info.options if o.id == SPICY)
     assert option.label == "18+"

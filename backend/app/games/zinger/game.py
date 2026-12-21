@@ -441,7 +441,8 @@ class ZingerGame(Game):
             raise GameError("You already answered that one")
         if self.round.final:
             parts = texts if isinstance(texts, list) else []
-            if len(parts) != FINAL_PARTS or not all(isinstance(t, str) and t.strip() for t in parts):
+            filled = all(isinstance(t, str) and t.strip() for t in parts)
+            if len(parts) != FINAL_PARTS or not filled:
                 raise GameError(f"Write all {FINAL_PARTS} answers!")
             m.answers[pid] = "\n".join(" ".join(t.split())[:MAX_ANSWER] for t in parts)
         else:

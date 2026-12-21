@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { Avatar } from "../components/Avatar";
 import { Backdrop } from "../components/Backdrop";
 import { Fit } from "../components/Fit";
-import { GameOptions } from "../components/GameOptions";
+import { GameOptionsButton } from "../components/GameOptions";
+import { optionSummary } from "../lib/options";
 import { GAME_MODULES } from "../games/registry";
 import { useRoom } from "../net/useRoom";
 import type { ClientMessage, RejoinMessage, RoomView, Send } from "../protocol";
@@ -129,7 +130,18 @@ export function PlayerLobby({
               </option>
             ))}
           </select>
-          <GameOptions room={room} send={send} />
+          {selected && selected.options.length > 0 && (
+            <div className="phone-options">
+              <GameOptionsButton
+                room={room}
+                game={selected}
+                send={send}
+                placement="sheet"
+                label="Settings"
+              />
+              <small className="hint">{optionSummary(room, selected)}</small>
+            </div>
+          )}
           <button
             type="button"
             className="big-button big-button--go"

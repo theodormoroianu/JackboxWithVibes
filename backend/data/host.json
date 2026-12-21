@@ -272,5 +272,41 @@
       "We have a winner! Frame that drawing and hang it in a museum.",
       "And the greatest artist in the room is..."
     ]
+  },
+  "quiz": {
+    "intro": [
+      "Welcome to Know-It-All! Pick the right answer on your phone. Wrong answers cost points, so don't just guess.",
+      "Time for some trivia! Answer fast: the slowest player on each question doesn't get to answer at all."
+    ],
+    "question": [
+      "Here's your question.",
+      "Next question.",
+      "Try this one."
+    ],
+    "everyoneRight": [
+      "Everyone got it! Too easy.",
+      "All correct. Show-offs."
+    ],
+    "nobodyRight": [
+      "Nobody got it! Ouch.",
+      "Not a single right answer. Tough crowd."
+    ],
+    "someRight": [
+      "Some of you knew that one.",
+      "That's the right answer!",
+      "And the answer is this one."
+    ],
+    "tooSlow": [
+      "Too slow! Better luck next time.",
+      "Someone was too slow for that one."
+    ],
+    "scores": [
+      "Let's check the scores.",
+      "Here's who knows it all so far."
+    ],
+    "winner": [
+      "We have a winner! The true know-it-all!",
+      "And the biggest brain in the room is our winner!"
+    ]
   }
 }

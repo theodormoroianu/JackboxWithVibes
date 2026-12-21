@@ -6,7 +6,7 @@ import random
 from abc import ABC, abstractmethod
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
-from typing import Any, ClassVar
+from typing import Any, ClassVar, Literal
 
 from pydantic import BaseModel, ConfigDict
 from pydantic.alias_generators import to_camel
@@ -29,13 +29,49 @@ class GameError(Exception):
     """Raised for invalid player input; the message is shown to the sender."""
 
 
+OptionValue = bool | str | list[str]
+"""A toggle is a bool, a choice one value, a multi-select a list of values."""
+
+
+class OptionChoice(CamelModel):
+    value: str
+    label: str
+
+
 class GameOption(CamelModel):
-    """An on/off setting the host can flip in the lobby."""
+    """A setting the host picks in the lobby.
+
+    - toggle: on/off (the default kind).
+    - choice: exactly one of `choices`.
+    - multi: one or more of `choices`.
+    """
 
     id: str
     label: str
     description: str = ""
-    default: bool = False
+    kind: Literal["toggle", "choice", "multi"] = "toggle"
+    choices: list[OptionChoice] = []
+    default: OptionValue = False
+
+    def check(self, value: object) -> OptionValue:
+        """The value if it is valid for this option, else GameError."""
+        allowed = [c.value for c in self.choices]
+        match self.kind:
+            case "toggle":
+                if isinstance(value, bool):
+                    return value
+            case "choice":
+                if isinstance(value, str) and value in allowed:
+                    return value
+            case "multi":
+                if (
+                    isinstance(value, list)
+                    and value
+                    and all(isinstance(v, str) and v in allowed for v in value)
+                ):
+                    picked = set(value)
+                    return [v for v in allowed if v in picked]
+        raise GameError(f"Invalid value for {self.label}")
 
 
 SPICY = "spicy"
@@ -87,7 +123,7 @@ class GameContext:
     storage: JsonDict = field(default_factory=dict)
     """Persists between games of the same type for this server run."""
     rng: random.Random = field(default_factory=random.Random)
-    options: Mapping[str, bool] = field(default_factory=dict)
+    options: Mapping[str, OptionValue] = field(default_factory=dict)
     """The game's options (GameInfo.options) as chosen in the lobby."""
 
 

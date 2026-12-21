@@ -1,0 +1,3659 @@
+{
+ "description": "Know-It-All questions. The first answer is the right one; the game shuffles them. level: 1 (everyone knows) to 10 (experts only).",
+ "topics": [
+  {
+   "id": "european_history",
+   "label": "European history",
+   "questions": [
+    {
+     "q": "In which year did the Second World War end in Europe?",
+     "answers": [
+      "1945",
+      "1944",
+      "1946",
+      "1943"
+     ],
+     "level": 1
+    },
+    {
+     "q": "Which ship sank in 1912 after hitting an iceberg on its maiden voyage?",
+     "answers": [
+      "Titanic",
+      "Lusitania",
+      "Britannic",
+      "Bismarck"
+     ],
+     "level": 1
+    },
+    {
+     "q": "Who was Britain's prime minister for most of the Second World War?",
+     "answers": [
+      "Winston Churchill",
+      "Neville Chamberlain",
+      "Clement Attlee",
+      "David Lloyd George"
+     ],
+     "level": 1
+    },
+    {
+     "q": "In which year did the Berlin Wall fall?",
+     "answers": [
+      "1989",
+      "1987",
+      "1991",
+      "1985"
+     ],
+     "level": 1
+    },
+    {
+     "q": "Which empire built the Colosseum?",
+     "answers": [
+      "Roman Empire",
+      "Ottoman Empire",
+      "Byzantine Empire",
+      "Persian Empire"
+     ],
+     "level": 2
+    },
+    {
+     "q": "Which monarch ruled England when the Spanish Armada sailed in 1588?",
+     "answers": [
+      "Elizabeth I",
+      "Mary I",
+      "Victoria",
+      "Anne"
+     ],
+     "level": 2
+    },
+    {
+     "q": "In which year was the Bastille stormed in Paris?",
+     "answers": [
+      "1789",
+      "1776",
+      "1793",
+      "1799"
+     ],
+     "level": 2
+    },
+    {
+     "q": "Which dictator ruled Spain until his death in 1975?",
+     "answers": [
+      "Francisco Franco",
+      "António Salazar",
+      "Benito Mussolini",
+      "Miguel Primo de Rivera"
+     ],
+     "level": 2
+    },
+    {
+     "q": "Which 1815 battle ended Napoleon's rule for good?",
+     "answers": [
+      "Waterloo",
+      "Austerlitz",
+      "Leipzig",
+      "Trafalgar"
+     ],
+     "level": 3
+    },
+    {
+     "q": "In which city was Archduke Franz Ferdinand assassinated in 1914?",
+     "answers": [
+      "Sarajevo",
+      "Belgrade",
+      "Vienna",
+      "Zagreb"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Which reformer published his 95 Theses in 1517?",
+     "answers": [
+      "Martin Luther",
+      "John Calvin",
+      "Huldrych Zwingli",
+      "Jan Hus"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Which Norman duke won the Battle of Hastings in 1066?",
+     "answers": [
+      "William the Conqueror",
+      "Harold Godwinson",
+      "Robert Curthose",
+      "Rollo"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Which 1919 treaty formally ended the First World War between Germany and the Allies?",
+     "answers": [
+      "Treaty of Versailles",
+      "Treaty of Trianon",
+      "Treaty of Brest-Litovsk",
+      "Treaty of Saint-Germain"
+     ],
+     "level": 4
+    },
+    {
+     "q": "In which year did Columbus first reach the Americas?",
+     "answers": [
+      "1492",
+      "1488",
+      "1498",
+      "1502"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Which Carthaginian general crossed the Alps with war elephants?",
+     "answers": [
+      "Hannibal",
+      "Hamilcar Barca",
+      "Hanno the Great",
+      "Scipio"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Which British prime minister signed the Munich Agreement in 1938?",
+     "answers": [
+      "Neville Chamberlain",
+      "Stanley Baldwin",
+      "Winston Churchill",
+      "Ramsay MacDonald"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Which royal house ruled England from 1485 to 1603?",
+     "answers": [
+      "Tudor",
+      "Stuart",
+      "Plantagenet",
+      "York"
+     ],
+     "level": 5
+    },
+    {
+     "q": "In which year was the Treaty of Rome, founding the EEC, signed?",
+     "answers": [
+      "1957",
+      "1951",
+      "1949",
+      "1962"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Which Roman emperor issued the Edict of Milan in 313, tolerating Christianity?",
+     "answers": [
+      "Constantine",
+      "Theodosius",
+      "Diocletian",
+      "Augustus"
+     ],
+     "level": 5
+    },
+    {
+     "q": "What name is given to the 1968 reform period in Czechoslovakia crushed by the Warsaw Pact?",
+     "answers": [
+      "Prague Spring",
+      "Velvet Revolution",
+      "Singing Revolution",
+      "Hungarian Revolution"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Which 1648 peace treaties ended the Thirty Years' War?",
+     "answers": [
+      "Peace of Westphalia",
+      "Peace of Utrecht",
+      "Peace of Augsburg",
+      "Peace of Nijmegen"
+     ],
+     "level": 6
+    },
+    {
+     "q": "In which year did Constantinople fall to the Ottomans?",
+     "answers": [
+      "1453",
+      "1448",
+      "1461",
+      "1471"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Which Visigothic king sacked Rome in 410?",
+     "answers": [
+      "Alaric I",
+      "Ataulf",
+      "Theodoric",
+      "Genseric"
+     ],
+     "level": 6
+    },
+    {
+     "q": "What is the name of the 1974 coup that ended dictatorship in Portugal?",
+     "answers": [
+      "Carnation Revolution",
+      "Velvet Revolution",
+      "Rose Revolution",
+      "Orange Revolution"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Which Polish king led the relief of the Siege of Vienna in 1683?",
+     "answers": [
+      "John III Sobieski",
+      "Stephen Bathory",
+      "Sigismund III Vasa",
+      "Casimir the Great"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Which 1571 naval battle saw the Holy League defeat the Ottoman fleet?",
+     "answers": [
+      "Lepanto",
+      "Preveza",
+      "Actium",
+      "Navarino"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Which Swedish king was killed at the Battle of Lützen in 1632?",
+     "answers": [
+      "Gustavus Adolphus",
+      "Charles XII",
+      "Gustav Vasa",
+      "Charles X Gustav"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Who led Hungary during the 1956 uprising and was executed in 1958?",
+     "answers": [
+      "Imre Nagy",
+      "János Kádár",
+      "Mátyás Rákosi",
+      "Miklós Horthy"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Which 1356 decree of Charles IV set the rules for electing the Holy Roman Emperor?",
+     "answers": [
+      "Golden Bull",
+      "Pragmatic Sanction",
+      "Edict of Worms",
+      "Concordat of Worms"
+     ],
+     "level": 8
+    },
+    {
+     "q": "In which year did Hungary's King Louis II die at the Battle of Mohács?",
+     "answers": [
+      "1526",
+      "1521",
+      "1529",
+      "1541"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Who was the Western Roman emperor deposed by Odoacer in 476?",
+     "answers": [
+      "Romulus Augustulus",
+      "Majorian",
+      "Anthemius",
+      "Olybrius"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Which Serbian ruler was killed at the Battle of Kosovo in 1389?",
+     "answers": [
+      "Prince Lazar",
+      "Stefan Dušan",
+      "Vuk Branković",
+      "Stefan Uroš V"
+     ],
+     "level": 8
+    },
+    {
+     "q": "By what name is the 1302 battle at Kortrijk, where Flemish militia beat French knights, known?",
+     "answers": [
+      "Battle of the Golden Spurs",
+      "Battle of Bouvines",
+      "Battle of Roosebeke",
+      "Battle of Mons-en-Pévèle"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Which Roman emperor was captured by the Persian king Shapur I?",
+     "answers": [
+      "Valerian",
+      "Gordian III",
+      "Philip the Arab",
+      "Decius"
+     ],
+     "level": 9
+    },
+    {
+     "q": "In which year was the Kalmar Union of Denmark, Norway and Sweden formed?",
+     "answers": [
+      "1397",
+      "1387",
+      "1412",
+      "1380"
+     ],
+     "level": 9
+    },
+    {
+     "q": "At which 1176 battle did the Lombard League defeat Frederick Barbarossa?",
+     "answers": [
+      "Legnano",
+      "Bouvines",
+      "Benevento",
+      "Tagliacozzo"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Which blind king was killed fighting for France at Crécy in 1346?",
+     "answers": [
+      "John of Bohemia",
+      "Ottokar II of Bohemia",
+      "Wenceslaus II",
+      "Charles IV"
+     ],
+     "level": 10
+    },
+    {
+     "q": "The Sicilian Vespers revolt of 1282 was against the rule of which royal house?",
+     "answers": [
+      "House of Anjou",
+      "House of Hohenstaufen",
+      "House of Aragon",
+      "House of Habsburg"
+     ],
+     "level": 10
+    },
+    {
+     "q": "Which Bulgarian tsar's army was defeated by Basil II at Kleidion in 1014?",
+     "answers": [
+      "Samuel",
+      "Simeon I",
+      "Boris I",
+      "Ivan Asen II"
+     ],
+     "level": 10
+    },
+    {
+     "q": "Which 1018 peace ended the wars between Bolesław I of Poland and Emperor Henry II?",
+     "answers": [
+      "Peace of Bautzen",
+      "Peace of Thorn",
+      "Peace of Kalisz",
+      "Peace of Melno"
+     ],
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "geography",
+   "label": "Geography",
+   "questions": [
+    {
+     "q": "What is the capital of Spain?",
+     "answers": [
+      "Madrid",
+      "Barcelona",
+      "Seville",
+      "Valencia"
+     ],
+     "level": 1
+    },
+    {
+     "q": "Which ocean lies between Europe and North America?",
+     "answers": [
+      "Atlantic",
+      "Pacific",
+      "Indian",
+      "Arctic"
+     ],
+     "level": 1
+    },
+    {
+     "q": "On which continent is Egypt?",
+     "answers": [
+      "Africa",
+      "Asia",
+      "Europe",
+      "South America"
+     ],
+     "level": 1
+    },
+    {
+     "q": "In which mountain range is Mount Everest?",
+     "answers": [
+      "Himalayas",
+      "Andes",
+      "Alps",
+      "Rockies"
+     ],
+     "level": 1
+    },
+    {
+     "q": "Which river flows through Vienna, Budapest and Belgrade?",
+     "answers": [
+      "Danube",
+      "Rhine",
+      "Elbe",
+      "Vistula"
+     ],
+     "level": 2
+    },
+    {
+     "q": "What is the capital of Portugal?",
+     "answers": [
+      "Lisbon",
+      "Porto",
+      "Coimbra",
+      "Braga"
+     ],
+     "level": 2
+    },
+    {
+     "q": "Which country's flag is a red circle on a plain white background?",
+     "answers": [
+      "Japan",
+      "South Korea",
+      "Bangladesh",
+      "China"
+     ],
+     "level": 2
+    },
+    {
+     "q": "Which sea lies between southern Europe and North Africa?",
+     "answers": [
+      "Mediterranean",
+      "Black Sea",
+      "Red Sea",
+      "Baltic Sea"
+     ],
+     "level": 2
+    },
+    {
+     "q": "What is the capital of Canada?",
+     "answers": [
+      "Ottawa",
+      "Toronto",
+      "Montreal",
+      "Vancouver"
+     ],
+     "level": 3
+    },
+    {
+     "q": "What is the highest mountain in the Alps?",
+     "answers": [
+      "Mont Blanc",
+      "Matterhorn",
+      "Monte Rosa",
+      "Eiger"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Which strait separates Spain from Morocco?",
+     "answers": [
+      "Strait of Gibraltar",
+      "Bosporus",
+      "Strait of Messina",
+      "Strait of Dover"
+     ],
+     "level": 3
+    },
+    {
+     "q": "What is the capital of Australia?",
+     "answers": [
+      "Canberra",
+      "Sydney",
+      "Melbourne",
+      "Perth"
+     ],
+     "level": 3
+    },
+    {
+     "q": "What is the capital of Switzerland?",
+     "answers": [
+      "Bern",
+      "Zurich",
+      "Geneva",
+      "Basel"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Which country's flag is a white Nordic cross on a red field?",
+     "answers": [
+      "Denmark",
+      "Norway",
+      "Sweden",
+      "Finland"
+     ],
+     "level": 4
+    },
+    {
+     "q": "What is the capital of Turkey?",
+     "answers": [
+      "Ankara",
+      "Istanbul",
+      "Izmir",
+      "Bursa"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Which mountain range forms the border between France and Spain?",
+     "answers": [
+      "Pyrenees",
+      "Alps",
+      "Apennines",
+      "Carpathians"
+     ],
+     "level": 4
+    },
+    {
+     "q": "What is the capital of Slovenia?",
+     "answers": [
+      "Ljubljana",
+      "Zagreb",
+      "Bratislava",
+      "Maribor"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Which river, with the Neisse, forms the German-Polish border?",
+     "answers": [
+      "Oder",
+      "Elbe",
+      "Vistula",
+      "Weser"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Into which body of water does the Volga flow?",
+     "answers": [
+      "Caspian Sea",
+      "Black Sea",
+      "Sea of Azov",
+      "Baltic Sea"
+     ],
+     "level": 5
+    },
+    {
+     "q": "What is the capital of Morocco?",
+     "answers": [
+      "Rabat",
+      "Casablanca",
+      "Marrakesh",
+      "Fez"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Which river flows through Prague?",
+     "answers": [
+      "Vltava",
+      "Elbe",
+      "Morava",
+      "Oder"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Which country's flag shows a green cedar tree between two red stripes?",
+     "answers": [
+      "Lebanon",
+      "Cyprus",
+      "Jordan",
+      "Syria"
+     ],
+     "level": 6
+    },
+    {
+     "q": "What is the capital of Albania?",
+     "answers": [
+      "Tirana",
+      "Durrës",
+      "Skopje",
+      "Podgorica"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Which river flows through Kraków?",
+     "answers": [
+      "Vistula",
+      "Oder",
+      "Warta",
+      "Bug"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Which river reaches the Atlantic at Lisbon?",
+     "answers": [
+      "Tagus",
+      "Douro",
+      "Guadiana",
+      "Minho"
+     ],
+     "level": 7
+    },
+    {
+     "q": "What is the capital of Moldova?",
+     "answers": [
+      "Chișinău",
+      "Tiraspol",
+      "Bălți",
+      "Iași"
+     ],
+     "level": 7
+    },
+    {
+     "q": "What is the highest mountain in the Caucasus?",
+     "answers": [
+      "Elbrus",
+      "Kazbek",
+      "Ararat",
+      "Dykh-Tau"
+     ],
+     "level": 7
+    },
+    {
+     "q": "What is the capital of Liechtenstein?",
+     "answers": [
+      "Vaduz",
+      "Schaan",
+      "Balzers",
+      "Triesen"
+     ],
+     "level": 7
+    },
+    {
+     "q": "What is the highest peak in the Pyrenees?",
+     "answers": [
+      "Aneto",
+      "Monte Perdido",
+      "Vignemale",
+      "Pic du Midi"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Paramaribo is the capital of which country?",
+     "answers": [
+      "Suriname",
+      "Guyana",
+      "Belize",
+      "Venezuela"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Lake Ohrid is shared by Albania and which other country?",
+     "answers": [
+      "North Macedonia",
+      "Montenegro",
+      "Greece",
+      "Kosovo"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Which strait separates the Danish island of Zealand from Sweden?",
+     "answers": [
+      "Øresund",
+      "Great Belt",
+      "Skagerrak",
+      "Kattegat"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Which river flows through Vilnius?",
+     "answers": [
+      "Neris",
+      "Nemunas",
+      "Daugava",
+      "Venta"
+     ],
+     "level": 9
+    },
+    {
+     "q": "What is the highest mountain in Scandinavia?",
+     "answers": [
+      "Galdhøpiggen",
+      "Glittertind",
+      "Kebnekaise",
+      "Snøhetta"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Which lake is shared by Montenegro and Albania?",
+     "answers": [
+      "Lake Skadar",
+      "Lake Prespa",
+      "Lake Doiran",
+      "Lake Bled"
+     ],
+     "level": 9
+    },
+    {
+     "q": "What is the capital of the Åland Islands?",
+     "answers": [
+      "Mariehamn",
+      "Turku",
+      "Visby",
+      "Tórshavn"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Which river flows through the Austrian city of Graz?",
+     "answers": [
+      "Mur",
+      "Drava",
+      "Enns",
+      "Inn"
+     ],
+     "level": 10
+    },
+    {
+     "q": "Which river forms part of Portugal's northern border with Spain?",
+     "answers": [
+      "Minho",
+      "Mondego",
+      "Lima",
+      "Cávado"
+     ],
+     "level": 10
+    },
+    {
+     "q": "Port Vila is the capital of which country?",
+     "answers": [
+      "Vanuatu",
+      "Solomon Islands",
+      "Fiji",
+      "Samoa"
+     ],
+     "level": 10
+    },
+    {
+     "q": "On which mountain is Poland's highest point?",
+     "answers": [
+      "Rysy",
+      "Śnieżka",
+      "Babia Góra",
+      "Kasprowy Wierch"
+     ],
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "science",
+   "label": "Science",
+   "questions": [
+    {
+     "q": "What is the chemical formula for water?",
+     "answers": [
+      "H2O",
+      "CO2",
+      "O2",
+      "NaCl"
+     ],
+     "level": 1
+    },
+    {
+     "q": "Which force pulls objects towards the ground on Earth?",
+     "answers": [
+      "Gravity",
+      "Magnetism",
+      "Friction",
+      "Inertia"
+     ],
+     "level": 1
+    },
+    {
+     "q": "At what temperature in Celsius does water boil at sea level?",
+     "answers": [
+      "100",
+      "90",
+      "120",
+      "80"
+     ],
+     "level": 1
+    },
+    {
+     "q": "Which scientist developed the theory of relativity?",
+     "answers": [
+      "Albert Einstein",
+      "Isaac Newton",
+      "Charles Darwin",
+      "Louis Pasteur"
+     ],
+     "level": 1
+    },
+    {
+     "q": "What is the chemical symbol for gold?",
+     "answers": [
+      "Au",
+      "Ag",
+      "Gd",
+      "Go"
+     ],
+     "level": 2
+    },
+    {
+     "q": "How many degrees are in a right angle?",
+     "answers": [
+      "90",
+      "45",
+      "180",
+      "60"
+     ],
+     "level": 2
+    },
+    {
+     "q": "At what temperature in Fahrenheit does water freeze?",
+     "answers": [
+      "32",
+      "0",
+      "100",
+      "212"
+     ],
+     "level": 2
+    },
+    {
+     "q": "Which English scientist formulated the three laws of motion?",
+     "answers": [
+      "Isaac Newton",
+      "Robert Hooke",
+      "Michael Faraday",
+      "Charles Babbage"
+     ],
+     "level": 2
+    },
+    {
+     "q": "What is the chemical symbol for sodium?",
+     "answers": [
+      "Na",
+      "So",
+      "Sd",
+      "Sn"
+     ],
+     "level": 3
+    },
+    {
+     "q": "In which unit is electrical resistance measured?",
+     "answers": [
+      "Ohm",
+      "Volt",
+      "Ampere",
+      "Watt"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Which particle in an atom carries a negative charge?",
+     "answers": [
+      "Electron",
+      "Proton",
+      "Neutron",
+      "Photon"
+     ],
+     "level": 3
+    },
+    {
+     "q": "What is the pH of pure water at 25 degrees Celsius?",
+     "answers": [
+      "7",
+      "0",
+      "1",
+      "14"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Which Russian chemist published the periodic table in 1869?",
+     "answers": [
+      "Dmitri Mendeleev",
+      "Ivan Pavlov",
+      "Mikhail Lomonosov",
+      "Andrei Sakharov"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Roughly how fast does light travel in a vacuum?",
+     "answers": [
+      "About 300,000 km/s",
+      "About 30,000 km/s",
+      "About 3,000,000 km/s",
+      "About 150,000 km/s"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Which element has atomic number 1?",
+     "answers": [
+      "Hydrogen",
+      "Helium",
+      "Lithium",
+      "Oxygen"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Which metal is liquid at room temperature?",
+     "answers": [
+      "Mercury",
+      "Lead",
+      "Tin",
+      "Sodium"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Who won Nobel Prizes in both physics and chemistry?",
+     "answers": [
+      "Marie Curie",
+      "Linus Pauling",
+      "Ernest Rutherford",
+      "Niels Bohr"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Which gas makes up most of Earth's atmosphere?",
+     "answers": [
+      "Nitrogen",
+      "Oxygen",
+      "Argon",
+      "Carbon dioxide"
+     ],
+     "level": 5
+    },
+    {
+     "q": "What is the SI unit of force?",
+     "answers": [
+      "Newton",
+      "Joule",
+      "Pascal",
+      "Watt"
+     ],
+     "level": 5
+    },
+    {
+     "q": "What do the interior angles of a hexagon add up to, in degrees?",
+     "answers": [
+      "720",
+      "540",
+      "360",
+      "900"
+     ],
+     "level": 5
+    },
+    {
+     "q": "What is the chemical symbol for tungsten?",
+     "answers": [
+      "W",
+      "Tu",
+      "Tn",
+      "Wo"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Which physicist formulated the uncertainty principle in 1927?",
+     "answers": [
+      "Werner Heisenberg",
+      "Erwin Schrödinger",
+      "Niels Bohr",
+      "Wolfgang Pauli"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Andrew Wiles proved whose famous 'Last Theorem' in the 1990s?",
+     "answers": [
+      "Pierre de Fermat",
+      "Leonhard Euler",
+      "Carl Friedrich Gauss",
+      "Bernhard Riemann"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Whose 1900 work on black-body radiation launched quantum theory?",
+     "answers": [
+      "Max Planck",
+      "Niels Bohr",
+      "Ernest Rutherford",
+      "Paul Dirac"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Which physicist discovered the electron in 1897?",
+     "answers": [
+      "J. J. Thomson",
+      "Ernest Rutherford",
+      "Niels Bohr",
+      "James Chadwick"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Who discovered the neutron in 1932?",
+     "answers": [
+      "James Chadwick",
+      "Ernest Rutherford",
+      "Enrico Fermi",
+      "J. J. Thomson"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Which element was detected in the Sun's spectrum before it was found on Earth?",
+     "answers": [
+      "Helium",
+      "Hydrogen",
+      "Neon",
+      "Argon"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Which element has the highest electronegativity?",
+     "answers": [
+      "Fluorine",
+      "Oxygen",
+      "Chlorine",
+      "Nitrogen"
+     ],
+     "level": 7
+    },
+    {
+     "q": "What is the approximate half-life of carbon-14?",
+     "answers": [
+      "About 5,730 years",
+      "About 1,600 years",
+      "About 24,000 years",
+      "About 50,000 years"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Who first isolated sodium and potassium by electrolysis in 1807?",
+     "answers": [
+      "Humphry Davy",
+      "Michael Faraday",
+      "John Dalton",
+      "Antoine Lavoisier"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Who measured the charge of the electron with the oil-drop experiment?",
+     "answers": [
+      "Robert Millikan",
+      "J. J. Thomson",
+      "Ernest Rutherford",
+      "Max Planck"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Which element has the chemical symbol Sb?",
+     "answers": [
+      "Antimony",
+      "Tin",
+      "Strontium",
+      "Selenium"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Who synthesised urea in 1828, undermining the idea of a 'vital force'?",
+     "answers": [
+      "Friedrich Wöhler",
+      "Justus von Liebig",
+      "Jöns Jacob Berzelius",
+      "August Kekulé"
+     ],
+     "level": 9
+    },
+    {
+     "q": "In 1962 Neil Bartlett made the first compound of which noble gas?",
+     "answers": [
+      "Xenon",
+      "Krypton",
+      "Argon",
+      "Radon"
+     ],
+     "level": 9
+    },
+    {
+     "q": "What is the approximate Chandrasekhar limit for a white dwarf's mass?",
+     "answers": [
+      "About 1.4 solar masses",
+      "About 0.5 solar masses",
+      "About 3 solar masses",
+      "About 10 solar masses"
+     ],
+     "level": 9
+    },
+    {
+     "q": "How many problems were in David Hilbert's famous list published in 1900?",
+     "answers": [
+      "23",
+      "10",
+      "12",
+      "30"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Roughly what is the value of the fine-structure constant?",
+     "answers": [
+      "1/137",
+      "1/127",
+      "1/100",
+      "1/1836"
+     ],
+     "level": 10
+    },
+    {
+     "q": "In 3D, how many identical spheres can touch one central sphere of the same size?",
+     "answers": [
+      "12",
+      "8",
+      "10",
+      "14"
+     ],
+     "level": 10
+    },
+    {
+     "q": "What is the Ramsey number R(3,3)?",
+     "answers": [
+      "6",
+      "5",
+      "9",
+      "18"
+     ],
+     "level": 10
+    },
+    {
+     "q": "What is the fourth perfect number?",
+     "answers": [
+      "8128",
+      "496",
+      "4096",
+      "1024"
+     ],
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "biology",
+   "label": "Biology",
+   "questions": [
+    {
+     "q": "Which organ pumps blood around the body?",
+     "answers": [
+      "Heart",
+      "Liver",
+      "Lungs",
+      "Kidneys"
+     ],
+     "level": 1
+    },
+    {
+     "q": "How many legs does a spider have?",
+     "answers": [
+      "8",
+      "6",
+      "10",
+      "4"
+     ],
+     "level": 1
+    },
+    {
+     "q": "Which gas do humans need to breathe in to stay alive?",
+     "answers": [
+      "Oxygen",
+      "Nitrogen",
+      "Helium",
+      "Carbon dioxide"
+     ],
+     "level": 1
+    },
+    {
+     "q": "What sweet food do honeybees make from flower nectar?",
+     "answers": [
+      "Honey",
+      "Maple syrup",
+      "Molasses",
+      "Treacle"
+     ],
+     "level": 1
+    },
+    {
+     "q": "What is the largest animal known to have ever lived?",
+     "answers": [
+      "Blue whale",
+      "African elephant",
+      "Whale shark",
+      "Sperm whale"
+     ],
+     "level": 2
+    },
+    {
+     "q": "What is the larva of a frog called?",
+     "answers": [
+      "Tadpole",
+      "Fry",
+      "Nymph",
+      "Grub"
+     ],
+     "level": 2
+    },
+    {
+     "q": "Which mammal is capable of true powered flight?",
+     "answers": [
+      "Bat",
+      "Flying squirrel",
+      "Sugar glider",
+      "Colugo"
+     ],
+     "level": 2
+    },
+    {
+     "q": "What does a koala mainly eat?",
+     "answers": [
+      "Eucalyptus leaves",
+      "Bamboo shoots",
+      "Acacia leaves",
+      "Grass"
+     ],
+     "level": 2
+    },
+    {
+     "q": "What is the largest organ of the human body?",
+     "answers": [
+      "Skin",
+      "Liver",
+      "Brain",
+      "Lungs"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Which organelle is known as the powerhouse of the cell?",
+     "answers": [
+      "Mitochondrion",
+      "Nucleus",
+      "Ribosome",
+      "Golgi apparatus"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Who wrote On the Origin of Species, published in 1859?",
+     "answers": [
+      "Charles Darwin",
+      "Gregor Mendel",
+      "Jean-Baptiste Lamarck",
+      "Thomas Huxley"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Which pigment gives plants their green colour?",
+     "answers": [
+      "Chlorophyll",
+      "Carotene",
+      "Melanin",
+      "Haemoglobin"
+     ],
+     "level": 3
+    },
+    {
+     "q": "How many bones does a typical adult human skeleton have?",
+     "answers": [
+      "206",
+      "186",
+      "212",
+      "256"
+     ],
+     "level": 4
+    },
+    {
+     "q": "How many chromosomes are in a typical human body cell?",
+     "answers": [
+      "46",
+      "23",
+      "44",
+      "48"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Which organ produces the hormone insulin?",
+     "answers": [
+      "Pancreas",
+      "Liver",
+      "Kidneys",
+      "Spleen"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Which of these mammals lays eggs?",
+     "answers": [
+      "Platypus",
+      "Wombat",
+      "Pangolin",
+      "Armadillo"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Which blood type is known as the universal donor for red cells?",
+     "answers": [
+      "O negative",
+      "AB positive",
+      "A negative",
+      "B positive"
+     ],
+     "level": 5
+    },
+    {
+     "q": "What is the smallest bone in the human body?",
+     "answers": [
+      "Stapes",
+      "Incus",
+      "Malleus",
+      "Hyoid"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Who developed the first smallpox vaccine in 1796?",
+     "answers": [
+      "Edward Jenner",
+      "Louis Pasteur",
+      "Robert Koch",
+      "Joseph Lister"
+     ],
+     "level": 5
+    },
+    {
+     "q": "How many hearts does an octopus have?",
+     "answers": [
+      "3",
+      "1",
+      "2",
+      "4"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Which part of the brain mainly coordinates balance and movement?",
+     "answers": [
+      "Cerebellum",
+      "Medulla",
+      "Hypothalamus",
+      "Frontal lobe"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Which gland is often called the master gland?",
+     "answers": [
+      "Pituitary",
+      "Thyroid",
+      "Adrenal",
+      "Pineal"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Which chamber of the heart pumps oxygen-rich blood out to the body?",
+     "answers": [
+      "Left ventricle",
+      "Right ventricle",
+      "Left atrium",
+      "Right atrium"
+     ],
+     "level": 6
+    },
+    {
+     "q": "The axolotl, famous for regrowing limbs, is what kind of animal?",
+     "answers": [
+      "Salamander",
+      "Lizard",
+      "Frog",
+      "Eel"
+     ],
+     "level": 6
+    },
+    {
+     "q": "What term describes animals mainly active at dawn and dusk?",
+     "answers": [
+      "Crepuscular",
+      "Nocturnal",
+      "Diurnal",
+      "Cathemeral"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Which base takes the place of thymine in RNA?",
+     "answers": [
+      "Uracil",
+      "Adenine",
+      "Cytosine",
+      "Guanine"
+     ],
+     "level": 7
+    },
+    {
+     "q": "The slow worm, common in European gardens, is actually what?",
+     "answers": [
+      "Lizard",
+      "Snake",
+      "Earthworm",
+      "Eel"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Which Dutch draper first observed bacteria with his own microscopes in the 1670s?",
+     "answers": [
+      "Antonie van Leeuwenhoek",
+      "Robert Hooke",
+      "Christiaan Huygens",
+      "Jan Swammerdam"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Which animal is the closest living relative of whales?",
+     "answers": [
+      "Hippopotamus",
+      "Seal",
+      "Manatee",
+      "Elephant"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Which bone in the neck does not articulate with any other bone?",
+     "answers": [
+      "Hyoid",
+      "Atlas",
+      "Patella",
+      "Clavicle"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Which small pit in the retina gives the sharpest vision?",
+     "answers": [
+      "Fovea",
+      "Optic disc",
+      "Pupil",
+      "Lens"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Which gaseous plant hormone triggers fruit ripening?",
+     "answers": [
+      "Ethylene",
+      "Auxin",
+      "Gibberellin",
+      "Cytokinin"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Which gene on the Y chromosome triggers male development in humans?",
+     "answers": [
+      "SRY",
+      "BRCA1",
+      "TP53",
+      "FOXP2"
+     ],
+     "level": 9
+    },
+    {
+     "q": "How many chromosomes does a chimpanzee body cell normally have?",
+     "answers": [
+      "48",
+      "46",
+      "44",
+      "52"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Which biologist championed the endosymbiotic origin of mitochondria from 1967?",
+     "answers": [
+      "Lynn Margulis",
+      "Barbara McClintock",
+      "Rachel Carson",
+      "Dian Fossey"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Which amino acid does the start codon AUG code for?",
+     "answers": [
+      "Methionine",
+      "Glycine",
+      "Leucine",
+      "Tryptophan"
+     ],
+     "level": 9
+    },
+    {
+     "q": "In 1995, which bacterium became the first free-living organism fully sequenced?",
+     "answers": [
+      "Haemophilus influenzae",
+      "Escherichia coli",
+      "Bacillus subtilis",
+      "Streptococcus pneumoniae"
+     ],
+     "level": 10
+    },
+    {
+     "q": "The vagus nerve is which numbered cranial nerve?",
+     "answers": [
+      "10th (X)",
+      "7th (VII)",
+      "5th (V)",
+      "12th (XII)"
+     ],
+     "level": 10
+    },
+    {
+     "q": "Which genus contains the living coelacanths?",
+     "answers": [
+      "Latimeria",
+      "Polypterus",
+      "Neoceratodus",
+      "Lepisosteus"
+     ],
+     "level": 10
+    },
+    {
+     "q": "What does the Hayflick limit describe?",
+     "answers": [
+      "How often a cell can divide",
+      "Maximum human lifespan",
+      "Maximum oxygen uptake",
+      "Maximum heart rate"
+     ],
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "technology",
+   "label": "Technology",
+   "questions": [
+    {
+     "q": "Which company makes the iPhone?",
+     "answers": [
+      "Apple",
+      "Samsung",
+      "Nokia",
+      "Google"
+     ],
+     "level": 1
+    },
+    {
+     "q": "What handheld device moves the pointer on a desktop computer screen?",
+     "answers": [
+      "Mouse",
+      "Keyboard",
+      "Monitor",
+      "Printer"
+     ],
+     "level": 1
+    },
+    {
+     "q": "In web addresses, what does www stand for?",
+     "answers": [
+      "World Wide Web",
+      "World Web Window",
+      "Wide World Website",
+      "Web World Wide"
+     ],
+     "level": 1
+    },
+    {
+     "q": "Which social network did Mark Zuckerberg co-found in 2004?",
+     "answers": [
+      "Facebook",
+      "Twitter",
+      "MySpace",
+      "Instagram"
+     ],
+     "level": 1
+    },
+    {
+     "q": "Who received the first US patent for the telephone in 1876?",
+     "answers": [
+      "Alexander Graham Bell",
+      "Thomas Edison",
+      "Nikola Tesla",
+      "Guglielmo Marconi"
+     ],
+     "level": 2
+    },
+    {
+     "q": "Which brothers made the first powered aeroplane flight in 1903?",
+     "answers": [
+      "The Wright brothers",
+      "The Montgolfier brothers",
+      "The Lumière brothers",
+      "The Voisin brothers"
+     ],
+     "level": 2
+    },
+    {
+     "q": "Who co-founded Microsoft with Paul Allen in 1975?",
+     "answers": [
+      "Bill Gates",
+      "Steve Jobs",
+      "Steve Wozniak",
+      "Larry Ellison"
+     ],
+     "level": 2
+    },
+    {
+     "q": "Which two digits are used in binary code?",
+     "answers": [
+      "0 and 1",
+      "1 and 2",
+      "0 and 9",
+      "1 and 10"
+     ],
+     "level": 2
+    },
+    {
+     "q": "What does CPU stand for?",
+     "answers": [
+      "Central processing unit",
+      "Computer power unit",
+      "Central program utility",
+      "Core processing unit"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Who invented the World Wide Web in 1989?",
+     "answers": [
+      "Tim Berners-Lee",
+      "Bill Gates",
+      "Vint Cerf",
+      "Steve Jobs"
+     ],
+     "level": 3
+    },
+    {
+     "q": "How many bits are in a byte?",
+     "answers": [
+      "8",
+      "4",
+      "10",
+      "16"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Who introduced movable-type printing to Europe around 1440?",
+     "answers": [
+      "Johannes Gutenberg",
+      "William Caxton",
+      "Aldus Manutius",
+      "Leonardo da Vinci"
+     ],
+     "level": 3
+    },
+    {
+     "q": "What does HTML stand for?",
+     "answers": [
+      "HyperText Markup Language",
+      "HyperText Machine Language",
+      "High Transfer Markup Language",
+      "HyperTool Multi Language"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Which two countries jointly developed the Concorde airliner?",
+     "answers": [
+      "UK and France",
+      "UK and USA",
+      "France and Germany",
+      "France and Italy"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Which Scottish engineer improved the steam engine with a separate condenser?",
+     "answers": [
+      "James Watt",
+      "Thomas Newcomen",
+      "George Stephenson",
+      "Richard Trevithick"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Who gave the first public demonstration of television in London in 1926?",
+     "answers": [
+      "John Logie Baird",
+      "Philo Farnsworth",
+      "Vladimir Zworykin",
+      "Guglielmo Marconi"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Who designed the Analytical Engine, a mechanical general-purpose computer?",
+     "answers": [
+      "Charles Babbage",
+      "Alan Turing",
+      "Blaise Pascal",
+      "Gottfried Leibniz"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Who wrote what is often called the first computer program, for Babbage's engine?",
+     "answers": [
+      "Ada Lovelace",
+      "Grace Hopper",
+      "Mary Somerville",
+      "Hedy Lamarr"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Whose 1886 patented Motorwagen is often called the first practical car?",
+     "answers": [
+      "Karl Benz",
+      "Henry Ford",
+      "Rudolf Diesel",
+      "Ferdinand Porsche"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Which company released the arcade video game Pong in 1972?",
+     "answers": [
+      "Atari",
+      "Nintendo",
+      "Sega",
+      "Commodore"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Which US machine, completed in 1945, is often called the first general-purpose electronic computer?",
+     "answers": [
+      "ENIAC",
+      "UNIVAC I",
+      "IBM 701",
+      "Harvard Mark I"
+     ],
+     "level": 6
+    },
+    {
+     "q": "At which research lab was the transistor invented in 1947?",
+     "answers": [
+      "Bell Labs",
+      "IBM Research",
+      "Xerox PARC",
+      "RCA Laboratories"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Which network, first connected in 1969, was the forerunner of the internet?",
+     "answers": [
+      "ARPANET",
+      "Ethernet",
+      "Usenet",
+      "JANET"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Which RAF officer patented a turbojet engine design in 1930?",
+     "answers": [
+      "Frank Whittle",
+      "Hans von Ohain",
+      "Barnes Wallis",
+      "R. J. Mitchell"
+     ],
+     "level": 6
+    },
+    {
+     "q": "How many bits long is an IPv4 address?",
+     "answers": [
+      "32",
+      "64",
+      "128",
+      "16"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Which 1993 browser by Marc Andreessen and Eric Bina helped popularise the web?",
+     "answers": [
+      "Mosaic",
+      "Opera",
+      "Lynx",
+      "Internet Explorer"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Which German engineer built the Z3, a programmable computer, in 1941?",
+     "answers": [
+      "Konrad Zuse",
+      "Heinz Nixdorf",
+      "Wernher von Braun",
+      "Karl Steinbuch"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Who invented the computer mouse in the 1960s?",
+     "answers": [
+      "Douglas Engelbart",
+      "Steve Jobs",
+      "Alan Kay",
+      "Ivan Sutherland"
+     ],
+     "level": 7
+    },
+    {
+     "q": "In which country was the world's first GSM mobile call made, in 1991?",
+     "answers": [
+      "Finland",
+      "Sweden",
+      "Germany",
+      "United Kingdom"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Which 1948 machine was the first to run a program stored in electronic memory?",
+     "answers": [
+      "Manchester Baby",
+      "EDSAC",
+      "ENIAC",
+      "Colossus"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Which French weaver's 1804 loom used punched cards to control patterns?",
+     "answers": [
+      "Joseph Marie Jacquard",
+      "Louis Daguerre",
+      "Blaise Pascal",
+      "Nicéphore Niépce"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Which pair designed the TCP/IP protocols in the 1970s?",
+     "answers": [
+      "Vint Cerf and Bob Kahn",
+      "Ken Thompson and Dennis Ritchie",
+      "Bill Gates and Paul Allen",
+      "Larry Page and Sergey Brin"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Who coined the word hypertext in the 1960s?",
+     "answers": [
+      "Ted Nelson",
+      "Vannevar Bush",
+      "Douglas Engelbart",
+      "Tim Berners-Lee"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Which French engineer built a steam-powered road vehicle, the fardier, in 1769?",
+     "answers": [
+      "Nicolas-Joseph Cugnot",
+      "Denis Papin",
+      "Étienne Lenoir",
+      "Joseph Montgolfier"
+     ],
+     "level": 9
+    },
+    {
+     "q": "In which year was the first transatlantic telegraph cable completed?",
+     "answers": [
+      "1858",
+      "1837",
+      "1876",
+      "1901"
+     ],
+     "level": 9
+    },
+    {
+     "q": "What was Isambard Kingdom Brunel's huge iron steamship launched in 1858?",
+     "answers": [
+      "SS Great Eastern",
+      "SS Great Britain",
+      "SS Great Western",
+      "RMS Oceanic"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Roughly how many transistors did the Intel 4004 microprocessor of 1971 have?",
+     "answers": [
+      "2,300",
+      "230",
+      "23,000",
+      "230,000"
+     ],
+     "level": 10
+    },
+    {
+     "q": "What was the first .com domain name ever registered, in 1985?",
+     "answers": [
+      "symbolics.com",
+      "ibm.com",
+      "apple.com",
+      "xerox.com"
+     ],
+     "level": 10
+    },
+    {
+     "q": "Which Belgian engineer co-wrote the 1990 World Wide Web proposal with Tim Berners-Lee?",
+     "answers": [
+      "Robert Cailliau",
+      "Paul Otlet",
+      "Bjarne Stroustrup",
+      "Niklaus Wirth"
+     ],
+     "level": 10
+    },
+    {
+     "q": "What did the first message sent over ARPANET in 1969 read before the system crashed?",
+     "answers": [
+      "LO",
+      "HI",
+      "LOGIN",
+      "TEST"
+     ],
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "space",
+   "label": "Space",
+   "questions": [
+    {
+     "q": "Which planet is known as the Red Planet?",
+     "answers": [
+      "Mars",
+      "Venus",
+      "Jupiter",
+      "Mercury"
+     ],
+     "level": 1
+    },
+    {
+     "q": "What is the star at the centre of our solar system?",
+     "answers": [
+      "The Sun",
+      "Sirius",
+      "Polaris",
+      "Alpha Centauri"
+     ],
+     "level": 1
+    },
+    {
+     "q": "Who was the first person to walk on the Moon?",
+     "answers": [
+      "Neil Armstrong",
+      "Buzz Aldrin",
+      "Yuri Gagarin",
+      "John Glenn"
+     ],
+     "level": 1
+    },
+    {
+     "q": "Which is the largest planet in our solar system?",
+     "answers": [
+      "Jupiter",
+      "Saturn",
+      "Neptune",
+      "Uranus"
+     ],
+     "level": 1
+    },
+    {
+     "q": "Which planet is famous for its bright, spectacular rings?",
+     "answers": [
+      "Saturn",
+      "Mars",
+      "Venus",
+      "Mercury"
+     ],
+     "level": 2
+    },
+    {
+     "q": "Who was the first human to travel into space?",
+     "answers": [
+      "Yuri Gagarin",
+      "Neil Armstrong",
+      "Alan Shepard",
+      "Valentina Tereshkova"
+     ],
+     "level": 2
+    },
+    {
+     "q": "What is the name of the galaxy that contains our solar system?",
+     "answers": [
+      "The Milky Way",
+      "Andromeda",
+      "Triangulum",
+      "Whirlpool"
+     ],
+     "level": 2
+    },
+    {
+     "q": "Which planet orbits closest to the Sun?",
+     "answers": [
+      "Mercury",
+      "Venus",
+      "Mars",
+      "Earth"
+     ],
+     "level": 2
+    },
+    {
+     "q": "In which year did Apollo 11 land on the Moon?",
+     "answers": [
+      "1969",
+      "1965",
+      "1972",
+      "1961"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Which planet has the hottest average surface temperature?",
+     "answers": [
+      "Venus",
+      "Mercury",
+      "Mars",
+      "Jupiter"
+     ],
+     "level": 3
+    },
+    {
+     "q": "What was the name of the first artificial satellite, launched in 1957?",
+     "answers": [
+      "Sputnik 1",
+      "Explorer 1",
+      "Vostok 1",
+      "Telstar"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Who was the first woman to travel into space?",
+     "answers": [
+      "Valentina Tereshkova",
+      "Sally Ride",
+      "Svetlana Savitskaya",
+      "Helen Sharman"
+     ],
+     "level": 3
+    },
+    {
+     "q": "What was the name of the Soviet dog that became the first animal to orbit the Earth?",
+     "answers": [
+      "Laika",
+      "Belka",
+      "Strelka",
+      "Zvezdochka"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Which former planet was reclassified as a dwarf planet in 2006?",
+     "answers": [
+      "Pluto",
+      "Ceres",
+      "Eris",
+      "Makemake"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Which is the brightest star in the night sky?",
+     "answers": [
+      "Sirius",
+      "Vega",
+      "Canopus",
+      "Arcturus"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Who discovered the four largest moons of Jupiter in 1610?",
+     "answers": [
+      "Galileo Galilei",
+      "Johannes Kepler",
+      "Nicolaus Copernicus",
+      "Tycho Brahe"
+     ],
+     "level": 4
+    },
+    {
+     "q": "What is the largest moon in the solar system?",
+     "answers": [
+      "Ganymede",
+      "Titan",
+      "Callisto",
+      "Io"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Which Apollo mission was crippled by an oxygen tank explosion in 1970?",
+     "answers": [
+      "Apollo 13",
+      "Apollo 12",
+      "Apollo 14",
+      "Apollo 8"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Which Apollo 11 astronaut stayed in lunar orbit while the others walked on the Moon?",
+     "answers": [
+      "Michael Collins",
+      "Buzz Aldrin",
+      "Jim Lovell",
+      "Pete Conrad"
+     ],
+     "level": 5
+    },
+    {
+     "q": "What is the largest moon of Saturn?",
+     "answers": [
+      "Titan",
+      "Enceladus",
+      "Rhea",
+      "Iapetus"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Who made the first ever spacewalk, in March 1965?",
+     "answers": [
+      "Alexei Leonov",
+      "Ed White",
+      "Gherman Titov",
+      "Yuri Gagarin"
+     ],
+     "level": 6
+    },
+    {
+     "q": "What are the names of the two moons of Mars?",
+     "answers": [
+      "Phobos and Deimos",
+      "Io and Europa",
+      "Titan and Rhea",
+      "Triton and Nereid"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Which spacecraft became the first to reach interstellar space, in 2012?",
+     "answers": [
+      "Voyager 1",
+      "Voyager 2",
+      "Pioneer 10",
+      "New Horizons"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Which moon of Jupiter is the most volcanically active body in the solar system?",
+     "answers": [
+      "Io",
+      "Europa",
+      "Ganymede",
+      "Callisto"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Which planet spins on its side, with an axial tilt of about 98 degrees?",
+     "answers": [
+      "Uranus",
+      "Neptune",
+      "Saturn",
+      "Venus"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Which ESA spacecraft delivered the Philae lander to a comet in 2014?",
+     "answers": [
+      "Rosetta",
+      "Giotto",
+      "Mars Express",
+      "Venus Express"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Which American astronomer discovered Pluto in 1930?",
+     "answers": [
+      "Clyde Tombaugh",
+      "Percival Lowell",
+      "Edwin Hubble",
+      "Gerard Kuiper"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Which European probe landed on Saturn's moon Titan in January 2005?",
+     "answers": [
+      "Huygens",
+      "Philae",
+      "Beagle 2",
+      "Schiaparelli"
+     ],
+     "level": 7
+    },
+    {
+     "q": "What is the largest moon of Neptune?",
+     "answers": [
+      "Triton",
+      "Nereid",
+      "Proteus",
+      "Charon"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Which 18th-century French astronomer compiled a famous catalogue of nebulae and star clusters?",
+     "answers": [
+      "Charles Messier",
+      "Pierre-Simon Laplace",
+      "Urbain Le Verrier",
+      "Joseph-Louis Lagrange"
+     ],
+     "level": 8
+    },
+    {
+     "q": "What was the name of the British Mars lander that was lost after landing in 2003?",
+     "answers": [
+      "Beagle 2",
+      "Mars Express",
+      "Philae",
+      "Schiaparelli"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Which Italian-French astronomer discovered a major gap in Saturn's rings in 1675?",
+     "answers": [
+      "Giovanni Cassini",
+      "Galileo Galilei",
+      "Giovanni Schiaparelli",
+      "Christiaan Huygens"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Which French mathematician predicted the position of Neptune before its discovery in 1846?",
+     "answers": [
+      "Urbain Le Verrier",
+      "Pierre-Simon Laplace",
+      "Charles Messier",
+      "Joseph-Louis Lagrange"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Which Soviet probe made the first soft landing on the Moon, in 1966?",
+     "answers": [
+      "Luna 9",
+      "Luna 2",
+      "Lunokhod 1",
+      "Zond 5"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Which Dutch scientist discovered Saturn's moon Titan in 1655?",
+     "answers": [
+      "Christiaan Huygens",
+      "Antonie van Leeuwenhoek",
+      "Willem de Sitter",
+      "Jan Oort"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Which Danish astronomer built the Uraniborg observatory on the island of Hven?",
+     "answers": [
+      "Tycho Brahe",
+      "Ole Rømer",
+      "Ejnar Hertzsprung",
+      "Johannes Kepler"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Which German astronomer first observed Neptune through a telescope in 1846, using a predicted position?",
+     "answers": [
+      "Johann Galle",
+      "Friedrich Bessel",
+      "Wilhelm Struve",
+      "William Herschel"
+     ],
+     "level": 10
+    },
+    {
+     "q": "Who first measured the parallax of a star, 61 Cygni, in 1838?",
+     "answers": [
+      "Friedrich Bessel",
+      "Johann Galle",
+      "William Herschel",
+      "Tycho Brahe"
+     ],
+     "level": 10
+    },
+    {
+     "q": "Which probe was the first to transmit data from the surface of another planet, Venus, in 1970?",
+     "answers": [
+      "Venera 7",
+      "Venera 4",
+      "Mariner 2",
+      "Mars 3"
+     ],
+     "level": 10
+    },
+    {
+     "q": "In the Harvard spectral classification, which class does the Sun belong to?",
+     "answers": [
+      "G",
+      "K",
+      "F",
+      "M"
+     ],
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "arts",
+   "label": "Art & literature",
+   "questions": [
+    {
+     "q": "Who painted the Mona Lisa?",
+     "answers": [
+      "Leonardo da Vinci",
+      "Michelangelo",
+      "Raphael",
+      "Botticelli"
+     ],
+     "level": 1
+    },
+    {
+     "q": "Who wrote Romeo and Juliet?",
+     "answers": [
+      "William Shakespeare",
+      "Christopher Marlowe",
+      "Charles Dickens",
+      "Geoffrey Chaucer"
+     ],
+     "level": 1
+    },
+    {
+     "q": "Which Dutch painter famously cut off part of his own ear?",
+     "answers": [
+      "Vincent van Gogh",
+      "Rembrandt",
+      "Piet Mondrian",
+      "Johannes Vermeer"
+     ],
+     "level": 1
+    },
+    {
+     "q": "Which composer's Ninth Symphony ends with the Ode to Joy?",
+     "answers": [
+      "Beethoven",
+      "Mozart",
+      "Bach",
+      "Haydn"
+     ],
+     "level": 1
+    },
+    {
+     "q": "Who wrote Don Quixote?",
+     "answers": [
+      "Miguel de Cervantes",
+      "Lope de Vega",
+      "Pedro Calderón",
+      "Francisco de Quevedo"
+     ],
+     "level": 2
+    },
+    {
+     "q": "Who painted the ceiling of the Sistine Chapel?",
+     "answers": [
+      "Michelangelo",
+      "Raphael",
+      "Leonardo da Vinci",
+      "Titian"
+     ],
+     "level": 2
+    },
+    {
+     "q": "Who wrote Pride and Prejudice?",
+     "answers": [
+      "Jane Austen",
+      "Charlotte Brontë",
+      "George Eliot",
+      "Mary Shelley"
+     ],
+     "level": 2
+    },
+    {
+     "q": "Which artist founded Cubism together with Georges Braque?",
+     "answers": [
+      "Pablo Picasso",
+      "Salvador Dalí",
+      "Joan Miró",
+      "Juan Gris"
+     ],
+     "level": 2
+    },
+    {
+     "q": "Who composed The Four Seasons?",
+     "answers": [
+      "Antonio Vivaldi",
+      "J. S. Bach",
+      "George Frideric Handel",
+      "Arcangelo Corelli"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Who wrote War and Peace?",
+     "answers": [
+      "Leo Tolstoy",
+      "Fyodor Dostoevsky",
+      "Anton Chekhov",
+      "Ivan Turgenev"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Who painted The Persistence of Memory, with its melting clocks?",
+     "answers": [
+      "Salvador Dalí",
+      "René Magritte",
+      "Max Ernst",
+      "Joan Miró"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Which architect designed the Sagrada Família in Barcelona?",
+     "answers": [
+      "Antoni Gaudí",
+      "Lluís Domènech i Montaner",
+      "Josep Puig i Cadafalch",
+      "Ricardo Bofill"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Who wrote The Divine Comedy?",
+     "answers": [
+      "Dante Alighieri",
+      "Petrarch",
+      "Giovanni Boccaccio",
+      "Ludovico Ariosto"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Who painted The Night Watch?",
+     "answers": [
+      "Rembrandt",
+      "Johannes Vermeer",
+      "Frans Hals",
+      "Peter Paul Rubens"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Who wrote The Metamorphosis, in which Gregor Samsa becomes an insect?",
+     "answers": [
+      "Franz Kafka",
+      "Thomas Mann",
+      "Hermann Hesse",
+      "Robert Musil"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Who composed the four-opera Ring cycle?",
+     "answers": [
+      "Richard Wagner",
+      "Giuseppe Verdi",
+      "Richard Strauss",
+      "Gustav Mahler"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Who painted Girl with a Pearl Earring?",
+     "answers": [
+      "Johannes Vermeer",
+      "Rembrandt",
+      "Frans Hals",
+      "Jan Steen"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Who composed the ballet The Rite of Spring?",
+     "answers": [
+      "Igor Stravinsky",
+      "Sergei Prokofiev",
+      "Pyotr Tchaikovsky",
+      "Maurice Ravel"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Who wrote the novel Madame Bovary?",
+     "answers": [
+      "Gustave Flaubert",
+      "Honoré de Balzac",
+      "Émile Zola",
+      "Stendhal"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Who painted The Birth of Venus, now in the Uffizi?",
+     "answers": [
+      "Sandro Botticelli",
+      "Titian",
+      "Raphael",
+      "Filippo Lippi"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Which architect designed the Guggenheim Museum in Bilbao?",
+     "answers": [
+      "Frank Gehry",
+      "Zaha Hadid",
+      "Renzo Piano",
+      "Norman Foster"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Which poet wrote The Waste Land?",
+     "answers": [
+      "T. S. Eliot",
+      "Ezra Pound",
+      "W. B. Yeats",
+      "W. H. Auden"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Who painted The Garden of Earthly Delights?",
+     "answers": [
+      "Hieronymus Bosch",
+      "Pieter Bruegel the Elder",
+      "Jan van Eyck",
+      "Hans Memling"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Which composer wrote the patriotic tone poem Finlandia?",
+     "answers": [
+      "Jean Sibelius",
+      "Edvard Grieg",
+      "Carl Nielsen",
+      "Aulis Sallinen"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Who wrote the novel The Master and Margarita?",
+     "answers": [
+      "Mikhail Bulgakov",
+      "Boris Pasternak",
+      "Nikolai Gogol",
+      "Andrei Platonov"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Who painted Liberty Leading the People?",
+     "answers": [
+      "Eugène Delacroix",
+      "Théodore Géricault",
+      "Jacques-Louis David",
+      "J.-A.-D. Ingres"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Who painted the Arnolfini Portrait of 1434?",
+     "answers": [
+      "Jan van Eyck",
+      "Rogier van der Weyden",
+      "Hans Memling",
+      "Robert Campin"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Who designed the great dome of Florence Cathedral?",
+     "answers": [
+      "Filippo Brunelleschi",
+      "Leon Battista Alberti",
+      "Michelozzo",
+      "Donato Bramante"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Who composed the opera Rusalka, with its Song to the Moon?",
+     "answers": [
+      "Antonín Dvořák",
+      "Bedřich Smetana",
+      "Leoš Janáček",
+      "Bohuslav Martinů"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Which Portuguese poet wrote under heteronyms such as Alberto Caeiro?",
+     "answers": [
+      "Fernando Pessoa",
+      "Luís de Camões",
+      "José Saramago",
+      "Eugénio de Andrade"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Who wrote the Polish epic poem Pan Tadeusz?",
+     "answers": [
+      "Adam Mickiewicz",
+      "Juliusz Słowacki",
+      "Zygmunt Krasiński",
+      "Cyprian Norwid"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Who wrote The Good Soldier Švejk?",
+     "answers": [
+      "Jaroslav Hašek",
+      "Karel Čapek",
+      "Bohumil Hrabal",
+      "Milan Kundera"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Which Icelandic Nobel laureate wrote the novel Independent People?",
+     "answers": [
+      "Halldór Laxness",
+      "Snorri Sturluson",
+      "Gunnar Gunnarsson",
+      "Einar Benediktsson"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Who compiled the Finnish epic Kalevala from folk poetry?",
+     "answers": [
+      "Elias Lönnrot",
+      "J. L. Runeberg",
+      "Aleksis Kivi",
+      "Zachris Topelius"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Which poet wrote the verses used as Slovenia's national anthem?",
+     "answers": [
+      "France Prešeren",
+      "Ivan Cankar",
+      "Oton Župančič",
+      "Simon Gregorčič"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Who painted The Tempest, now in Venice's Accademia gallery?",
+     "answers": [
+      "Giorgione",
+      "Titian",
+      "Giovanni Bellini",
+      "Vittore Carpaccio"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Which architect designed the Secession Building in Vienna?",
+     "answers": [
+      "Joseph Maria Olbrich",
+      "Otto Wagner",
+      "Adolf Loos",
+      "Josef Hoffmann"
+     ],
+     "level": 10
+    },
+    {
+     "q": "Who composed Halka, often called the Polish national opera?",
+     "answers": [
+      "Stanisław Moniuszko",
+      "Frédéric Chopin",
+      "Karol Szymanowski",
+      "Ignacy Paderewski"
+     ],
+     "level": 10
+    },
+    {
+     "q": "Who wrote the 15th-century Valencian chivalric novel Tirant lo Blanc?",
+     "answers": [
+      "Joanot Martorell",
+      "Ramon Llull",
+      "Ausiàs March",
+      "Jacint Verdaguer"
+     ],
+     "level": 10
+    },
+    {
+     "q": "Who wrote the lyrics of the Hungarian national anthem, Himnusz?",
+     "answers": [
+      "Ferenc Kölcsey",
+      "Sándor Petőfi",
+      "Mihály Vörösmarty",
+      "János Arany"
+     ],
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "food",
+   "label": "Food & drink",
+   "questions": [
+    {
+     "q": "Pizza Margherita originally comes from which country?",
+     "answers": [
+      "Italy",
+      "Greece",
+      "France",
+      "Spain"
+     ],
+     "level": 1
+    },
+    {
+     "q": "Sushi is a traditional dish from which country?",
+     "answers": [
+      "Japan",
+      "China",
+      "Korea",
+      "Thailand"
+     ],
+     "level": 1
+    },
+    {
+     "q": "In which German city is the Oktoberfest held each year?",
+     "answers": [
+      "Munich",
+      "Berlin",
+      "Hamburg",
+      "Cologne"
+     ],
+     "level": 1
+    },
+    {
+     "q": "What is the main ingredient of guacamole?",
+     "answers": [
+      "Avocado",
+      "Tomato",
+      "Cucumber",
+      "Green pea"
+     ],
+     "level": 1
+    },
+    {
+     "q": "Which legume is the main ingredient of hummus?",
+     "answers": [
+      "Chickpeas",
+      "Lentils",
+      "Kidney beans",
+      "Peas"
+     ],
+     "level": 2
+    },
+    {
+     "q": "Paella is a classic rice dish from which country?",
+     "answers": [
+      "Spain",
+      "Portugal",
+      "Italy",
+      "Mexico"
+     ],
+     "level": 2
+    },
+    {
+     "q": "Haggis is the national dish of which country?",
+     "answers": [
+      "Scotland",
+      "Ireland",
+      "Wales",
+      "Iceland"
+     ],
+     "level": 2
+    },
+    {
+     "q": "In French cuisine, what are escargots?",
+     "answers": [
+      "Snails",
+      "Frogs' legs",
+      "Mussels",
+      "Oysters"
+     ],
+     "level": 2
+    },
+    {
+     "q": "Which spirit is the base of a classic mojito?",
+     "answers": [
+      "Rum",
+      "Gin",
+      "Vodka",
+      "Tequila"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Feta cheese traditionally comes from which country?",
+     "answers": [
+      "Greece",
+      "Italy",
+      "France",
+      "Spain"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Which spirit gets its main flavour from juniper berries?",
+     "answers": [
+      "Gin",
+      "Vodka",
+      "Rum",
+      "Brandy"
+     ],
+     "level": 3
+    },
+    {
+     "q": "When cooking pasta, what does 'al dente' mean?",
+     "answers": [
+      "Firm to the bite",
+      "Very soft",
+      "Cooked in butter",
+      "Served cold"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Which vegetable is the main ingredient of borscht?",
+     "answers": [
+      "Beetroot",
+      "Carrot",
+      "Turnip",
+      "Pumpkin"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Arborio is a variety of which food?",
+     "answers": [
+      "Rice",
+      "Wheat",
+      "Bean",
+      "Tomato"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Which Italian dessert's name means 'pick me up'?",
+     "answers": [
+      "Tiramisu",
+      "Panna cotta",
+      "Zabaglione",
+      "Cannoli"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Which spice comes from the dried stigmas of a crocus flower?",
+     "answers": [
+      "Saffron",
+      "Turmeric",
+      "Paprika",
+      "Cinnamon"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Which classic sauce is an emulsion of egg yolks, melted butter and lemon juice?",
+     "answers": [
+      "Hollandaise",
+      "Béchamel",
+      "Velouté",
+      "Espagnole"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Roquefort cheese is made from which animal's milk?",
+     "answers": [
+      "Sheep",
+      "Cow",
+      "Goat",
+      "Buffalo"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Chianti wine comes from which Italian region?",
+     "answers": [
+      "Tuscany",
+      "Piedmont",
+      "Veneto",
+      "Sicily"
+     ],
+     "level": 5
+    },
+    {
+     "q": "The fish stew bouillabaisse originates from which French city?",
+     "answers": [
+      "Marseille",
+      "Nice",
+      "Bordeaux",
+      "Lyon"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Which Swiss cheese, named after a town in the canton of Fribourg, is a classic for fondue?",
+     "answers": [
+      "Gruyère",
+      "Emmental",
+      "Appenzeller",
+      "Raclette"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Calvados is a Normandy brandy made mainly from which fruit?",
+     "answers": [
+      "Apples",
+      "Plums",
+      "Grapes",
+      "Cherries"
+     ],
+     "level": 6
+    },
+    {
+     "q": "What is the French name for a cooking base of diced onion, carrot and celery?",
+     "answers": [
+      "Mirepoix",
+      "Roux",
+      "Bouquet garni",
+      "Brunoise"
+     ],
+     "level": 6
+    },
+    {
+     "q": "The famous sweet wine Tokaji comes mainly from which country?",
+     "answers": [
+      "Hungary",
+      "Austria",
+      "Romania",
+      "Croatia"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Which cheese is traditionally used in the Savoyard potato dish tartiflette?",
+     "answers": [
+      "Reblochon",
+      "Camembert",
+      "Roquefort",
+      "Comté"
+     ],
+     "level": 7
+    },
+    {
+     "q": "The Laphroaig, Lagavulin and Ardbeg whisky distilleries are on which Scottish island?",
+     "answers": [
+      "Islay",
+      "Skye",
+      "Jura",
+      "Arran"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Kölsch is a beer style closely tied to which German city?",
+     "answers": [
+      "Cologne",
+      "Munich",
+      "Düsseldorf",
+      "Bamberg"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Which herb gives béarnaise sauce its distinctive flavour?",
+     "answers": [
+      "Tarragon",
+      "Dill",
+      "Basil",
+      "Rosemary"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Barolo red wine is made from which grape?",
+     "answers": [
+      "Nebbiolo",
+      "Sangiovese",
+      "Barbera",
+      "Montepulciano"
+     ],
+     "level": 8
+    },
+    {
+     "q": "In Italian cooking, what is guanciale?",
+     "answers": [
+      "Cured pork cheek",
+      "Cured beef fillet",
+      "Smoked goose breast",
+      "Lamb sausage"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Which Scottish soup is made with smoked haddock, potatoes and onions?",
+     "answers": [
+      "Cullen skink",
+      "Cock-a-leekie",
+      "Scotch broth",
+      "Partan bree"
+     ],
+     "level": 8
+    },
+    {
+     "q": "White Sancerre from the Loire Valley is made from which grape?",
+     "answers": [
+      "Sauvignon Blanc",
+      "Chardonnay",
+      "Riesling",
+      "Chenin Blanc"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Sercial, Verdelho, Bual and Malmsey are styles of which fortified wine?",
+     "answers": [
+      "Madeira",
+      "Port",
+      "Sherry",
+      "Marsala"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Fontina cheese comes from which Italian region?",
+     "answers": [
+      "Aosta Valley",
+      "Sardinia",
+      "Apulia",
+      "Campania"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Waterzooi is a traditional stew from which Belgian city?",
+     "answers": [
+      "Ghent",
+      "Bruges",
+      "Antwerp",
+      "Liège"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Which fungus causes the 'noble rot' used to make Sauternes?",
+     "answers": [
+      "Botrytis cinerea",
+      "Penicillium roqueforti",
+      "Aspergillus niger",
+      "Saccharomyces cerevisiae"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Burgundy's Époisses cheese is washed during ripening with which spirit?",
+     "answers": [
+      "Marc de Bourgogne",
+      "Calvados",
+      "Cognac",
+      "Armagnac"
+     ],
+     "level": 10
+    },
+    {
+     "q": "Which grape is the principal variety of Hungarian Tokaji Aszú?",
+     "answers": [
+      "Furmint",
+      "Grüner Veltliner",
+      "Assyrtiko",
+      "Albariño"
+     ],
+     "level": 10
+    },
+    {
+     "q": "The white grape Assyrtiko is most closely associated with which Greek island?",
+     "answers": [
+      "Santorini",
+      "Crete",
+      "Corfu",
+      "Rhodes"
+     ],
+     "level": 10
+    },
+    {
+     "q": "Under EU rules, aquavit must get its main flavour from dill or which spice?",
+     "answers": [
+      "Caraway",
+      "Juniper",
+      "Anise",
+      "Cardamom"
+     ],
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "sport",
+   "label": "Sport",
+   "questions": [
+    {
+     "q": "How many players does each football team have on the pitch at kick-off?",
+     "answers": [
+      "11",
+      "10",
+      "9",
+      "12"
+     ],
+     "level": 1
+    },
+    {
+     "q": "In which sport do players hit a shuttlecock?",
+     "answers": [
+      "Badminton",
+      "Squash",
+      "Tennis",
+      "Table tennis"
+     ],
+     "level": 1
+    },
+    {
+     "q": "How often are the Summer Olympic Games normally held?",
+     "answers": [
+      "Every 4 years",
+      "Every 2 years",
+      "Every 3 years",
+      "Every 5 years"
+     ],
+     "level": 1
+    },
+    {
+     "q": "In chess, which piece moves in an L shape?",
+     "answers": [
+      "Knight",
+      "Bishop",
+      "Rook",
+      "Queen"
+     ],
+     "level": 1
+    },
+    {
+     "q": "How many interlocking rings make up the Olympic symbol?",
+     "answers": [
+      "5",
+      "4",
+      "6",
+      "7"
+     ],
+     "level": 2
+    },
+    {
+     "q": "Which Grand Slam tennis tournament is played on grass?",
+     "answers": [
+      "Wimbledon",
+      "Roland Garros",
+      "US Open",
+      "Australian Open"
+     ],
+     "level": 2
+    },
+    {
+     "q": "In which cycling race does the overall leader wear the yellow jersey?",
+     "answers": [
+      "Tour de France",
+      "Giro d'Italia",
+      "Vuelta a España",
+      "Paris-Roubaix"
+     ],
+     "level": 2
+    },
+    {
+     "q": "In tennis, what is the term for a score of 40-40?",
+     "answers": [
+      "Deuce",
+      "Love",
+      "Advantage",
+      "Let"
+     ],
+     "level": 2
+    },
+    {
+     "q": "What is the highest score possible with three darts?",
+     "answers": [
+      "180",
+      "150",
+      "171",
+      "200"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Which footballer scored the 'Hand of God' goal at the 1986 World Cup?",
+     "answers": [
+      "Diego Maradona",
+      "Pelé",
+      "Michel Platini",
+      "Gary Lineker"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Which country was Formula One legend Ayrton Senna from?",
+     "answers": [
+      "Brazil",
+      "Argentina",
+      "Portugal",
+      "Italy"
+     ],
+     "level": 3
+    },
+    {
+     "q": "In which athletics event is the 'Fosbury Flop' technique used?",
+     "answers": [
+      "High jump",
+      "Pole vault",
+      "Long jump",
+      "Triple jump"
+     ],
+     "level": 3
+    },
+    {
+     "q": "Which country won the first FIFA World Cup in 1930?",
+     "answers": [
+      "Uruguay",
+      "Argentina",
+      "Brazil",
+      "Italy"
+     ],
+     "level": 4
+    },
+    {
+     "q": "In snooker, how many points is the black ball worth?",
+     "answers": [
+      "7",
+      "6",
+      "5",
+      "8"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Which chess move involves the king and a rook moving in the same turn?",
+     "answers": [
+      "Castling",
+      "En passant",
+      "Promotion",
+      "Fianchetto"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Which city hosted the 1992 Summer Olympics?",
+     "answers": [
+      "Barcelona",
+      "Seoul",
+      "Atlanta",
+      "Madrid"
+     ],
+     "level": 4
+    },
+    {
+     "q": "Who was the first man to run a mile in under four minutes, in 1954?",
+     "answers": [
+      "Roger Bannister",
+      "John Landy",
+      "Sebastian Coe",
+      "Emil Zátopek"
+     ],
+     "level": 5
+    },
+    {
+     "q": "How many FIFA World Cups did Pelé win with Brazil?",
+     "answers": [
+      "3",
+      "2",
+      "4",
+      "1"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Which country surprisingly won the European Championship in 2004?",
+     "answers": [
+      "Greece",
+      "Portugal",
+      "Czech Republic",
+      "Denmark"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Which Belgian cyclist was nicknamed 'The Cannibal'?",
+     "answers": [
+      "Eddy Merckx",
+      "Bernard Hinault",
+      "Jacques Anquetil",
+      "Miguel Indurain"
+     ],
+     "level": 5
+    },
+    {
+     "q": "Which player won five Wimbledon men's singles titles in a row from 1976 to 1980?",
+     "answers": [
+      "Björn Borg",
+      "John McEnroe",
+      "Jimmy Connors",
+      "Ivan Lendl"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Which Argentine driver won five Formula One world titles in the 1950s?",
+     "answers": [
+      "Juan Manuel Fangio",
+      "Alberto Ascari",
+      "Stirling Moss",
+      "José Froilán González"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Which one-day cycling race is nicknamed 'The Hell of the North'?",
+     "answers": [
+      "Paris-Roubaix",
+      "Tour of Flanders",
+      "Milan-San Remo",
+      "Liège-Bastogne-Liège"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Which club won the first European Cup in 1956?",
+     "answers": [
+      "Real Madrid",
+      "Stade de Reims",
+      "Benfica",
+      "AC Milan"
+     ],
+     "level": 6
+    },
+    {
+     "q": "Which team won the 1954 World Cup final known as the 'Miracle of Bern'?",
+     "answers": [
+      "West Germany",
+      "Hungary",
+      "Brazil",
+      "Uruguay"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Which footballer won the Ballon d'Or three years running, from 1983 to 1985?",
+     "answers": [
+      "Michel Platini",
+      "Johan Cruyff",
+      "Marco van Basten",
+      "Karl-Heinz Rummenigge"
+     ],
+     "level": 7
+    },
+    {
+     "q": "In which city did Abebe Bikila win the Olympic marathon running barefoot?",
+     "answers": [
+      "Rome",
+      "Tokyo",
+      "Melbourne",
+      "Mexico City"
+     ],
+     "level": 7
+    },
+    {
+     "q": "In which fencing weapon can points be scored with the edge of the blade?",
+     "answers": [
+      "Sabre",
+      "Foil",
+      "Épée",
+      "Rapier"
+     ],
+     "level": 7
+    },
+    {
+     "q": "Which Scottish club became the first British winners of the European Cup, in 1967?",
+     "answers": [
+      "Celtic",
+      "Rangers",
+      "Aberdeen",
+      "Hearts"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Which Hungarian footballer was nicknamed 'the Galloping Major'?",
+     "answers": [
+      "Ferenc Puskás",
+      "Sándor Kocsis",
+      "Nándor Hidegkuti",
+      "Flórián Albert"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Which 'Flying Finn' won nine Olympic gold medals in the 1920s?",
+     "answers": [
+      "Paavo Nurmi",
+      "Lasse Virén",
+      "Hannes Kolehmainen",
+      "Ville Ritola"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Which cyclist became the first to win the Giro d'Italia and Tour de France in the same year, in 1949?",
+     "answers": [
+      "Fausto Coppi",
+      "Gino Bartali",
+      "Louison Bobet",
+      "Jacques Anquetil"
+     ],
+     "level": 8
+    },
+    {
+     "q": "Which Romanian player won the US Open men's singles title in 1972?",
+     "answers": [
+      "Ilie Năstase",
+      "Ion Țiriac",
+      "Jan Kodeš",
+      "Manuel Orantes"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Who became the first official World Chess Champion in 1886?",
+     "answers": [
+      "Wilhelm Steinitz",
+      "Emanuel Lasker",
+      "Paul Morphy",
+      "José Raúl Capablanca"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Who was the first rider to win the Tour de France five times?",
+     "answers": [
+      "Jacques Anquetil",
+      "Eddy Merckx",
+      "Bernard Hinault",
+      "Miguel Indurain"
+     ],
+     "level": 9
+    },
+    {
+     "q": "How many goals did France's Just Fontaine score at the 1958 World Cup?",
+     "answers": [
+      "13",
+      "11",
+      "10",
+      "15"
+     ],
+     "level": 9
+    },
+    {
+     "q": "Who won the first Wimbledon men's singles title in 1877?",
+     "answers": [
+      "Spencer Gore",
+      "William Renshaw",
+      "Frank Hadow",
+      "Ernest Renshaw"
+     ],
+     "level": 10
+    },
+    {
+     "q": "Who was the first president of the International Olympic Committee?",
+     "answers": [
+      "Demetrios Vikelas",
+      "Pierre de Coubertin",
+      "Henri de Baillet-Latour",
+      "Avery Brundage"
+     ],
+     "level": 10
+    },
+    {
+     "q": "Who won the first Tour de France in 1903?",
+     "answers": [
+      "Maurice Garin",
+      "Henri Cornet",
+      "Lucien Petit-Breton",
+      "Hippolyte Aucouturier"
+     ],
+     "level": 10
+    },
+    {
+     "q": "In which year did women first compete at the modern Olympic Games?",
+     "answers": [
+      "1900",
+      "1896",
+      "1908",
+      "1920"
+     ],
+     "level": 10
+    }
+   ]
+  }
+ ]
+}

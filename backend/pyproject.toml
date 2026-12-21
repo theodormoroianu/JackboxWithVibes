@@ -23,7 +23,7 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "PL", "PT", "C4", "RET", "ARG"]
-ignore = ["PLR2004", "PLR0913"]
+ignore = ["PLR2004", "PLR0913", "RUF001"]  # RUF001: "×" in labels is intended
 
 [tool.mypy]
 strict = true

@@ -2,12 +2,12 @@
 
 # 🎉 Party Box
 
-**Five party games for one TV and a room full of phones.**<br>
+**Six party games for one TV and a room full of phones.**<br>
 No app to install, no accounts: scan the QR code and play in the browser.
 
 ![The lobby: pick a game on the TV, join from your phone](docs/screenshots/lobby.jpg)
 
-**Fakeout** · **Zinger** · **Hot Seat** · **Impostor** · **Sketchy**
+**Fakeout** · **Zinger** · **Hot Seat** · **Impostor** · **Sketchy** · **Know-It-All**
 
 </div>
 
@@ -152,9 +152,51 @@ Prompts: `backend/data/games/sketchy.json` (at most 45 characters each).
 
 ---
 
+### 🧠 Know-It-All: *quick-fire trivia, guessing costs you* (2–8 players)
+
+![Know-It-All: the right answer lights up, wrong guesses cost points](docs/screenshots/quiz.jpg)
+
+A general-knowledge quiz: European history, geography, science, biology, technology, space,
+art & literature, food & drink and sport. Pick the topics and how hard it should be, then
+race your friends through multiple-choice questions. Be quick, because **the slowest player
+on each question doesn't get to answer at all**. And be sure, because **wrong answers cost
+points**.
+
+<details>
+<summary><b>Rules & scoring</b></summary>
+
+1. In the lobby, open the ⚙ next to Know-It-All to pick the **topics** (tap to switch each one
+   on or off), the **difficulty** from 1 (everyone knows it) to 10 (experts only) and the
+   number of **questions** (10, 15 or 20).
+2. Each question shows four answers, on the TV and on every phone. You have 30 seconds, and
+   your first tap is final.
+3. As soon as everyone but one player has answered, the question closes: the last player is
+   skipped.
+4. Right answer: **+1000**. Wrong answer: **−500**. Guessing at random among four answers
+   loses points on average, so only answer when you think you know.
+5. Questions take turns between the chosen topics and stay as close as possible to the chosen
+   difficulty. A room doesn't get the same question twice until it has played them all.
+
+Questions: `backend/data/games/quiz.json`, 40 per topic, 4 at each difficulty level. The
+first answer listed is the right one; the game shuffles them.
+</details>
+
+---
+
+## ⚙️ Game settings
+
+![Game settings: a popover on the TV, a panel on the VIP's phone](docs/screenshots/settings.jpg)
+
+Each game in the lobby has a ⚙ button that opens its settings (18+ mode, 2 rounds, quiz
+topics and difficulty, …) without moving anything else on the screen. The VIP can change
+them from their phone too, under **Settings**. The current choice is summed up under each
+game's name.
+
+---
+
 ## 🌶️ 18+ mode
 
-Every game has an **18+** toggle in the lobby (off by default). With it on, **half** the
+Every game except Know-It-All has an **18+** setting in the lobby (off by default). With it on, **half** the
 content is adults-only: every other Fakeout question and Hot Seat turn, half of each Zinger
 round's prompts, half of the Impostor places shown, and half of the Sketchy prompts dealt.
 In the game files these entries are marked `"x-rated": true` (Hot Seat keeps them in its
