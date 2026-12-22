@@ -65,11 +65,10 @@ class Line:
 def all_lines() -> list[Line]:
     """Everything the host can say, deduplicated."""
     from app.games.fakeout.questions import load_bank  # noqa: PLC0415
-    from app.games.quiz.game import load_topics  # noqa: PLC0415
     from app.games.zinger.game import load_prompts, spoken_prompt  # noqa: PLC0415
 
     # Games that only need host lines come first, so they become fully voiced quickly.
-    games_with_questions = ("fakeout", "zinger", "quiz")
+    games_with_questions = ("fakeout", "zinger")
     hosts = sorted(host_lines().items(), key=lambda item: item[0] in games_with_questions)
     lines = [
         Line(f"host:{game}", text)
@@ -86,7 +85,7 @@ def all_lines() -> list[Line]:
         for p in (*zinger.normal, *zinger.final, *zinger.spicy_normal, *zinger.spicy_final)
         if "{player}" not in p
     ]
-    lines += [Line("quiz", q.text) for t in load_topics() for q in t.questions]
+    # Know-It-All questions are never read aloud: players read them, it's a speed game.
     seen: set[str] = set()
     unique = []
     for line in lines:

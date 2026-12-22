@@ -31,8 +31,7 @@ function useQuizAudio(game: QuizDisplayView) {
         break;
       case "question":
         audio.music("think_music");
-        audio.sfx("question");
-        if (game.question) void audio.say(game.question);
+        audio.sfx("question"); // questions aren't read aloud: it's a speed game
         break;
       case "reveal":
         if (game.reveal) {

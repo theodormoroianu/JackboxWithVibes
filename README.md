@@ -156,9 +156,9 @@ Prompts: `backend/data/games/sketchy.json` (at most 45 characters each).
 
 ![Know-It-All: the right answer lights up, wrong guesses cost points](docs/screenshots/quiz.jpg)
 
-A general-knowledge quiz: European history, geography, science, biology, technology, space,
-art & literature, food & drink and sport. Pick the topics and how hard it should be, then
-race your friends through multiple-choice questions. Be quick, because **the slowest player
+A general-knowledge quiz: European history, antiquity (ancient Greece and Rome), geography,
+science, biology, technology, space, art & literature, food & drink and sport. Pick the topics
+and how hard it should be, then race your friends through multiple-choice questions. Be quick, because **the slowest player
 on each question doesn't get to answer at all**. And be sure, because **wrong answers cost
 points**.
 
@@ -169,15 +169,16 @@ points**.
    on or off), the **difficulty** from 1 (everyone knows it) to 10 (experts only) and the
    number of **questions** (10, 15 or 20).
 2. Each question shows four answers, on the TV and on every phone. You have 30 seconds, and
-   your first tap is final.
+   your first tap is final. Questions aren't read aloud: it's a race to read and answer.
 3. As soon as everyone but one player has answered, the question closes: the last player is
-   skipped.
+   skipped. Not sure? Tap **Skip** for 0 points; then everyone else gets to answer.
 4. Right answer: **+1000**. Wrong answer: **−500**. Guessing at random among four answers
    loses points on average, so only answer when you think you know.
 5. Questions take turns between the chosen topics and stay as close as possible to the chosen
    difficulty. A room doesn't get the same question twice until it has played them all.
 
-Questions: `backend/data/games/quiz.json`, 40 per topic, 4 at each difficulty level. The
+Questions: `backend/data/games/quiz.json`, 2,000 in all: 200 per topic, 20 at each difficulty
+level. The
 first answer listed is the right one; the game shuffles them.
 </details>
 
@@ -213,7 +214,7 @@ connected can't be taken. In the lobby, a dropped player simply joins again with
 
 **The host talks.** Every line the host says is pre-recorded and played from
 `backend/data/narration/<voice>/`. That covers the host lines in `backend/data/host.json` and
-the Fakeout/Zinger questions. Nothing is synthesised during a game, and player names and
+the Fakeout/Zinger questions (Know-It-All questions are read by the players, not the host). Nothing is synthesised during a game, and player names and
 answers are never read aloud. Lines that aren't recorded yet are skipped silently.
 
 To record new or edited lines (slow and CPU-heavy, so limit the cores):
