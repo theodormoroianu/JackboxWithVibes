@@ -39,7 +39,6 @@ export function playerView(
     category: "Smells",
     question: "Laptops smelled like <BLANK>.",
     lie: null,
-    suggestions: [],
     options: [],
     chosenOptionId: null,
     liked: [],

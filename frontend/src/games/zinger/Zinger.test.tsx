@@ -47,6 +47,29 @@ it("waits when all prompts are answered", () => {
   expect(screen.getByText("All done!")).toBeInTheDocument();
 });
 
+it("lets a player write a prompt", async () => {
+  const send = phone(zPlayerView({ phase: "prompt", canWrite: true }));
+  await userEvent.type(
+    screen.getByLabelText("Your prompt"),
+    "A terrible prompt",
+  );
+  await userEvent.click(screen.getByRole("button", { name: "Lock in prompt" }));
+  expect(send).toHaveBeenCalledWith({
+    type: "game",
+    action: { type: "prompt", text: "A terrible prompt" },
+  });
+});
+
+it("waits during the prompt phase when it is not your turn", () => {
+  phone(zPlayerView({ phase: "prompt" }));
+  expect(screen.getByText("Everyone is writing a prompt…")).toBeInTheDocument();
+});
+
+it("shows the written state after locking in a prompt", () => {
+  phone(zPlayerView({ phase: "prompt", written: true }));
+  expect(screen.getByText("Prompt locked in!")).toBeInTheDocument();
+});
+
 it("votes for an answer", async () => {
   const send = phone(
     zPlayerView({

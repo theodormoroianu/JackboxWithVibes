@@ -25,7 +25,7 @@ BANK = PromptBank(
 
 
 class Z:
-    def __init__(self, players: list[str]) -> None:
+    def __init__(self, players: list[str], options: dict[str, Any] | None = None) -> None:
         self.scheduler = FakeScheduler()
         ctx = GameContext(
             scheduler=self.scheduler,
@@ -33,6 +33,7 @@ class Z:
             names={p: p.upper() for p in players},
             notify=lambda: None,
             rng=random.Random(7),
+            options=options or {},
         )
         self.game = ZingerGame(ctx, bank=BANK, timings=Timings())
         self.game.start()
@@ -199,3 +200,76 @@ def test_sweep_bonus_with_two_voters() -> None:
     assert m.sweep
     assert m.points[m.order[0]] == 1000 + 100 + 250
     assert m.points[m.order[1]] == 0
+
+
+def write_all_prompts(h: Z) -> None:
+    assert h.game.phase is Phase.PROMPT
+    for p in h.game.players:
+        h.act(p, type="prompt", text=f"prompt by {p}")
+
+
+def skip_to_next_round(h: Z) -> None:
+    """From a round's prompt phase to the next round's prompt phase."""
+    write_all_prompts(h)
+    h.answer_all()
+    while h.game.phase is not Phase.SCORES:
+        h.game.handle_display_action({"type": "skip"})
+    h.game.handle_display_action({"type": "skip"})  # scores -> next round intro
+    h.scheduler.run_next()  # intro -> prompt
+
+
+def test_player_prompts_each_prompt_goes_to_two_others() -> None:
+    h = Z(["a", "b", "c", "d"], options={"playerPrompts": True})
+    h.scheduler.run_next()  # intro -> prompt
+    assert h.game.phase is Phase.PROMPT
+    assert all(h.game.player_view(p)["canWrite"] for p in "abcd")
+    write_all_prompts(h)
+    assert h.game.phase is Phase.ANSWER
+    assert len(h.game.matchups) == 4
+    for m in h.game.matchups:
+        author = m.prompt.removeprefix("prompt by ")
+        assert author in "abcd"
+        assert author not in m.players  # you never answer your own prompt
+        assert len(m.players) == 2
+    for p in "abcd":
+        assert h.game.player_view(p)["toAnswer"] == 2
+
+
+def test_player_prompts_timeout_falls_back_to_the_bank() -> None:
+    h = Z(["a", "b", "c"], options={"playerPrompts": True})
+    h.scheduler.run_next()  # intro -> prompt
+    h.scheduler.run_next()  # prompt timer runs out, nobody wrote
+    assert h.game.phase is Phase.ANSWER
+    assert all(m.prompt.startswith("Prompt ") for m in h.game.matchups)
+
+
+def test_prompt_action_rejected_when_the_option_is_off(z: Z) -> None:
+    with pytest.raises(GameError):
+        z.act("a", type="prompt", text="my prompt")
+
+
+def test_player_prompts_final_is_written_by_the_lowest_score() -> None:
+    h = Z(["a", "b", "c"], options={"playerPrompts": True})
+    h.scheduler.run_next()  # intro -> prompt (round 1)
+    skip_to_next_round(h)  # -> round 2 prompt
+    skip_to_next_round(h)  # -> final round prompt
+    assert h.game.round.final
+    h.game.scores["a"] = 0
+    h.game.scores["b"] = 500
+    h.game.scores["c"] = 900
+    h.game._start_prompt_writing()  # re-pick the author with the new scores
+    assert h.game.prompt_author == "a"
+    assert h.game.player_view("a")["canWrite"] is True
+    assert h.game.player_view("b")["canWrite"] is False
+    with pytest.raises(GameError):
+        h.act("b", type="prompt", text="not my turn")
+    h.act("a", type="prompt", text="the final prompt by a")
+    assert h.game.phase is Phase.ANSWER
+    m = h.game.matchups[0]
+    assert m.prompt == "the final prompt by a"
+    assert m.players == ["b", "c"]  # the author sits out the final
+    assert h.game.display_view()["promptAuthor"] == "a"
+    # The author still votes; the others answer.
+    h.answer_all()
+    assert h.game.phase is Phase.VOTE
+    assert h.game.player_view("a")["canVote"] is True

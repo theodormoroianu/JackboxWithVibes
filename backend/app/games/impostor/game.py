@@ -21,6 +21,7 @@ from app.games.base import (
     GameInfo,
     GameOption,
     JsonDict,
+    OptionChoice,
     spicy_count,
     spicy_option,
 )
@@ -28,9 +29,8 @@ from app.games.base import (
 PLACES_PATH = Path(__file__).resolve().parents[3] / "data" / "games" / "impostor.json"
 ART_DIR = Path(__file__).resolve().parents[4] / "art" / "places"
 """Photos from scripts/get_places.py, named after the place's slug."""
-PLACES_SHOWN = 12
-PLACES_SHOWN_BIG = 16
-"""With the "4×4 places" option: a 4×4 grid instead of 3×4."""
+GRID_SIZES = {"3x4": 12, "4x4": 16, "5x4": 20}
+"""Places shown per "grid" option value; 4×4 is the default."""
 CREW_WIN = 1000
 GOOD_VOTE = 250
 IMPOSTOR_ESCAPES = 2000
@@ -67,8 +67,6 @@ IMPOSTOR_WINS = {Outcome.STOLE, Outcome.ESCAPED, Outcome.GUESSED}
 @dataclass(frozen=True)
 class Timings:
     intro: float = 6
-    discuss: float = 300
-    quick_discuss: float = 180
     vote: float = 45
     last_chance: float = 30
     result: float = 12
@@ -103,8 +101,8 @@ def load_places(path: Path = PLACES_PATH) -> tuple[Place, ...]:
         )
         for p in data["places"]
     )
-    if len(places) < PLACES_SHOWN:
-        raise ValueError(f"need at least {PLACES_SHOWN} places")
+    if len(places) < min(GRID_SIZES.values()):
+        raise ValueError(f"need at least {min(GRID_SIZES.values())} places")
     return places
 
 
@@ -119,7 +117,8 @@ class Round:
     place: Place
     impostor: str
     first_asker: str
-    caller: str | None = None
+    callers: set[str] = field(default_factory=set)
+    """Players who called a vote; two calls start it."""
     votes: dict[str, str] = field(default_factory=dict)
     """voter -> suspect"""
     accused: str | None = None
@@ -150,7 +149,9 @@ class DisplayView(CamelModel):
     round_count: int
     places: list[PlaceView]
     first_asker: str
-    caller: str | None
+    callers: list[str]
+    call_vote: bool
+    """Whether players can call a vote from their phones."""
     done: list[str]
     # Only filled in once the round is over:
     impostor: str | None
@@ -177,6 +178,9 @@ class PlayerView(CamelModel):
     suspects: list[str]
     voted_for: str | None
     can_guess: bool
+    can_call_vote: bool
+    called_vote: bool
+    vote_callers: int
     impostor: str | None
     revealed_place: str | None
     outcome: Outcome | None
@@ -196,9 +200,25 @@ class ImpostorGame(Game):
             GameOption(
                 id="quick",
                 label="Quick game",
-                description="3 rounds of 3 minutes instead of 5 rounds of 5.",
+                description="3 rounds instead of 5.",
             ),
-            GameOption(id="bigGrid", label="4×4 places"),
+            GameOption(
+                id="grid",
+                label="Places grid",
+                kind="choice",
+                choices=[
+                    OptionChoice(value="3x4", label="3×4"),
+                    OptionChoice(value="4x4", label="4×4"),
+                    OptionChoice(value="5x4", label="5×4"),
+                ],
+                default="4x4",
+            ),
+            GameOption(
+                id="callVote",
+                label="Call a vote",
+                description="Players can call a vote; two calls start it. Off: skip on the TV.",
+                default=True,
+            ),
             spicy_option(),
         ],
     )
@@ -213,7 +233,9 @@ class ImpostorGame(Game):
         everything = places or _default_places()
         self.spicy = bool(ctx.options.get(SPICY, False))
         clean = tuple(p for p in everything if not p.x_rated)
-        self.places_shown = PLACES_SHOWN_BIG if ctx.options.get("bigGrid", False) else PLACES_SHOWN
+        grid = ctx.options.get("grid", "4x4")
+        self.places_shown = GRID_SIZES.get(grid if isinstance(grid, str) else "4x4", 16)
+        self.call_vote = bool(ctx.options.get("callVote", True))
         self.all_places = everything if self.spicy or len(clean) < self.places_shown else clean
         self.places_shown = min(self.places_shown, len(self.all_places))
         self.timings = timings or Timings()
@@ -302,8 +324,8 @@ class ImpostorGame(Game):
         self._enter(Phase.INTRO, self.timings.intro, self._start_discussion)
 
     def _start_discussion(self) -> None:
-        seconds = self.timings.quick_discuss if self.quick else self.timings.discuss
-        self._enter(Phase.DISCUSS, seconds, self._start_vote)
+        """No deadline: the vote starts when two players call it, or the host skips."""
+        self._enter(Phase.DISCUSS)
 
     def _start_vote(self) -> None:
         self._enter(Phase.VOTE, self.timings.vote, self._tally)
@@ -358,15 +380,29 @@ class ImpostorGame(Game):
             raise GameError("You are not in this game")
         match action.get("type"):
             case "callVote":
+                self._act_call_vote(player_id)
+            case "cancelVote":
                 self._require(Phase.DISCUSS)
-                self.round.caller = player_id
-                self._start_vote()
+                self.round.callers.discard(player_id)
+                self.ctx.notify()
             case "vote":
                 self._act_vote(player_id, action.get("suspectId"))
             case "guess":
                 self._act_guess(player_id, action.get("place"))
             case _:
                 raise GameError("Unknown action")
+
+    def _act_call_vote(self, pid: str) -> None:
+        self._require(Phase.DISCUSS)
+        if not self.call_vote:
+            raise GameError("Calling a vote is disabled in this game")
+        r = self.round
+        if pid in r.callers:
+            raise GameError("You already called a vote")
+        r.callers.add(pid)
+        self.ctx.notify()
+        if len(r.callers) >= 2:
+            self._start_vote()
 
     def _act_vote(self, pid: str, suspect: object) -> None:
         self._require(Phase.VOTE)
@@ -434,7 +470,8 @@ class ImpostorGame(Game):
             round_count=self.round_count,
             places=self._places(),
             first_asker=r.first_asker,
-            caller=r.caller,
+            callers=sorted(r.callers),
+            call_vote=self.call_vote,
             done=list(r.votes) if self.phase is Phase.VOTE else [],
             impostor=r.impostor if over or self.phase is Phase.LAST_CHANCE else None,
             place=r.place.name if over else None,
@@ -464,6 +501,9 @@ class ImpostorGame(Game):
             suspects=[p for p in self.players if p != player_id],
             voted_for=r.votes.get(player_id),
             can_guess=is_impostor and self.phase in (Phase.DISCUSS, Phase.LAST_CHANCE),
+            can_call_vote=self.call_vote and self.phase is Phase.DISCUSS,
+            called_vote=player_id in r.callers,
+            vote_callers=len(r.callers),
             impostor=r.impostor if over else None,
             revealed_place=r.place.name if over else None,
             outcome=r.outcome if over else None,

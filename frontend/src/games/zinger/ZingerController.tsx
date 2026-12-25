@@ -9,6 +9,7 @@ import type { ZingerAction, ZingerPlayerView } from "./types";
 type Props = ControllerProps<ZingerPlayerView>;
 
 const MAX_ANSWER = 60;
+const MAX_PROMPT = 120;
 
 export function ZingerController({ game, me, isVip, send }: Props) {
   const act = (action: ZingerAction): void => {
@@ -25,6 +26,30 @@ export function ZingerController({ game, me, isVip, send }: Props) {
         switch (game.phase) {
           case "intro":
             return <Wait title="Get ready!" text="Look at the big screen." />;
+          case "prompt": {
+            if (game.canWrite) {
+              return (
+                <PromptForm
+                  isFinal={game.isFinal}
+                  onSubmit={(text) => {
+                    act({ type: "prompt", text });
+                  }}
+                />
+              );
+            }
+            return game.written ? (
+              <Wait title="Prompt locked in!" text="Waiting for the others…" />
+            ) : (
+              <Wait
+                title={
+                  game.isFinal
+                    ? "The lowest score writes the final prompt…"
+                    : "Everyone is writing a prompt…"
+                }
+                text="Look at the big screen."
+              />
+            );
+          }
           case "answer": {
             const next = game.pending[0];
             if (!next)
@@ -102,6 +127,50 @@ export function ZingerController({ game, me, isVip, send }: Props) {
       })()}
       <div className="controller__me">{me.name}</div>
     </div>
+  );
+}
+
+function PromptForm({
+  isFinal,
+  onSubmit,
+}: {
+  isFinal: boolean;
+  onSubmit: (text: string) => void;
+}) {
+  const [text, setText] = useState("");
+  return (
+    <form
+      className="stack"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (text.trim()) onSubmit(text.trim());
+      }}
+    >
+      <h2 className="controller__title">Write a prompt!</h2>
+      <p className="hint">
+        {isFinal
+          ? "You write the final prompt! Everyone else answers it three times."
+          : "Two other players will answer it. Make them laugh."}
+      </p>
+      <input
+        className="text-input"
+        value={text}
+        maxLength={MAX_PROMPT}
+        placeholder="The worst thing to…"
+        aria-label="Your prompt"
+        autoComplete="off"
+        onChange={(e) => {
+          setText(e.target.value);
+        }}
+      />
+      <button
+        type="submit"
+        className="big-button big-button--go"
+        disabled={!text.trim()}
+      >
+        Lock in prompt
+      </button>
+    </form>
   );
 }
 

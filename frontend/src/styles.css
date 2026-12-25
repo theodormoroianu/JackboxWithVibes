@@ -2013,6 +2013,20 @@ button {
   font-size: 0.72rem;
   padding: 0.3rem 0.15rem;
 }
+
+/* Impostor "5×4 places": 20 places, five columns. */
+.place-grid--5x4 {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.6rem;
+}
+.place-grid--small.place-grid--5x4 {
+  gap: 0.3rem;
+}
+.place-grid--small.place-grid--5x4 .place {
+  min-height: 60px;
+  font-size: 0.66rem;
+  padding: 0.25rem 0.1rem;
+}
 .place-grid--small.place-grid--4x4 .place.has-image {
   min-height: 76px;
 }

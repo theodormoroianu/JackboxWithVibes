@@ -40,6 +40,10 @@ function useZingerAudio(game: ZingerDisplayView) {
         audio.sfx("round_intro");
         void host(introKey(game.isFinal, game.multiplier));
         break;
+      case "prompt":
+        audio.music("think_music");
+        audio.sfx("question");
+        break;
       case "answer":
         audio.music("think_music");
         audio.sfx("question");
@@ -115,7 +119,9 @@ export function ZingerDisplay({ room, game, send }: Props) {
           <Stage game={game} room={room} />
         </Fit>
       </main>
-      {(game.phase === "answer" || game.phase === "vote") && (
+      {(game.phase === "answer" ||
+        game.phase === "vote" ||
+        game.phase === "prompt") && (
         <footer className="fakeout__footer">
           <PlayerStrip
             players={room.players}
@@ -162,6 +168,26 @@ function Stage({
           </div>
           {game.multiplier > 1 && (
             <div className="starburst">×{game.multiplier}</div>
+          )}
+        </div>
+      );
+    case "prompt":
+      return (
+        <div className="question-screen">
+          <h2 className="mega-title mega-title--small">
+            {game.promptAuthor
+              ? `${players.name(game.promptAuthor)} writes the final prompt!`
+              : "Everyone writes a prompt!"}
+          </h2>
+          <p className="hint">
+            {game.isFinal
+              ? "The lowest score writes it. Everyone else answers — three answers each."
+              : "Each prompt goes to two other players. Funny beats correct."}
+          </p>
+          {!game.isFinal && (
+            <p className="hint">
+              {game.done.length} of {room.players.length} prompts in
+            </p>
           )}
         </div>
       );

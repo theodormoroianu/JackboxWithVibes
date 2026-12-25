@@ -130,33 +130,6 @@ function LieForm({
       >
         Lie!
       </button>
-      {game.suggestions.length === 0 ? (
-        <button
-          type="button"
-          className="link-button"
-          onClick={() => {
-            act({ type: "lieForMe" });
-          }}
-        >
-          Lie for me
-        </button>
-      ) : (
-        <div className="stack stack--tight">
-          <span className="hint">Tap one to use it:</span>
-          {game.suggestions.map((s) => (
-            <button
-              key={s}
-              type="button"
-              className="big-button big-button--soft"
-              onClick={() => {
-                act({ type: "lie", text: s });
-              }}
-            >
-              {s}
-            </button>
-          ))}
-        </div>
-      )}
     </form>
   );
 }

@@ -29,15 +29,6 @@ it("submits a lie", async () => {
   });
 });
 
-it("offers lie-for-me suggestions", async () => {
-  const send = setup(playerView({ suggestions: ["hummus", "a skunk"] }));
-  await userEvent.click(screen.getByRole("button", { name: "a skunk" }));
-  expect(send).toHaveBeenCalledWith({
-    type: "game",
-    action: { type: "lie", text: "a skunk" },
-  });
-});
-
 it("waits after submitting", () => {
   setup(playerView({ lie: "wet dog" }));
   expect(screen.getByText("Lie submitted!")).toBeInTheDocument();

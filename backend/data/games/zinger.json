@@ -118,10 +118,7 @@
     "What skin tags probably taste like",
     "What your mom thinks the word “yeet” means",
     "You know it’s a party when someone shows up with _____",
-    {
-      "text": "You know the lottery scratch-off ticket won’t pay out much when the goal is to get three _____",
-      "x-rated": true
-    },
+    "You know the lottery scratch-off ticket won’t pay out much when the goal is to get three _____",
     "A surprising new use for kale",
     "Believe it or not, kids are going crazy over these _____ trading cards",
     "A name for a music festival your mother would approve of",
@@ -145,10 +142,7 @@
     "A good use for all your old CDs",
     "The worst breakup line: “It’s not you, it’s _____”",
     "It would be terrifying to have a painting of _____ above your bed",
-    {
-      "text": "A cool nickname for your bowel movements",
-      "x-rated": true
-    },
+    "A cool nickname for your bowel movements",
     "A sure sign you are trapped in a horrible nightmare",
     "First, she asked for legs, then the Little Mermaid asked for _____",
     "What every woman is hiding under her bangs",
@@ -181,10 +175,7 @@
     "An adorable name for sideburns",
     "One-Star Hotel Review: “Terrible mattress, no towels and _____”",
     "The best name for a mom gang",
-    {
-      "text": "Casinos hate it when you walk up to the blackjack table and yell: “_____!”",
-      "x-rated": true
-    },
+    "Casinos hate it when you walk up to the blackjack table and yell: “_____!”",
     "“A good man is hard to _____”",
     "A great sport that never caught on: _____ on ice skates",
     "The one thing you should never slather mayonnaise on",
@@ -227,14 +218,8 @@
     "Doctors Without Borders is a much better organization than Doctors Without _____",
     "The weirdest celebrity demand in a rider contract: The greenroom MUST have _____",
     "The most memorable category you’d ever see on Jeopardy!",
-    {
-      "text": "A warning that should come with alcohol: “May Cause _____!”",
-      "x-rated": true
-    },
-    {
-      "text": "What unicorn meat tastes like",
-      "x-rated": true
-    },
+    "A warning that should come with alcohol: “May Cause _____!”",
+    "What unicorn meat tastes like",
     "Something that should never be described as “juicy”",
     "A reminder that pops up on the Devil’s phone: “Remember to _____ today!”",
     "A fun nickname for tampons",
@@ -248,13 +233,13 @@
     "Who knew police give tickets for _____?",
     "Something you should never order at a business lunch",
     "A terrible idea for a children’s pop-up book: The Adventures of _____",
-    {
-      "text": "Adults should be able to go door-to-door on Halloween and get _____",
-      "x-rated": true
-    },
+    "Adults should be able to go door-to-door on Halloween and get _____",
     "Everyone was sad when they saw the piñata was full of _____",
     "Something that would definitely NOT taste better pickled",
-    "A better name for skinny-dipping",
+    {
+      "text": "A better name for skinny-dipping",
+      "x-rated": true
+    },
     "Two words that will get a big laugh as a callback later in the game",
     "If they made a candle of your life, it would smell like _____",
     "Taco Tuesdays are so much better than _____ Wednesdays",
@@ -266,8 +251,14 @@
     "Werewolves have TWO weaknesses: silver bullets and _____",
     "The dumbest petition would push for _____",
     "Nobody would greenlight a kid’s game show called “Where in the World is _____?”",
-    "The sexiest dessert",
-    "Someone who looks good is a “snack,” but someone who looks REALLY GOOD is a _____",
+    {
+      "text": "The sexiest dessert",
+      "x-rated": true
+    },
+    {
+      "text": "Someone who looks good is a “snack,” but someone who looks REALLY GOOD is a _____",
+      "x-rated": true
+    },
     "A website just for grandpas: www._____.com",
     "The quickest way to become the most popular kid in school",
     "What the coolest grandparent slips into a birthday card",
@@ -317,10 +308,7 @@
     "What do boxers whisper to each other at weigh-in?",
     "What obscure cryptid monster stalks the streets of Cleveland, Ohio?",
     "What shape never took off with animal crackers?",
-    {
-      "text": "There’s a secret tax loophole that allows you to count _____ as dependents",
-      "x-rated": true
-    },
+    "There’s a secret tax loophole that allows you to count _____ as dependents",
     "The most surprising place to find a missing contact lens",
     "A terrible sound option to have on a white noise machine",
     {
@@ -358,10 +346,7 @@
     "The worst name for an educational kids’ show",
     "A terrible thing to discover squirrels burying in your yard",
     "_____ much?",
-    {
-      "text": "The greatest thing in the world to Auto-Tune",
-      "x-rated": true
-    },
+    "The greatest thing in the world to Auto-Tune",
     "In the dystopian future, all clothing will be made from _____",
     "The worst ringtone to play on your phone during a work meeting",
     "Modern-day Mary Poppins suggests taking a spoonful of _____",
@@ -377,10 +362,7 @@
     "It should be illegal to put _____ in a buffet",
     "Okay wow, God just announced He is sick of hearing prayers about _____",
     "A better use for Rapunzel’s hair",
-    {
-      "text": "The worst thing to say instead of “I do” at your wedding",
-      "x-rated": true
-    },
+    "The worst thing to say instead of “I do” at your wedding",
     "What The Beach Boys called themselves before they ever saw the ocean",
     "Little known fact: Guns N’ Roses used to to be called Guns N’ Roses N’ _____",
     "What social distancing is called on Antarctica",
@@ -391,10 +373,7 @@
     "The best way to describe the texture of a jellyfish",
     "The worst person to accidentally add to a group text about your love life",
     "The scariest thing that could pop out of your birthday cake",
-    {
-      "text": "A good name for a camel dance troupe",
-      "x-rated": true
-    },
+    "A good name for a camel dance troupe",
     "Besides cockroaches, the one thing that will survive the apocalypse",
     "What’s your mom worrying about today?",
     "The name of a planet covered in corn",
@@ -421,10 +400,7 @@
     "Money can’t buy happiness, but it CAN buy _____",
     "Jesus’ secret middle name",
     "A better name for comic books would be _____",
-    {
-      "text": "A good name for the opposite of a silent-but-deadly fart",
-      "x-rated": true
-    },
+    "A good name for the opposite of a silent-but-deadly fart",
     "Look, it’s all fun and games until _____",
     "California’s biggest export is _____",
     "What’s a badass name for a badass sword?",
@@ -493,7 +469,10 @@
     "After her husband died, who did Mrs. Butterworth eventually end up with?",
     "The biggest pet peeve among modern zombies",
     "Something you shouldn’t say in a crowded elevator",
-    "The worst thing about being really, really sexy",
+    {
+      "text": "The worst thing about being really, really sexy",
+      "x-rated": true
+    },
     "The best way to stay young forever",
     "Something you might overhear in the White House",
     "What sound does a shy gun make?",
@@ -617,7 +596,10 @@
     "The name Dr. Frankenstein wanted to give his monster but decided against it",
     "If humans could acquire a sixth sense, it should be _____",
     "The coolest thing to pop out of Wolverine’s hands instead of metal claws",
-    "Something SO much worse than hair to find in your food",
+    {
+      "text": "Something SO much worse than hair to find in your food",
+      "x-rated": true
+    },
     "Name the sequel to Cats. Cats 2: _____",
     "The strangest thing to discover in a mummy’s tomb",
     "A surprising thing to get trapped in your Invisalign clear tooth aligner",
@@ -675,10 +657,7 @@
     "A podcast nobody could resist would be about _____",
     "“Honey, wasn’t it weirdly unsettling how the babysitter _____?”",
     "Death by _____ is uncommon, except in Florida",
-    {
-      "text": "Thanos has gone too far this time! He destroyed half the _____ in the universe.",
-      "x-rated": true
-    },
+    "Thanos has gone too far this time! He destroyed half the _____ in the universe.",
     "You know your clone isn’t a perfect match when it _____",
     "The best perk of being in a cult",
     "You can tell you’re a middle child because you _____",
@@ -703,7 +682,10 @@
     "Two good emojis to send when breaking up with someone",
     "A sign that your spin instructor hates you",
     "Passive-aggressive ghosts are always writing _____ on your wall in blood",
-    "A bikini car wash is a great way to raise money. A bikini _____ is not.",
+    {
+      "text": "A bikini car wash is a great way to raise money. A bikini _____ is not.",
+      "x-rated": true
+    },
     "<ANYPLAYER> will one day be the subject of a viral meme called _____",
     "The discontinued Nobel Prize: the Nobel Prize in _____",
     "Supposedly, Rodin’s The Thinker was thinking about _____",
@@ -719,10 +701,7 @@
     "In an alternate reality, we don’t play Quiplash at parties. We _____",
     "The Law & Order sound should play whenever _____",
     "The zombie apocalypse will be replaced by the trendier _____ apocalypse",
-    {
-      "text": "You know your dog is basic AF when...",
-      "x-rated": true
-    },
+    "You know your dog is basic AF when...",
     "Shoplifting would drastically decrease if malls introduced _____",
     "Print was dying until they put out _____ Magazine",
     "The name of an intensely competitive cooking show",
@@ -765,10 +744,7 @@
     "God sent this warning sign and we totally missed it",
     "A polite way to weaken the aristocracy",
     "The worst thing to say in an interview right after you’ve won the lottery",
-    {
-      "text": "The weirdest compliment your doctor could give during a colonoscopy",
-      "x-rated": true
-    },
+    "The weirdest compliment your doctor could give during a colonoscopy",
     "What real leprechauns say about how they appear in pop culture",
     "What happens after you’ve scrolled every single page of the internet?",
     "What actually happens to that uneaten half of a donut in the office break room?",
@@ -876,14 +852,8 @@
     "<ANYPLAYER> never met a _____ they didn’t like",
     "If aliens abducted <ANYPLAYER>, what would they learn about humans?",
     "<ANYPLAYER> would never hurt a fly, but they would hurt _____",
-    {
-      "text": "A terrible theme for your daughter’s debutante ball",
-      "x-rated": true
-    },
-    {
-      "text": "The reason you were removed from your grandfather’s will",
-      "x-rated": true
-    },
+    "A terrible theme for your daughter’s debutante ball",
+    "The reason you were removed from your grandfather’s will",
     {
       "text": "Only after her death did we discover Granny’s tattoo of _____",
       "x-rated": true
@@ -919,13 +889,19 @@
     "The secret word(s) to enter <ANYPLAYER>’s bedroom",
     "The weirdest thing to discover after coming out of anesthesia",
     "The worst thing someone could place on your chest before shutting your burial casket",
-    "What you might’ve seen in a sexy Tinder photo in 1930",
+    {
+      "text": "What you might’ve seen in a sexy Tinder photo in 1930",
+      "x-rated": true
+    },
     "A really disturbing thing a lifeguard could say during a rescue",
     "What an extremely nice bouncer says when throwing people out of bars",
     "A sure sign you are living in a Hallmark Channel holiday movie",
     "If <ANYPLAYER> started a religion, it would be called the Church of _____",
     "Want some attention? Go to a singles bar wearing a t-shirt that says “_____”",
-    "The most memorable fortune cookie fortune: You will _____ …in bed.",
+    {
+      "text": "The most memorable fortune cookie fortune: You will _____ …in bed.",
+      "x-rated": true
+    },
     "Ok, so you trapped a fart in a jar. Now what?",
     "What Santa Claus does on December 26th",
     "Even for $100,000 you would not get this phrase tattooed across your back",
@@ -996,17 +972,11 @@
     "A nickname for marijuana that never really caught on",
     "A pretty unprofessional name for an office chat channel",
     "An unexpected perk of being a magician’s assistant",
-    {
-      "text": "Beware! A witch cursed me, and now I am doomed to a life of _____",
-      "x-rated": true
-    },
+    "Beware! A witch cursed me, and now I am doomed to a life of _____",
     "What’s the most challenging chore when you’re a handyman for a haunted house?",
     "I promise not to tell anybody... but seriously... what WOULD you kill for?",
     "A magazine you don’t want to see in the waiting room of your doctor’s office",
-    {
-      "text": "A comment that would have offended you ten years ago, but now you don’t give a damn",
-      "x-rated": true
-    },
+    "A comment that would have offended you ten years ago, but now you don’t give a damn",
     "The local library does not want your donation of this book",
     "People would pay good money to see historical footage of _____",
     "In a fair society, what should be the punishment for littering?",
@@ -1099,10 +1069,7 @@
     "What cause of death is both a tragedy and a comedy?",
     "What’s the biggest difference between birds and airplanes?",
     "What calm Hulk down?",
-    {
-      "text": "The first astronaut to walk on Mars will make this famous quote",
-      "x-rated": true
-    },
+    "The first astronaut to walk on Mars will make this famous quote",
     "What would you worship while your leader was talking to God somewhere in the mountains?",
     "Let’s be honest, it would be hard NOT to get into a van with _____ on it",
     "A clear sign you brought the wrong baby home from the hospital",
@@ -1188,10 +1155,7 @@
       "text": "The worst possible safe word",
       "x-rated": true
     },
-    {
-      "text": "A dating app for people who hate each other",
-      "x-rated": true
-    },
+    "A dating app for people who hate each other",
     {
       "text": "The worst thing to hear from the next hotel room",
       "x-rated": true
@@ -1362,7 +1326,10 @@
     "Three ways to jazz up your boring old water",
     "The world would be better if we had less _____, _____, and _____",
     "The three golden rules of the trampoline gym",
-    "What are the three things you need for the BEST. BACHELOR PARTY. EVER!!!???",
+    {
+      "text": "What are the three things you need for the BEST. BACHELOR PARTY. EVER!!!???",
+      "x-rated": true
+    },
     "You know you’re about to have a bad day on Twitter if you see these three hashtags",
     "Three flaws that should disqualify you from holding political office",
     "The top three crimes committed in mermaid society",
@@ -1395,10 +1362,7 @@
     "Three rejected games for The Price Is Right",
     "Three words that are only funny to you guys, apparently",
     "The three lamest super powers would be...",
-    {
-      "text": "The top three things your parents lied to you about",
-      "x-rated": true
-    },
+    "The top three things your parents lied to you about",
     {
       "text": "The three things you demand of any lover",
       "x-rated": true
@@ -1453,22 +1417,13 @@
     "The three words that best describe your current mental state",
     "Three things you’ll find in any fanny pack",
     "Three qualities that make a man “marriage material”",
-    {
-      "text": "The last three words you’ll say before you die",
-      "x-rated": true
-    },
-    {
-      "text": "Three reasons you ain’t getting into heaven",
-      "x-rated": true
-    },
+    "The last three words you’ll say before you die",
+    "Three reasons you ain’t getting into heaven",
     "Three things that will happen on the best day of your life",
     "The three items you’ll find in the devil’s purse",
     "The three things that would concern you if they showed up in your dreams",
     "Three things that’ll put you right to sleep",
-    {
-      "text": "The three things you see right before you die",
-      "x-rated": true
-    },
+    "The three things you see right before you die",
     "Three things that’ll make you grunt",
     "Three words that could describe your family or a bowel movement",
     "Three words that could describe the circus or your dad",
@@ -1490,16 +1445,19 @@
     },
     "The three signs that you might be pure evil are...",
     "Three things you’d change about Superman to make him more relatable",
-    {
-      "text": "Three secrets this group, you, right here, are hiding from each other",
-      "x-rated": true
-    },
+    "Three secrets this group, you, right here, are hiding from each other",
     "Three job titles that sound too good to be true",
     "What is the world’s saddest three-word story?",
     "The three hottest trends of the summer will be _____, _____, and _____",
-    "The three most important rules of your own private tickle club",
+    {
+      "text": "The three most important rules of your own private tickle club",
+      "x-rated": true
+    },
     "The three things you better not bring to a knife fight, chump",
-    "The three things your dating profile pic better have if you want some lovin’",
+    {
+      "text": "The three things your dating profile pic better have if you want some lovin’",
+      "x-rated": true
+    },
     "The original first three words of the Bible",
     "The three words that should never appear in the same sentence",
     "The three most surprising things hidden under sofa cushions",
@@ -1535,16 +1493,10 @@
     "Three Zoom backgrounds nobody’s asking for",
     "Three things you should never get wet",
     "Let’s be positive! Name three things you’re looking forward to!",
-    {
-      "text": "Three signs you live next door to a mob boss",
-      "x-rated": true
-    },
+    "Three signs you live next door to a mob boss",
     "Three of Einstein’s less impressive discoveries",
     "Three things that are the REAL treasures we found along the way",
-    {
-      "text": "Get positive! What are three GOOD things about being dead?",
-      "x-rated": true
-    },
+    "Get positive! What are three GOOD things about being dead?",
     "The three things you need to start that new society of yours",
     "Three neutral things to write in a birthday card for a coworker you don’t know that well",
     {
@@ -1565,10 +1517,7 @@
     "Three things you want to touch RIGHT NOW",
     "Three unrealistic goals to set for yourself this year",
     "Three secret off-menu items you can order at McDonald’s",
-    {
-      "text": "Three words that could describe both a kiss and a sandwich",
-      "x-rated": true
-    },
+    "Three words that could describe both a kiss and a sandwich",
     "Three simple truths about humanity",
     "The three things standing between you and becoming president",
     "The three perks to living on a pirate ship",
@@ -1593,10 +1542,7 @@
     "The three things you think the first time you get punched in the face",
     "Three things that are considered bad etiquette at the gym",
     "Three weird things for a bodybuilder to yell as they do some heavy squats",
-    {
-      "text": "Three warnings they need to put on the side of beer cans",
-      "x-rated": true
-    },
+    "Three warnings they need to put on the side of beer cans",
     "Your three-step plan for defeating King Kong",
     "Three signs you’re becoming boring",
     "Three weird times to just start yelling “Vroom! Vroom! Vroom!”",

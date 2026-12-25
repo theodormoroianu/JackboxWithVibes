@@ -40,7 +40,10 @@
     "An angry bowl of cereal",
     "The tooth fairy's debt collector",
     "A lighthouse that's afraid of the dark",
-    "A mermaid stuck in a bathtub",
+    {
+      "text": "A mermaid stuck in a bathtub",
+      "x-rated": true
+    },
     "A tree that just got a haircut",
     "Santa on his summer holidays",
     "A potato with ambition",
@@ -123,7 +126,10 @@
     "An owl who can't stay awake",
     "A lion getting a manicure",
     "A boat in a puddle",
-    "The world's longest sausage",
+    {
+      "text": "The world's longest sausage",
+      "x-rated": true
+    },
     "A cupcake with an attitude",
     "A lobster in a hot tub",
     "A tornado at a picnic",
@@ -205,10 +211,7 @@
       "text": "A one night stand with a ghost",
       "x-rated": true
     },
-    {
-      "text": "A drunk text",
-      "x-rated": true
-    },
+    "A drunk text",
     {
       "text": "A pole dancing grandpa",
       "x-rated": true
@@ -269,10 +272,7 @@
       "text": "A sexy pirate",
       "x-rated": true
     },
-    {
-      "text": "Hangover breakfast",
-      "x-rated": true
-    },
+    "Hangover breakfast",
     {
       "text": "A wardrobe malfunction",
       "x-rated": true
@@ -317,10 +317,7 @@
       "text": "A condom balloon animal",
       "x-rated": true
     },
-    {
-      "text": "A hairy chest contest",
-      "x-rated": true
-    },
+    "A hairy chest contest",
     {
       "text": "A pervert telescope",
       "x-rated": true

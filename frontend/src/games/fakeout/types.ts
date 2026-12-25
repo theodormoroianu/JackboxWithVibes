@@ -64,7 +64,6 @@ export interface FakeoutPlayerView extends GameViewBase {
   category: string | null;
   question: string | null;
   lie: string | null;
-  suggestions: string[];
   options: OptionView[];
   chosenOptionId: string | null;
   liked: string[];
@@ -76,7 +75,6 @@ export interface FakeoutPlayerView extends GameViewBase {
 export type FakeoutAction =
   | { type: "pickCategory"; index: number }
   | { type: "lie"; text: string }
-  | { type: "lieForMe" }
   | { type: "choose"; optionId: string }
   | { type: "like"; optionId: string }
   | { type: "skip" };

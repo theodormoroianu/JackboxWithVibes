@@ -1,0 +1,37 @@
+/* Most Likely: the vote grid on phones and the vote cards on the TV. */
+
+.ml-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.8rem;
+  width: 100%;
+}
+
+.ml-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.4rem 2.4rem;
+  border: 6px solid var(--ink);
+  border-radius: 32px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.ml-card__name {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+}
+
+.ml-card__votes {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--pink);
+}
+
+.ml-votes-for-you {
+  margin: 0;
+  font-size: 1.1rem;
+}

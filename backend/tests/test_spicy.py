@@ -34,7 +34,7 @@ def ctx(spicy: bool, seed: int = 0) -> GameContext:
     )
 
 
-NO_ADULT_CONTENT = {"quiz"}
+NO_ADULT_CONTENT = {"quiz", "meme"}
 
 
 @pytest.mark.parametrize("game_id", sorted(set(GAMES) - NO_ADULT_CONTENT))
@@ -101,7 +101,7 @@ def test_impostor_uses_x_rated_places_only_when_on() -> None:
     off = ImpostorGame(ctx(False), places=places)
     on = ImpostorGame(ctx(True), places=places)
     assert not any(p.x_rated for p in off.round.places)
-    assert sum(p.x_rated for p in on.round.places) == 6  # half of the 12 shown
+    assert sum(p.x_rated for p in on.round.places) == 8  # half of the 16 shown (4x4 default)
 
 
 def test_hot_seat_uses_spicy_questions_only_when_on() -> None:

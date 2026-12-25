@@ -308,5 +308,87 @@
       "We have a winner! The true know-it-all!",
       "And the biggest brain in the room is our winner!"
     ]
+  },
+  "meme": {
+    "round1": [
+      "Round One! Same topic, same template. Make me laugh.",
+      "Welcome to Round One! Top text, bottom text. Go!"
+    ],
+    "round2": [
+      "Round Two! Everything is worth double now. Caption like you mean it.",
+      "Here comes Round Two. Double points, double the memes!"
+    ],
+    "round3": [
+      "Round Three! Triple points. This is where legends are made.",
+      "The final round! Everything counts triple. Make it count!"
+    ],
+    "write": [
+      "Get captioning!",
+      "Templates out, memelords!"
+    ],
+    "vote": [
+      "Which meme is funnier? Vote now!",
+      "Okay, judge time. Pick the funnier meme."
+    ],
+    "winner": [
+      "The people have spoken!",
+      "Ha! That meme takes the fight!"
+    ],
+    "tie": [
+      "It's a tie! Great minds think alike.",
+      "Dead even! Rematch?"
+    ],
+    "sweep": [
+      "A clean sweep! Every vote went to that meme!",
+      "Total domination of the template!"
+    ],
+    "forfeit": [
+      "Somebody didn't caption, so this meme wins by default!"
+    ],
+    "noVotes": [
+      "No votes at all? Tough crowd."
+    ],
+    "scores": [
+      "Scoreboard check! Who's the memelord so far?",
+      "Here's how the memes are stacking up."
+    ],
+    "winner_game": [
+      "We have a winner! The memelord of the room!",
+      "And the template champion is..."
+    ]
+  },
+  "mostlikely": {
+    "intro": [
+      "Who's most likely to? Place your votes!",
+      "New question! Who is most likely to do this?"
+    ],
+    "vote": [
+      "Everyone votes on their phone! No voting for yourself.",
+      "Pick the most likely culprit. Choose wisely!"
+    ],
+    "reveal": [
+      "Let's see who you all picked...",
+      "The votes are in!"
+    ],
+    "landslide": [
+      "A landslide! Everyone agrees on this one.",
+      "One clear favourite! Great minds think alike."
+    ],
+    "split": [
+      "The votes are split! No consensus here.",
+      "You can't agree on anything, can you?"
+    ],
+    "noVotes": [
+      "Nobody voted! Tough crowd.",
+      "Not a single vote. Cowards."
+    ],
+    "scores": [
+      "Let's see the scores.",
+      "Who read the room best so far?"
+    ],
+    "winner": [
+      "We have a winner! You know your friends way too well.",
+      "And the winner is the biggest people-person here!"
+    ]
   }
 }

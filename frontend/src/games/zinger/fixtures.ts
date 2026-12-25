@@ -9,6 +9,8 @@ export function zPlayerView(
     deadline: null,
     roundName: "Round One",
     isFinal: false,
+    canWrite: false,
+    written: false,
     pending: [{ matchupId: "m0", prompt: "A bad name for a gym" }],
     answered: 1,
     toAnswer: 2,
@@ -39,6 +41,7 @@ export function zDisplayView(
     matchupCount: 3,
     prompt: "A bad name for a gym",
     promptSpoken: "A bad name for a gym",
+    promptAuthor: null,
     answers: [
       { id: "m0a0", text: "Sweat Lodge" },
       { id: "m0a1", text: "Planet Fitness Lite" },

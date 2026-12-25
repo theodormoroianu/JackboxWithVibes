@@ -50,8 +50,8 @@ export function ImpostorController({ room, game, me, isVip, send }: Props) {
                 key={game.roundNumber}
                 game={game}
                 card={card}
-                onCallVote={() => {
-                  act({ type: "callVote" });
+                onCallVote={(call) => {
+                  act({ type: call ? "callVote" : "cancelVote" });
                 }}
                 onGuess={(name) => {
                   act({ type: "guess", place: name });
@@ -161,11 +161,11 @@ function Discussion({
 }: {
   game: ImpostorPlayerView;
   card: React.ReactNode;
-  onCallVote: () => void;
+  onCallVote: (call: boolean) => void;
   onGuess: (name: string) => void;
 }) {
   const [crossed, setCrossed] = useState<ReadonlySet<string>>(new Set());
-  const [mode, setMode] = useState<"notes" | "guess" | "vote">("notes");
+  const [mode, setMode] = useState<"notes" | "guess">("notes");
 
   if (mode === "guess") {
     // Shown to everyone alike, so pressing it doesn't give away who's the impostor.
@@ -186,32 +186,6 @@ function Discussion({
       </div>
     );
   }
-  if (mode === "vote") {
-    return (
-      <div className="stack">
-        <h2 className="controller__title">Call a vote now?</h2>
-        <p className="hint">
-          Everyone votes. Accuse the wrong person and the impostor wins!
-        </p>
-        <button
-          type="button"
-          className="big-button big-button--go"
-          onClick={onCallVote}
-        >
-          Yes, call the vote!
-        </button>
-        <button
-          type="button"
-          className="big-button big-button--soft"
-          onClick={() => {
-            setMode("notes");
-          }}
-        >
-          Not yet
-        </button>
-      </div>
-    );
-  }
   return (
     <div className="stack stack--tight">
       {card}
@@ -228,15 +202,20 @@ function Discussion({
         }}
       />
       <div className="impostor-actions">
-        <button
-          type="button"
-          className="big-button big-button--go"
-          onClick={() => {
-            setMode("vote");
-          }}
-        >
-          Call a vote
-        </button>
+        {game.canCallVote && (
+          <button
+            type="button"
+            className={`big-button ${game.calledVote ? "big-button--soft" : "big-button--go"}`}
+            aria-pressed={game.calledVote}
+            onClick={() => {
+              onCallVote(!game.calledVote);
+            }}
+          >
+            {game.calledVote
+              ? "✓ Vote called: tap to cancel"
+              : `Call a vote (${String(game.voteCallers)}/2)`}
+          </button>
+        )}
         <button
           type="button"
           className="big-button"

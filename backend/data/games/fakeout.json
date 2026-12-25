@@ -208,7 +208,8 @@
         "cactus",
         "dog",
         "president"
-      ]
+      ],
+      "x-rated": true
     },
     {
       "category": "squirrels",
@@ -412,7 +413,8 @@
         "ladder",
         "katana",
         "mechanical bull"
-      ]
+      ],
+      "x-rated": true
     },
     {
       "category": "gin",
@@ -989,7 +991,8 @@
         "Fake Orgasms",
         "Squat",
         "Stand"
-      ]
+      ],
+      "x-rated": true
     },
     {
       "category": "remote controls",
@@ -1175,7 +1178,8 @@
         "clown masks",
         "live tuna",
         "dandelions"
-      ]
+      ],
+      "x-rated": true
     },
     {
       "category": "Beetlejuice ",
@@ -1666,7 +1670,8 @@
         "a scarecrow",
         "a pizza",
         "a bowling trophy"
-      ]
+      ],
+      "x-rated": true
     },
     {
       "category": "magician",
@@ -2606,7 +2611,8 @@
         "goats",
         "Furbys",
         "ghosts"
-      ]
+      ],
+      "x-rated": true
     },
     {
       "category": "dresses",
@@ -2717,7 +2723,8 @@
         "derware",
         "masking",
         "macho"
-      ]
+      ],
+      "x-rated": true
     },
     {
       "category": "Nebraska ",
@@ -3165,7 +3172,8 @@
         "gun show",
         "sex change operation",
         "Lowe’s"
-      ]
+      ],
+      "x-rated": true
     },
     {
       "category": "vacations",
@@ -3478,7 +3486,8 @@
         "shy",
         "overpowering",
         "threesome"
-      ]
+      ],
+      "x-rated": true
     },
     {
       "category": "Oh",
@@ -3834,7 +3843,8 @@
         "emotionally unavailable",
         "under 40",
         "ugly"
-      ]
+      ],
+      "x-rated": true
     },
     {
       "category": "Paris",
@@ -5358,7 +5368,8 @@
         "Boy and Girl",
         "Bedposts",
         "Kinky Nun"
-      ]
+      ],
+      "x-rated": true
     },
     {
       "category": "spank",
@@ -5555,7 +5566,8 @@
         "lake",
         "chimney",
         "brewery"
-      ]
+      ],
+      "x-rated": true
     },
     {
       "category": "fishing ",
@@ -6678,7 +6690,8 @@
         "stay-at-home dad",
         "Satan",
         "leprechaun"
-      ]
+      ],
+      "x-rated": true
     },
     {
       "category": "France",
@@ -7085,7 +7098,8 @@
         "mail",
         "zombie",
         "garbage"
-      ]
+      ],
+      "x-rated": true
     },
     {
       "category": "Twix",
@@ -7795,7 +7809,8 @@
         "boyfriend",
         "baseball bat",
         "riding lawnmower"
-      ]
+      ],
+      "x-rated": true
     },
     {
       "category": "Chad",
@@ -8094,7 +8109,8 @@
         "jackass",
         "useless",
         "fancy pants"
-      ]
+      ],
+      "x-rated": true
     },
     {
       "category": "phenomenon ",
@@ -8160,7 +8176,8 @@
         "sharks",
         "sneezing",
         "khaki pants"
-      ]
+      ],
+      "x-rated": true
     },
     {
       "category": "Breakfast",
@@ -8600,8 +8617,7 @@
         "cabbage",
         "Parliament",
         "ink"
-      ],
-      "x-rated": true
+      ]
     },
     {
       "category": "Punk",
@@ -8710,8 +8726,7 @@
         "Pat",
         "Shoot",
         "Blow"
-      ],
-      "x-rated": true
+      ]
     },
     {
       "category": "Austria",
@@ -9256,7 +9271,8 @@
         "HangLowz",
         "HairBalls",
         "Ball Reunion"
-      ]
+      ],
+      "x-rated": true
     },
     {
       "category": "hiccups ",
@@ -9292,7 +9308,8 @@
         "spanking",
         "a good face slap",
         "candy diet"
-      ]
+      ],
+      "x-rated": true
     },
     {
       "category": "Flintstone",
@@ -9510,7 +9527,8 @@
         "P. Niss",
         "Ding-A-Ling",
         "Rooster Cockburn"
-      ]
+      ],
+      "x-rated": true
     },
     {
       "category": "traffic",
@@ -9759,7 +9777,8 @@
         "The Stoic Guard",
         "The Throne",
         "Royal Helpe"
-      ]
+      ],
+      "x-rated": true
     },
     {
       "category": "chimp",
@@ -9903,7 +9922,8 @@
         "Willy Survive",
         "Nut Hutts",
         "Lock Box"
-      ]
+      ],
+      "x-rated": true
     },
     {
       "category": "Crunch",

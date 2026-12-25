@@ -28,7 +28,8 @@ export interface ImpostorDisplayView extends GameViewBase {
   roundCount: number;
   places: PlaceView[];
   firstAsker: string;
-  caller: string | null;
+  callers: string[];
+  callVote: boolean;
   done: string[];
   impostor: string | null;
   place: string | null;
@@ -53,6 +54,9 @@ export interface ImpostorPlayerView extends GameViewBase {
   suspects: string[];
   votedFor: string | null;
   canGuess: boolean;
+  canCallVote: boolean;
+  calledVote: boolean;
+  voteCallers: number;
   impostor: string | null;
   revealedPlace: string | null;
   outcome: Outcome | null;
@@ -63,6 +67,7 @@ export interface ImpostorPlayerView extends GameViewBase {
 
 export type ImpostorAction =
   | { type: "callVote" }
+  | { type: "cancelVote" }
   | { type: "vote"; suspectId: string }
   | { type: "guess"; place: string };
 

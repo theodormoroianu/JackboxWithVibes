@@ -1,0 +1,169 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { AudioProvider } from "../../audio/context";
+import { AudioEngine } from "../../audio/engine";
+import { players, room } from "../fakeout/fixtures";
+import { mDisplayView, mPlayerView } from "./fixtures";
+import { introKey, resultKey } from "./host";
+import type { MemeDisplayView, MemePlayerView } from "./types";
+import { MemeController } from "./MemeController";
+import { MemeDisplay } from "./MemeDisplay";
+
+function phone(view: MemePlayerView) {
+  const send = vi.fn();
+  render(
+    <MemeController
+      room={room}
+      game={view}
+      me={players[0]!}
+      isVip={false}
+      send={send}
+    />,
+  );
+  return send;
+}
+
+function tv(view: MemeDisplayView) {
+  return render(
+    <AudioProvider engine={new AudioEngine()}>
+      <MemeDisplay room={room} game={view} send={vi.fn()} />
+    </AudioProvider>,
+  );
+}
+
+it("writes a top and a bottom caption", async () => {
+  const send = phone(mPlayerView());
+  await userEvent.type(screen.getByLabelText("Top text"), "Me at 5am");
+  await userEvent.type(screen.getByLabelText("Bottom text"), "Still tired");
+  await userEvent.click(screen.getByRole("button", { name: "Make it a meme" }));
+  expect(send).toHaveBeenCalledWith({
+    type: "game",
+    action: { type: "write", top: "Me at 5am", bottom: "Still tired" },
+  });
+});
+
+it("keeps send disabled until both captions are filled", async () => {
+  phone(mPlayerView());
+  const button = screen.getByRole("button", { name: "Make it a meme" });
+  expect(button).toBeDisabled();
+  await userEvent.type(screen.getByLabelText("Top text"), "Only top");
+  expect(button).toBeDisabled();
+});
+
+it("waits once the meme is locked in", () => {
+  phone(mPlayerView({ submitted: true }));
+  expect(screen.getByText("Meme locked in!")).toBeInTheDocument();
+});
+
+it("votes for a meme", async () => {
+  const send = phone(
+    mPlayerView({
+      phase: "vote",
+      canVote: true,
+      memes: [
+        {
+          id: "f0m0",
+          top: "Me explaining my code",
+          bottom: "To a rubber duck",
+        },
+        { id: "f0m1", top: "My code", bottom: "After one comment" },
+      ],
+    }),
+  );
+  await userEvent.click(
+    screen.getByRole("button", { name: /After one comment/ }),
+  );
+  expect(send).toHaveBeenCalledWith({
+    type: "game",
+    action: { type: "vote", memeId: "f0m1" },
+  });
+});
+
+it("tells authors to sit back during their fight", () => {
+  phone(mPlayerView({ phase: "vote", isAuthor: true }));
+  expect(screen.getByText("Your meme is up!")).toBeInTheDocument();
+});
+
+it("shows the two memes face to face on the TV", () => {
+  const { container } = tv(mDisplayView());
+  expect(screen.getByText("Me explaining my code")).toBeInTheDocument();
+  expect(screen.getByText("To a rubber duck")).toBeInTheDocument();
+  expect(screen.getByText("Fight 1 of 2")).toBeInTheDocument();
+  expect(screen.getByText("Monday mornings")).toBeInTheDocument();
+  expect(
+    container.querySelector('img[src="/art/memes/drake.jpg"]'),
+  ).not.toBeNull();
+});
+
+it("reveals authors, points and a sweep", () => {
+  tv(
+    mDisplayView({
+      phase: "result",
+      winners: ["a"],
+      sweep: true,
+      results: [
+        {
+          author: "a",
+          top: "Me explaining my code",
+          bottom: "To a rubber duck",
+          voters: ["b"],
+          points: 1350,
+        },
+        {
+          author: "b",
+          top: "My code",
+          bottom: "After one comment",
+          voters: [],
+          points: 0,
+        },
+      ],
+    }),
+  );
+  expect(screen.getByText("ANA")).toBeInTheDocument();
+  expect(screen.getByText("+1350")).toBeInTheDocument();
+  expect(screen.getByText("SWEEP!")).toBeInTheDocument();
+});
+
+it("shows a forfeit result without a meme card", () => {
+  tv(
+    mDisplayView({
+      phase: "result",
+      forfeit: true,
+      winners: ["a"],
+      results: [
+        {
+          author: "a",
+          top: "Me explaining my code",
+          bottom: "To a rubber duck",
+          voters: [],
+          points: 1000,
+        },
+        { author: "b", top: null, bottom: null, voters: [], points: 0 },
+      ],
+    }),
+  );
+  expect(screen.getByText("(no meme)")).toBeInTheDocument();
+});
+
+it("shows the topic and template at the round intro", () => {
+  const { container } = tv(mDisplayView({ phase: "intro", memes: [] }));
+  expect(
+    screen.getByRole("heading", { name: "Round One" }),
+  ).toBeInTheDocument();
+  expect(screen.getByText("Monday mornings")).toBeInTheDocument();
+  expect(
+    container.querySelector('img[src="/art/memes/drake.jpg"]'),
+  ).not.toBeNull();
+});
+
+it("picks the host's lines", () => {
+  expect(introKey(1)).toBe("round1");
+  expect(introKey(2)).toBe("round2");
+  expect(introKey(3)).toBe("round3");
+  const base = { winners: ["a"], forfeit: false, sweep: false };
+  expect(resultKey(base)).toBe("winner");
+  expect(resultKey({ ...base, sweep: true })).toBe("sweep");
+  expect(resultKey({ ...base, forfeit: true })).toBe("forfeit");
+  expect(resultKey({ ...base, winners: [] })).toBe("noVotes");
+  expect(resultKey({ ...base, winners: ["a", "b"] })).toBe("tie");
+});

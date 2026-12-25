@@ -18,6 +18,7 @@ from app.games.base import (
     GameContext,
     GameError,
     GameInfo,
+    GameOption,
     JsonDict,
     spicy_count,
     spicy_option,
@@ -25,6 +26,7 @@ from app.games.base import (
 
 PROMPTS_PATH = Path(__file__).resolve().parents[3] / "data" / "games" / "zinger.json"
 MAX_ANSWER = 60
+MAX_PROMPT = 120
 FINAL_PARTS = 3
 """In the final each player writes this many answers, stored joined by newlines."""
 BASE_POINTS = 1000
@@ -36,6 +38,7 @@ BLANK_RE = re.compile(r"_{3,}")
 
 class Phase(StrEnum):
     INTRO = "intro"
+    PROMPT = "prompt"
     ANSWER = "answer"
     VOTE = "vote"
     RESULT = "result"
@@ -46,6 +49,7 @@ class Phase(StrEnum):
 @dataclass(frozen=True)
 class Timings:
     intro: float = 5
+    prompt: float = 60
     answer: float = 90
     final_answer: float = 120
     vote: float = 20
@@ -178,6 +182,8 @@ class DisplayView(CamelModel):
     matchup_count: int
     prompt: str | None
     prompt_spoken: str | None
+    prompt_author: str | None
+    """Who writes the final round's prompt (playerPrompts option)."""
     answers: list[AnswerView]
     voters: list[str]
     done: list[str]
@@ -200,6 +206,10 @@ class PlayerView(CamelModel):
     deadline: int | None
     round_name: str
     is_final: bool
+    can_write: bool
+    """Whether this player must write a prompt right now."""
+    written: bool
+    """Whether this player already wrote their prompt."""
     pending: list[PendingPrompt]
     answered: int
     to_answer: int
@@ -225,7 +235,15 @@ class ZingerGame(Game):
         tagline="Write the funniest answer. Win the crowd.",
         min_players=3,
         max_players=8,
-        options=[spicy_option()],
+        options=[
+            GameOption(
+                id="playerPrompts",
+                label="Player-written prompts",
+                description="Everyone writes a prompt each round; two others answer it. "
+                "The final prompt is written by the lowest score.",
+            ),
+            spicy_option(),
+        ],
     )
 
     def __init__(
@@ -237,6 +255,11 @@ class ZingerGame(Game):
         super().__init__(ctx)
         self.bank = bank or _default_bank()
         self.spicy = bool(ctx.options.get(SPICY, False))
+        self.player_prompts = bool(ctx.options.get("playerPrompts", False))
+        self.written: dict[str, str] = {}
+        """Player-written prompts, author -> prompt (playerPrompts option)."""
+        self.prompt_author: str | None = None
+        """Who writes the final round's prompt (playerPrompts option)."""
         self.timings = timings or Timings()
         self.players = list(ctx.player_ids)
         self.phase = Phase.INTRO
@@ -313,7 +336,66 @@ class ZingerGame(Game):
 
     def _start_round(self) -> None:
         self.deltas = dict.fromkeys(self.players, 0)
-        self._enter(Phase.INTRO, self.timings.intro, self._start_answering)
+        self.prompt_author = None
+        self._enter(Phase.INTRO, self.timings.intro, self._after_intro)
+
+    def _after_intro(self) -> None:
+        if self.player_prompts:
+            self._start_prompt_writing()
+        else:
+            self._start_answering()
+
+    def _writers(self) -> list[str]:
+        """Who must write a prompt this round."""
+        if self.round.final:
+            return [self.prompt_author] if self.prompt_author else []
+        return list(self.players)
+
+    def _start_prompt_writing(self) -> None:
+        self.written = {}
+        if self.round.final:
+            lowest = min(self.scores.values())
+            tied = [p for p in self.players if self.scores[p] == lowest]
+            self.prompt_author = self.ctx.rng.choice(tied)
+        self._enter(Phase.PROMPT, self.timings.prompt, self._finish_prompt_writing)
+
+    def _build_player_matchups(self) -> list[Matchup]:
+        """Matchups from player-written prompts: each prompt goes to two others."""
+        if self.round.final:
+            author = self.prompt_author
+            prompt = self.written.get(author) if author else None
+            if prompt is None:
+                # Nobody wrote in time: fall back to the bank, everyone answers.
+                b = self.bank
+                drawn = self._draw_mixed(b.final or b.normal, b.spicy_final or b.spicy_normal, 1)[0]
+                return [
+                    Matchup(
+                        id="m0", prompt=self._personalise(drawn, []), players=list(self.players)
+                    )
+                ]
+            others = [p for p in self.players if p != author]
+            return [Matchup(id="m0", prompt=prompt, players=others)]
+        order = list(self.players)
+        self.ctx.rng.shuffle(order)
+        n = len(order)
+        b = self.bank
+        missing = [p for p in order if p not in self.written]
+        fallback = iter(self._draw_mixed(b.normal, b.spicy_normal, len(missing)))
+        matchups = []
+        for i, author in enumerate(order):
+            pair = [order[(i + 1) % n], order[(i + 2) % n]]
+            prompt = self.written.get(author) or self._personalise(next(fallback), pair)
+            matchups.append(Matchup(id=f"m{i}", prompt=prompt, players=pair))
+        return matchups
+
+    def _enter_answering(self) -> None:
+        self.current = 0
+        seconds = self.timings.final_answer if self.round.final else self.timings.answer
+        self._enter(Phase.ANSWER, seconds, self._finish_answering)
+
+    def _finish_prompt_writing(self) -> None:
+        self.matchups = self._build_player_matchups()
+        self._enter_answering()
 
     def _build_matchups(self) -> list[Matchup]:
         if self.round.final:
@@ -342,9 +424,7 @@ class ZingerGame(Game):
 
     def _start_answering(self) -> None:
         self.matchups = self._build_matchups()
-        self.current = 0
-        seconds = self.timings.final_answer if self.round.final else self.timings.answer
-        self._enter(Phase.ANSWER, seconds, self._finish_answering)
+        self._enter_answering()
 
     def _prompts_for(self, pid: str) -> list[Matchup]:
         return [m for m in self.matchups if pid in m.players]
@@ -427,10 +507,25 @@ class ZingerGame(Game):
                 self._act_answer(
                     player_id, action.get("matchupId"), action.get("text"), action.get("texts")
                 )
+            case "prompt":
+                self._act_prompt(player_id, action.get("text"))
             case "vote":
                 self._act_vote(player_id, action.get("answerId"))
             case _:
                 raise GameError("Unknown action")
+
+    def _act_prompt(self, pid: str, text: object) -> None:
+        self._require(Phase.PROMPT)
+        if pid not in self._writers():
+            raise GameError("It's not your turn to write a prompt")
+        if pid in self.written:
+            raise GameError("You already wrote a prompt")
+        if not isinstance(text, str) or not text.strip():
+            raise GameError("Type something!")
+        self.written[pid] = " ".join(text.split())[:MAX_PROMPT]
+        self.ctx.notify()
+        if all(p in self.written for p in self._writers()):
+            self._finish_prompt_writing()
 
     def _act_answer(self, pid: str, matchup_id: object, text: object, texts: object) -> None:
         self._require(Phase.ANSWER)
@@ -475,7 +570,9 @@ class ZingerGame(Game):
             raise GameError("Unknown action")
         match self.phase:
             case Phase.INTRO:
-                self._start_answering()
+                self._after_intro()
+            case Phase.PROMPT:
+                self._finish_prompt_writing()
             case Phase.ANSWER:
                 self._finish_answering()
             case Phase.VOTE:
@@ -492,6 +589,8 @@ class ZingerGame(Game):
         return [AnswerView(id=m.answer_id(a), text=m.answers[a]) for a in m.contenders]
 
     def _done(self) -> list[str]:
+        if self.phase is Phase.PROMPT:
+            return [p for p in self._writers() if p in self.written]
         if self.phase is Phase.ANSWER:
             return [p for p in self.players if self._all_answered(p)]
         m = self.matchup
@@ -534,6 +633,9 @@ class ZingerGame(Game):
             matchup_count=len(self.matchups),
             prompt=m.prompt if m else None,
             prompt_spoken=spoken_prompt(m.prompt) if voting and m else None,
+            prompt_author=(
+                self.prompt_author if self.phase in (Phase.PROMPT, Phase.ANSWER) else None
+            ),
             answers=self._answers(m) if m else [],
             voters=self._voters(m) if m else [],
             done=self._done(),
@@ -565,6 +667,12 @@ class ZingerGame(Game):
             deadline=self.deadline_ms(),
             round_name=self.round.name,
             is_final=self.round.final,
+            can_write=(
+                self.phase is Phase.PROMPT
+                and player_id in self._writers()
+                and player_id not in self.written
+            ),
+            written=player_id in self.written,
             pending=[
                 PendingPrompt(matchup_id=x.id, prompt=x.prompt)
                 for x in mine

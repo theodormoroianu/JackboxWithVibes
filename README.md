@@ -2,12 +2,12 @@
 
 # 🎉 Party Box
 
-**Six party games for one TV and a room full of phones.**<br>
+**Eight party games for one TV and a room full of phones.**<br>
 No app to install, no accounts: scan the QR code and play in the browser.
 
 ![The lobby: pick a game on the TV, join from your phone](docs/screenshots/lobby.jpg)
 
-**Fakeout** · **Zinger** · **Hot Seat** · **Impostor** · **Sketchy** · **Know-It-All**
+**Fakeout** · **Zinger** · **Hot Seat** · **Impostor** · **Sketchy** · **Know-It-All** · **Make It a Meme** · **Most Likely**
 
 </div>
 
@@ -44,8 +44,7 @@ the real answer, then tries to spot the truth among all the lies.
 <summary><b>Rules & scoring</b></summary>
 
 1. A player picks a category.
-2. Everyone writes a lie. Type the actual truth and you're told to try again. Stuck? **Lie for
-   me** offers suggestions.
+2. Everyone writes a lie. Type the actual truth and you're told to try again.
 3. All the lies plus the truth are shown. Pick what you think is true, and ♥ the lies you love.
 4. Find the truth: **+1000**. Every player who falls for your lie: **+500**.
 5. Round two doubles the points; the Final Fakeout triples them.
@@ -70,6 +69,9 @@ the TV and the room votes for the funnier one. Win every vote for a **SWEEP!**
 3. Points: your share of the votes × 1000, +100 for winning, +250 for a clean sweep.
 4. Round two doubles points. In the **Final Zinger** everyone answers the same prompt and
    votes for their favourite (triple points).
+5. With the *Player-written prompts* option, everyone writes a prompt each round instead —
+   each one goes to two other players — and the **lowest score writes the final prompt**
+   (they sit out answering it, but still vote).
 
 Prompts: `backend/data/games/zinger.json` (`normal`, `personal` with a `{player}` placeholder
 filled with a random player's name, and `final`).
@@ -110,16 +112,19 @@ the impostor bluffs and tries to work it out.
 <details>
 <summary><b>Rules & scoring</b></summary>
 
-1. Every round the TV and phones show 12 places (or 16 with the *4×4 places* option). Hold
-   your card on the phone to see your role; it hides again when you let go.
+1. Every round the TV and phones show a grid of places — 3×4, **4×4 (default)** or 5×4
+   (*Places grid* option). Hold your card on the phone to see your role; it hides again when
+   you let go.
 2. Ask each other questions about the place. Tap places on your phone to cross them off.
-3. Anyone can **call a vote**, and the timer running out forces one. Catch the impostor and
-   they get one last guess at the place. A tie or a wrong accusation and they escape.
+   There is **no time limit**: the discussion runs until the vote is called.
+3. With *Call a vote* enabled, players call a vote from their phone (tap again to take it
+   back) and **two calls start it** (the host can also start it from the TV). Catch the impostor and they get one last
+   guess at the place. A tie or a wrong accusation and they escape.
 4. The impostor can **guess the place** at any time (the button is on every phone, so it
    doesn't give them away). Right: they win. Wrong: the crew wins.
 5. Crew win: **+1000** each, **+250** for voting for the impostor. Impostor: **+2000** for
    escaping, **+1500** for a last-chance steal, **+3000** for naming the place mid-round.
-   *Quick game* plays 3 rounds of 3 minutes instead of 5 of 5.
+   *Quick game* plays 3 rounds instead of 5.
 
 Places: `backend/data/games/impostor.json`. The photos in `art/places/` are openly licensed
 (found via Openverse by `scripts/get_places.py`; credits in `art/places/CREDITS.txt`).
@@ -184,6 +189,44 @@ first answer listed is the right one; the game shuffles them.
 
 ---
 
+### 🖼️ Make It a Meme: *caption the template, win the fight* (3–8 players)
+
+Three rounds of classic memes. Everyone gets the same topic and the same picture, writes a
+**top text** and a **bottom text**, and the memes go head to head.
+
+<details>
+<summary><b>Rules & scoring</b></summary>
+
+1. Each round draws a topic and a meme template, and splits the players into duels (with an
+   odd number of players, one fight has three).
+2. Write your top and bottom text on your phone. The picture shows your caption as you type.
+3. Everyone who isn't in a duel votes on it. In a three-way fight the fighters vote too, but
+   never for themselves.
+4. Points: your share of the votes × 1000, +100 for winning, +250 for a clean sweep. Round two
+   doubles the points and round three triples them.
+
+Topics and templates: `backend/data/games/meme.json`; the pictures are in `art/memes/`.
+</details>
+
+---
+
+### 👉 Most Likely: *who's most likely to…?* (3–8 players)
+
+"Who is most likely to start a cult?" Everyone secretly votes for a friend. You score by
+agreeing with the room.
+
+<details>
+<summary><b>Rules & scoring</b></summary>
+
+1. One question per player each game. Vote for anyone but yourself.
+2. You earn **+100 for every other player who picked the same person**: if five people agree
+   they get 400 each, and a group of three gets 200 each.
+
+Questions: `backend/data/games/mostlikely.json` (`normal`, and `spicy` for 18+).
+</details>
+
+---
+
 ## ⚙️ Game settings
 
 ![Game settings: a popover on the TV, a panel on the VIP's phone](docs/screenshots/settings.jpg)
@@ -197,11 +240,11 @@ game's name.
 
 ## 🌶️ 18+ mode
 
-Every game except Know-It-All has an **18+** setting in the lobby (off by default). With it on, **half** the
-content is adults-only: every other Fakeout question and Hot Seat turn, half of each Zinger
+Every game except Know-It-All and Make It a Meme has an **18+** setting in the lobby (off by
+default). With it on, **half** the content is adults-only: every other Fakeout question, Hot Seat turn and Most Likely question, half of each Zinger
 round's prompts, half of the Impostor places shown, and half of the Sketchy prompts dealt.
-In the game files these entries are marked `"x-rated": true` (Hot Seat keeps them in its
-`spicy` list).
+In the game files these entries are marked `"x-rated": true` (Hot Seat and Most Likely keep them in
+a `spicy` list).
 
 ## 🔌 Dropped connections
 

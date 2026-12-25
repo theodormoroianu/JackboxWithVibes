@@ -314,7 +314,8 @@
     {
       "name": "Honeymoon suite",
       "emoji": "💒",
-      "query": "hotel suite bedroom"
+      "query": "hotel suite bedroom",
+      "x-rated": true
     },
     {
       "name": "School bus",
@@ -470,20 +471,17 @@
     {
       "name": "Drag show",
       "emoji": "👠",
-      "query": "drag queen show stage",
-      "x-rated": true
+      "query": "drag queen show stage"
     },
     {
       "name": "Drunk tank",
       "emoji": "🥴",
-      "query": "jail cell",
-      "x-rated": true
+      "query": "jail cell"
     },
     {
       "name": "Las Vegas chapel",
       "emoji": "💒",
-      "query": "las vegas wedding chapel",
-      "x-rated": true
+      "query": "las vegas wedding chapel"
     },
     {
       "name": "Sperm bank",
@@ -554,8 +552,7 @@
     {
       "name": "Cannabis café",
       "emoji": "🌿",
-      "query": "amsterdam coffeeshop",
-      "x-rated": true
+      "query": "amsterdam coffeeshop"
     },
     {
       "name": "Spring break",

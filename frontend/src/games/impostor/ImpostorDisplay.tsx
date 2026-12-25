@@ -41,7 +41,7 @@ function useImpostorAudio(game: ImpostorDisplayView) {
         break;
       case "vote":
         audio.sfx("times_up");
-        host(game.caller ? "voteCalled" : "voteTimeout");
+        if (game.callers.length > 0) host("voteCalled");
         break;
       case "lastChance":
         audio.music("reveal_music");
@@ -67,7 +67,7 @@ function useImpostorAudio(game: ImpostorDisplayView) {
         host("winner");
         break;
     }
-  }, [key, game.phase, game.caller, game.outcome, audio]);
+  }, [key, game.phase, game.callers, game.outcome, audio]);
 
   useEffect(() => {
     if (game.done.length > lastDone.current) audio.sfx("vote");
@@ -163,17 +163,26 @@ function Stage({
           <PlaceGrid places={game.places} size="big" />
           <p className="hint">
             Ask each other about the place. Too vague looks suspicious, too
-            precise gives it away. Call a vote from your phone when you&apos;re
-            sure.
+            precise gives it away.{" "}
+            {game.callVote
+              ? "Two players calling a vote on their phones starts it."
+              : "Ready to vote? Press Skip."}
           </p>
+          {game.callers.length > 0 && (
+            <p className="hint">
+              {game.callers.map((c) => players.name(c)).join(", ")} called a
+              vote — one more call starts it!
+            </p>
+          )}
         </div>
       );
     case "vote":
       return (
         <div className="question-screen">
-          {game.caller && (
+          {game.callers.length > 0 && (
             <h2 className="headline">
-              {players.name(game.caller)} called a vote!
+              {game.callers.map((c) => players.name(c)).join(" & ")} called a
+              vote!
             </h2>
           )}
           <h1 className="mega-title">Who is the impostor?</h1>

@@ -94,15 +94,6 @@ def test_missing_lies_filled_by_house_on_timeout(harness: Harness) -> None:
     assert harness.game.scores["b"] == 0
 
 
-def test_lie_for_me_offers_suggestions(harness: Harness) -> None:
-    harness.to_lie_phase()
-    harness.act("a", type="lieForMe")
-    suggestions = harness.game.player_view("a")["suggestions"]
-    assert len(suggestions) == 3
-    harness.act("a", type="lie", text=suggestions[0])
-    assert harness.game.player_view("a")["lie"] == suggestions[0]
-
-
 def play_question(h: Harness) -> None:
     h.to_lie_phase()
     for p in ("a", "b", "c"):

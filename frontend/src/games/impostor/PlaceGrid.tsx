@@ -20,10 +20,14 @@ export function PlaceGrid({
   onTap,
   size = "small",
 }: PlaceGridProps) {
+  const gridClass =
+    places.length > 16
+      ? "place-grid--5x4"
+      : places.length > 12
+        ? "place-grid--4x4"
+        : "";
   return (
-    <ul
-      className={`place-grid place-grid--${size} ${places.length > 12 ? "place-grid--4x4" : ""}`}
-    >
+    <ul className={`place-grid place-grid--${size} ${gridClass}`}>
       {places.map((p, i) => {
         const classes = [
           "place",

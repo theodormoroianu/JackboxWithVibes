@@ -24,7 +24,6 @@ from app.games.fakeout.questions import Question, QuestionBank, load_bank
 
 MAX_LIE_LENGTH = 45
 CATEGORY_CHOICES = 5
-SUGGESTION_COUNT = 3
 MIN_LIES = 3
 """Small games get extra house lies so there's always a real choice."""
 TRUTH_POINTS = 1000
@@ -140,7 +139,6 @@ class PlayerView(CamelModel):
     category: str | None
     question: str | None
     lie: str | None
-    suggestions: list[str]
     options: list[OptionView]
     chosen_option_id: str | None
     liked: list[str]
@@ -189,7 +187,6 @@ class FakeoutGame(Game):
         self.offered: list[Question] = []
         self.question: Question | None = None
         self.lies: dict[str, str] = {}
-        self.suggestions: dict[str, list[str]] = {}
         self.options: list[Option] = []
         self.choices: dict[str, str] = {}
         self.likes: dict[str, set[str]] = {}
@@ -246,7 +243,7 @@ class FakeoutGame(Game):
 
     def _start_category(self) -> None:
         self.question = None
-        self.lies, self.suggestions, self.choices, self.likes = {}, {}, {}, {}
+        self.lies, self.choices, self.likes = {}, {}, {}
         self.options, self.reveal = [], []
         self.deltas = dict.fromkeys(self.players, 0)
         self.offered = self._pick_categories()
@@ -397,8 +394,6 @@ class FakeoutGame(Game):
                 self._act_pick_category(player_id, action.get("index"))
             case "lie":
                 self._act_lie(player_id, action.get("text"))
-            case "lieForMe":
-                self._act_lie_for_me(player_id)
             case "choose":
                 self._act_choose(player_id, action.get("optionId"))
             case "like":
@@ -428,12 +423,6 @@ class FakeoutGame(Game):
         self.ctx.notify()
         if len(self.lies) == len(self.players):
             self._start_choose()
-
-    def _act_lie_for_me(self, pid: str) -> None:
-        self._require(Phase.LIE)
-        if pid not in self.suggestions:
-            self.suggestions[pid] = self._house_lies(SUGGESTION_COUNT)
-            self.ctx.notify()
 
     def _act_choose(self, pid: str, option_id: object) -> None:
         self._require(Phase.CHOOSE)
@@ -548,7 +537,6 @@ class FakeoutGame(Game):
             category=self.question.category if self.question else None,
             question=self.question.text if self.question else None,
             lie=self.lies.get(player_id),
-            suggestions=self.suggestions.get(player_id, []),
             options=options,
             chosen_option_id=self.choices.get(player_id),
             liked=sorted(self.likes.get(player_id, set())),

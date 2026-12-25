@@ -1,7 +1,7 @@
 import type { GameViewBase } from "../../protocol";
 
 export type ZingerPhase =
-  "intro" | "answer" | "vote" | "result" | "scores" | "gameover";
+  "intro" | "prompt" | "answer" | "vote" | "result" | "scores" | "gameover";
 
 export interface AnswerView {
   id: string;
@@ -33,6 +33,7 @@ export interface ZingerDisplayView extends GameViewBase {
   matchupCount: number;
   prompt: string | null;
   promptSpoken: string | null;
+  promptAuthor: string | null;
   answers: AnswerView[];
   voters: string[];
   done: string[];
@@ -55,6 +56,8 @@ export interface ZingerPlayerView extends GameViewBase {
   deadline: number | null;
   roundName: string;
   isFinal: boolean;
+  canWrite: boolean;
+  written: boolean;
   pending: PendingPrompt[];
   answered: number;
   toAnswer: number;
@@ -71,4 +74,5 @@ export interface ZingerPlayerView extends GameViewBase {
 export type ZingerAction =
   | { type: "answer"; matchupId: string; text: string }
   | { type: "answer"; matchupId: string; texts: string[] }
+  | { type: "prompt"; text: string }
   | { type: "vote"; answerId: string };

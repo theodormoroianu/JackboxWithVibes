@@ -58,15 +58,28 @@ it("crosses places off locally", async () => {
   expect(send).not.toHaveBeenCalled();
 });
 
-it("calls a vote after confirming", async () => {
+it("calls a vote", async () => {
   const send = phone(iPlayerView());
-  await userEvent.click(screen.getByRole("button", { name: "Call a vote" }));
-  await userEvent.click(
-    screen.getByRole("button", { name: "Yes, call the vote!" }),
-  );
+  await userEvent.click(screen.getByRole("button", { name: /Call a vote/ }));
   expect(send).toHaveBeenCalledWith({
     type: "game",
     action: { type: "callVote" },
+  });
+});
+
+it("hides the call vote button when disabled", () => {
+  phone(iPlayerView({ canCallVote: false }));
+  expect(
+    screen.queryByRole("button", { name: /Call a vote/ }),
+  ).not.toBeInTheDocument();
+});
+
+it("takes a vote call back", async () => {
+  const send = phone(iPlayerView({ calledVote: true, voteCallers: 1 }));
+  await userEvent.click(screen.getByRole("button", { name: /tap to cancel/ }));
+  expect(send).toHaveBeenCalledWith({
+    type: "game",
+    action: { type: "cancelVote" },
   });
 });
 
