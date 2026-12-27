@@ -241,8 +241,8 @@ game's name.
 ## 🌶️ 18+ mode
 
 Every game except Know-It-All and Make It a Meme has an **18+** setting in the lobby (off by
-default). With it on, **half** the content is adults-only: every other Fakeout question, Hot Seat turn and Most Likely question, half of each Zinger
-round's prompts, half of the Impostor places shown, and half of the Sketchy prompts dealt.
+default). With it on, **half** the content is adults-only: every other Fakeout question, Hot
+Seat turn and Most Likely question, half of each Zinger round's prompts, half of the Impostor places shown, and half of the Sketchy prompts dealt.
 In the game files these entries are marked `"x-rated": true` (Hot Seat and Most Likely keep them in
 a `spicy` list).
 
@@ -292,7 +292,7 @@ uv run uvicorn app.main:app --reload --host 0.0.0.0     # :8000
 # frontend (React + TypeScript + Vite)
 cd frontend && npm install
 npm run check      # tsc + eslint (strict type-checked) + vitest
-npm run dev        # :5173, proxies /ws /api /sounds to :8000
+npm run dev        # :5173, proxies /ws /api /sounds /art to :8000
 ```
 
 ### Adding a game
@@ -312,3 +312,106 @@ game. A new game is three pieces:
 3. **Content**: put the questions/prompts in `backend/data/games/<id>.json` with a
    `description` explaining the fields. Mark adult entries `"x-rated": true` and add
    `spicy_option()` to the game's options so the 18+ toggle controls them.
+
+---
+
+## 🤖 Notes for coding agents
+
+What isn't obvious from the code. Written for whoever (or whatever) works on this next.
+
+### How it fits together
+
+- **One process, one room.** All state lives in memory in `backend/app/room.py`: a restart
+  ends the game in progress, and more than one server worker would break it. Several rooms in
+  parallel was discussed but not built.
+- **The server is the authority.** TV and phones share the `/ws` WebSocket and only send
+  actions. After `ctx.notify()` the room sends out fresh `display_view()` and
+  `player_view(id)` snapshots. Never put a secret (the right answer, the impostor, who wrote
+  what) in a view before its reveal: anyone can read the traffic.
+- **Views are typed twice.** Pydantic `CamelModel`s in Python (snake_case, sent as camelCase)
+  and interfaces in `frontend/src/protocol.ts` and `games/<id>/types.ts`. Change both.
+- **Game options** (`GameOption` in `games/base.py`) are `toggle`, `choice` or `multi`. The
+  lobby UI is generated from them, so a new option needs no frontend code.
+- `ctx.storage` survives between games of the same type until a restart; games use it to
+  avoid repeating questions.
+- **Tests** use `FakeScheduler`: `run_next()` fires the next timer, so nothing sleeps. Pass a
+  small question bank and a seeded `random.Random`.
+
+### Frontend traps
+
+- `<Fit>` shrinks a page with a CSS transform so nothing ever scrolls. `position: fixed`
+  inside it is relative to the scaled box, so overlays must be portalled to `<body>` (see
+  `GameOptions.tsx`).
+- Display audio effects are keyed on `phase:phaseStartedAt` so they fire once per phase, not
+  on every update.
+- Meme captions are sized in `cqw` (relative to the picture), so they fit on TV and phones.
+- The lobby shrinks to fit, and with eight games its text is getting small. A two-column list
+  is the likely next step.
+
+### Product decisions to keep
+
+- **Phones never show what you picked** on waiting screens: neighbours can see them.
+- Prefer original names and assets for games; don't copy those of commercial party games.
+- **Fakeout** has no "lie for me" button; it was removed on purpose.
+- **Zinger**: 120 s to write the three final answers, 90 s to vote on them.
+- **Impostor**: no time limit on the discussion. A vote starts when two calls stand, and a
+  player can take theirs back.
+- **Know-It-All**: questions are never read aloud. +1000 / −500, so guessing loses points on
+  average. The question closes when all but one player have answered. A skip isn't an answer:
+  after one, everybody else gets to play.
+- **Make It a Meme**: only single pictures that work with a top and a bottom text. No
+  multi-panel, label-the-object or centre-text templates.
+- **Most Likely**: +100 per other player who agreed with you.
+- **18+** means sexual content. Crude toilet or alcohol humour is not flagged.
+
+### Content
+
+- Everything is in `backend/data/games/*.json`. In `quiz.json` the first answer is the right
+  one, and every topic has 20 questions at each level from 1 to 10. Avoid facts that change
+  over time and wrong answers that could be argued to be right.
+- Adding a meme: put a JPEG in `art/memes/` and a matching entry in `meme.json`. A test checks
+  that the two agree.
+- The meme pictures are widely shared templates, **not** openly licensed like the photos in
+  `art/places/`.
+
+### Narration
+
+- A recording's file name is a hash of its spoken text (`backend/app/narration.py`), so
+  **editing a line, even one comma, orphans its recording** and the line goes silent until it
+  is recorded again. `python -m app.narration todo` lists what's missing.
+- Recording takes long and uses the whole CPU: ask the owner to run it.
+
+### Before you commit
+
+Run the checks under [Development](#️-development) plus `npx prettier --check src` in
+`frontend/`. The owner decides when to commit, push and deploy: ask first. The repo is
+version-controlled with [jj](https://jj-vcs.github.io/jj/) on top of git:
+
+```bash
+jj describe -m "What changed" && jj bookmark set main -r @ && jj new
+jj git push --bookmark main --remote origin
+```
+
+This repo is **public**. Keep keys, server addresses and personal details out of it, and blur
+the QR code and address in lobby screenshots. Secrets belong in `.env`, which is ignored; see
+`.env.sample`.
+
+### Deploying
+
+The server runs `uvicorn` as the systemd user service `partybox`, on localhost behind an nginx
+that terminates HTTPS. `PARTYBOX_URL` sets the address in the QR code. There is no CI; deploys
+are done by hand. With `$HOST` as the server's SSH alias, from the repo root:
+
+```bash
+(cd frontend && npm run build)
+rsync -az --delete frontend/dist/ $HOST:partybox/frontend/dist/
+rsync -az --exclude=__pycache__ backend/app/ $HOST:partybox/backend/app/
+rsync -az --delete --exclude='*.tmp*' backend/data/ $HOST:partybox/backend/data/
+rsync -az --delete art/ $HOST:partybox/art/        # place photos and meme templates
+rsync -az --delete sounds/ $HOST:partybox/sounds/
+ssh $HOST 'systemctl --user restart partybox'      # ends any game in progress
+```
+
+If the Python dependencies changed, also copy `backend/pyproject.toml` and `backend/uv.lock`
+and run `uv sync` there. To check a deploy, compare the `index-*.js` name in the served page
+with the one in `frontend/dist/assets/`.

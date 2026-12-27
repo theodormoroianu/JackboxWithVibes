@@ -12,6 +12,7 @@ export default defineConfig({
       "/ws": { target: backend, ws: true },
       "/api": backend,
       "/sounds": backend,
+      "/art": backend,
     },
   },
   test: {
