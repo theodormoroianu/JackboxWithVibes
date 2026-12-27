@@ -1,3 +1,4 @@
+import { Translated } from "../../components/Translated";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useAudio } from "../../audio/hooks";
 import { Avatar } from "../../components/Avatar";
@@ -169,7 +170,9 @@ function Stage({ game, room }: { game: QuizDisplayView; room: Props["room"] }) {
               </span>
             )}
           </div>
-          <p className="question question--big">{game.question}</p>
+          <p className="question question--big">
+            <Translated text={game.question} />
+          </p>
           <ul className="quiz-options">
             {game.options.map((o, i) => {
               const right = reveal?.rightId === o.id;

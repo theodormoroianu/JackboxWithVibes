@@ -1,4 +1,4 @@
-"""The single shared room: lobby, players, connections and the running game."""
+"""One room: lobby, players, connections and the running game."""
 
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ from app.games.base import (
     OptionValue,
 )
 from app.games.registry import GAMES, game_infos
+from app.games.translations import LANGUAGE
 from app.scheduler import Scheduler
 
 MAX_NAME_LENGTH = 12
@@ -61,6 +62,7 @@ class PlayerInfo(CamelModel):
 
 
 class RoomView(CamelModel):
+    code: str
     phase: Literal["lobby", "game"]
     players: list[PlayerInfo]
     vip_id: str | None
@@ -74,6 +76,8 @@ class RoomView(CamelModel):
 class HelloMessage(CamelModel):
     type: Literal["hello"]
     role: Role
+    room: str | None = None
+    """The room's code. RoomManager has already used it to pick the room."""
     player_id: str | None = None
     """The player this device was before (from its local storage): resumes that seat."""
     name: str | None = None
@@ -89,11 +93,13 @@ class Room:
     def __init__(
         self,
         scheduler: Scheduler,
+        code: str = "",
         join_url: str = "",
         notify: Callable[[], None] | None = None,
         factory: GameFactory = default_factory,
     ) -> None:
         self.scheduler = scheduler
+        self.code = code
         self.join_url = join_url
         self.factory = factory
         self._external_notify = notify
@@ -134,10 +140,12 @@ class Room:
             "you": conn.player_id,
             "room": room,
             "game": game,
+            "translations": self.game.translations(game) if self.game and game else {},
         }
 
     def room_view(self) -> RoomView:
         return RoomView(
+            code=self.code,
             phase="game" if self.game is not None else "lobby",
             players=[
                 PlayerInfo(id=p.id, name=p.name, color=p.color, connected=p.connected)
@@ -151,6 +159,10 @@ class Room:
         )
 
     # ------------------------------------------------------------ connections
+    @property
+    def has_display(self) -> bool:
+        return any(c.role == "display" for c in self.connections)
+
     def connect(self, conn: Connection) -> None:
         self.connections.append(conn)
 
@@ -320,7 +332,12 @@ class Room:
         option = next((o for o in GAMES[game_id].info.options if o.id == option_id), None)
         if option is None:
             raise GameError("Unknown option")
-        self.options[game_id][option.id] = option.check(value)
+        checked = option.check(value)
+        # The language is the group's, not the game's: set it once for all games.
+        games = self.options if option.id == LANGUAGE else [game_id]
+        for gid in games:
+            if option.id in self.options[gid]:
+                self.options[gid][option.id] = checked
         self.notify()
 
     def start_game(self) -> None:

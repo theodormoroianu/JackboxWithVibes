@@ -22,6 +22,7 @@ from app.games.base import (
     GameOption,
     JsonDict,
     OptionChoice,
+    language_option,
 )
 
 QUESTIONS_PATH = Path(__file__).resolve().parents[3] / "data" / "games" / "quiz.json"
@@ -139,6 +140,7 @@ def quiz_options(topics: tuple[Topic, ...]) -> list[GameOption]:
             choices=[OptionChoice(value=n, label=n) for n in LENGTHS],
             default=LENGTHS[0],
         ),
+        language_option(),
     ]
 
 

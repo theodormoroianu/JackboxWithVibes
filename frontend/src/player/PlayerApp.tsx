@@ -5,17 +5,31 @@ import { Fit } from "../components/Fit";
 import { GameOptionsButton } from "../components/GameOptions";
 import { optionSummary } from "../lib/options";
 import { GAME_MODULES } from "../games/registry";
+import { roomFromUrl, setRoomInUrl } from "../lib/roomCode";
+import { TranslationsContext } from "../lib/translations";
 import { useRoom } from "../net/useRoom";
-import type { ClientMessage, RejoinMessage, RoomView, Send } from "../protocol";
+import type {
+  ClientMessage,
+  NoRoomMessage,
+  RejoinMessage,
+  RoomView,
+  Send,
+} from "../protocol";
+import { CodeForm } from "./CodeForm";
 import { loadIdentity, saveIdentity } from "./identity";
 import { JoinForm, MAX_NAME } from "./JoinForm";
 
 export function PlayerApp() {
   const [initialName] = useState(() => loadIdentity().name);
-  // Read storage at (re)connect time so a dropped phone rejoins as the same player.
-  const hello = useCallback((): ClientMessage | null => {
+  const [changingRoom, setChangingRoom] = useState(false);
+  // Read the address and storage at (re)connect time so a dropped phone returns to its
+  // room as the same player.
+  const hello = useCallback((): ClientMessage => {
     const { name, playerId } = loadIdentity();
-    return name ? { type: "hello", role: "player", name, playerId } : null;
+    const room = roomFromUrl();
+    return name
+      ? { type: "hello", role: "player", room, name, playerId }
+      : { type: "findRoom", room };
   }, []);
   const {
     state,
@@ -23,6 +37,8 @@ export function PlayerApp() {
     error,
     kicked,
     rejoin,
+    roomCode,
+    noRoom,
     send,
     clearError,
     dismissRejoin,
@@ -35,11 +51,23 @@ export function PlayerApp() {
 
   const join = (name: string) => {
     saveIdentity({ playerId: null, name });
-    send({ type: "hello", role: "player", name, playerId: null });
+    send({
+      type: "hello",
+      role: "player",
+      room: roomCode,
+      name,
+      playerId: null,
+    });
   };
 
   const claim = (playerId: string) => {
-    send({ type: "hello", role: "player", claim: playerId });
+    send({ type: "hello", role: "player", room: roomCode, claim: playerId });
+  };
+
+  const enterRoom = (code: string) => {
+    setChangingRoom(false);
+    setRoomInUrl(code);
+    send(hello());
   };
 
   const room = state?.room;
@@ -53,23 +81,43 @@ export function PlayerApp() {
   const module = game ? GAME_MODULES[game.gameId] : undefined;
 
   let body;
-  if (rejoin && !me) {
+  if (!me && (noRoom || changingRoom)) {
+    body = (
+      <CodeForm
+        hint={noRoomHint(noRoom)}
+        onSubmit={enterRoom}
+        disabled={!connected}
+      />
+    );
+  } else if (!me && !roomCode) {
+    body = <p className="hint join-form">Looking for your game…</p>;
+  } else if (rejoin && !me) {
     body = (
       <RejoinPrompt offer={rejoin} onClaim={claim} onCancel={dismissRejoin} />
     );
   } else if (!me || !room) {
     body = (
-      <JoinForm initialName={initialName} onJoin={join} disabled={!connected} />
+      <JoinForm
+        initialName={initialName}
+        onJoin={join}
+        disabled={!connected}
+        roomCode={roomCode ?? ""}
+        onChangeRoom={() => {
+          setChangingRoom(true);
+        }}
+      />
     );
   } else if (game && module) {
     body = (
-      <module.Controller
-        room={room}
-        game={game}
-        me={me}
-        isVip={room.vipId === me.id}
-        send={send}
-      />
+      <TranslationsContext.Provider value={state.translations}>
+        <module.Controller
+          room={room}
+          game={game}
+          me={me}
+          isVip={room.vipId === me.id}
+          send={send}
+        />
+      </TranslationsContext.Provider>
     );
   } else {
     body = <PlayerLobby room={room} meId={me.id} send={send} />;
@@ -91,6 +139,13 @@ export function PlayerApp() {
       </div>
     </Backdrop>
   );
+}
+
+function noRoomHint(noRoom: NoRoomMessage | null): string {
+  if (noRoom?.code) return `There's no room ${noRoom.code} right now.`;
+  if (noRoom && !noRoom.anyOpen)
+    return "No game is on yet. Open /display/ on the TV to start one.";
+  return "It's on the TV, next to the QR code.";
 }
 
 export function PlayerLobby({
@@ -160,7 +215,9 @@ export function PlayerLobby({
           Waiting for the VIP to start {selected?.title ?? "the game"}…
         </p>
       )}
-      <p className="hint">{room.players.length} player(s) in the room</p>
+      <p className="hint">
+        {room.players.length} player(s) in room {room.code}
+      </p>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { Translated } from "../../components/Translated";
 import { useState } from "react";
 import { Countdown } from "../../components/Countdown";
 import { GameOverControls } from "../../components/GameOverControls";
@@ -82,7 +83,9 @@ export function ZingerController({ game, me, isVip, send }: Props) {
             if (game.canVote) {
               return (
                 <div className="stack">
-                  <p className="question">{game.prompt}</p>
+                  <p className="question">
+                    <Translated text={game.prompt} />
+                  </p>
                   <h2 className="controller__title">Which is funnier?</h2>
                   {game.answers.map((a) => (
                     <button
@@ -193,7 +196,9 @@ function AnswerForm({
       }}
     >
       <span className="hint">Prompt {progress}</span>
-      <p className="question prompt-card">{prompt}</p>
+      <p className="question prompt-card">
+        <Translated text={prompt} />
+      </p>
       <input
         className="text-input"
         value={text}
@@ -238,7 +243,9 @@ function FinalForm({
       }}
     >
       <span className="hint">Write three answers</span>
-      <p className="question prompt-card">{prompt}</p>
+      <p className="question prompt-card">
+        <Translated text={prompt} />
+      </p>
       {texts.map((text, i) => (
         <label key={i} className="numbered-input">
           <span className="numbered-input__number">{i + 1}.</span>

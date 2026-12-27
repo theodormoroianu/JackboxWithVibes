@@ -1,3 +1,4 @@
+import { Translated } from "../../components/Translated";
 import { useState } from "react";
 import { Countdown } from "../../components/Countdown";
 import { GameOverControls } from "../../components/GameOverControls";
@@ -42,7 +43,9 @@ export function MemeController({ game, me, isVip, send }: Props) {
             if (game.canVote) {
               return (
                 <div className="stack">
-                  <p className="question">{game.topic}</p>
+                  <p className="question">
+                    <Translated text={game.topic} />
+                  </p>
                   <h2 className="controller__title">Which meme is funnier?</h2>
                   {game.memes.map((m) => (
                     <button
@@ -116,7 +119,9 @@ function WriteForm({
       }}
     >
       <span className="hint">Make a meme about</span>
-      <p className="question prompt-card">{topic}</p>
+      <p className="question prompt-card">
+        <Translated text={topic} />
+      </p>
       {templateImage && (
         <MemeCard image={templateImage} top={top} bottom={bottom} height={14} />
       )}

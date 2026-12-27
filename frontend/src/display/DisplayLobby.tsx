@@ -73,7 +73,10 @@ export function DisplayLobby({ room, send }: { room: RoomView; send: Send }) {
             <img className="qr" src={qr} alt={`QR code for ${room.joinUrl}`} />
           )}
           <div className="join-url">
-            {room.joinUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+            {room.joinUrl.replace(/^https?:\/\//, "").replace(/\/?\?.*$/, "")}
+          </div>
+          <div className="room-code">
+            Room code <strong>{room.code}</strong>
           </div>
         </section>
       </div>

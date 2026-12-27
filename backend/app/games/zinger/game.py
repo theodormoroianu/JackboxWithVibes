@@ -20,6 +20,7 @@ from app.games.base import (
     GameInfo,
     GameOption,
     JsonDict,
+    language_option,
     spicy_count,
     spicy_option,
 )
@@ -33,6 +34,7 @@ BASE_POINTS = 1000
 WIN_BONUS = 100
 SWEEP_BONUS = 250
 PERSONAL_CHANCE = 0.25
+PLAYER_TOKENS = ("{player}", "<ANYPLAYER>")
 BLANK_RE = re.compile(r"_{3,}")
 
 
@@ -243,6 +245,7 @@ class ZingerGame(Game):
                 "The final prompt is written by the lowest score.",
             ),
             spicy_option(),
+            language_option(),
         ],
     )
 
@@ -328,7 +331,10 @@ class ZingerGame(Game):
     def _personalise(self, prompt: str, authors: list[str]) -> str:
         others = [p for p in self.players if p not in authors] or self.players
         name = self.ctx.names.get(self.ctx.rng.choice(others), "someone")
-        return prompt.replace("{player}", name)
+        for token in PLAYER_TOKENS:
+            if token in prompt:
+                return self.fill(prompt, token, name)
+        return prompt
 
     # ------------------------------------------------------------ flow
     def start(self) -> None:

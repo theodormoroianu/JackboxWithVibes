@@ -1,3 +1,4 @@
+import { Translated } from "../../components/Translated";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useAudio } from "../../audio/hooks";
 import { Avatar } from "../../components/Avatar";
@@ -150,7 +151,9 @@ function Stage({ game, room }: { game: MemeDisplayView; room: Props["room"] }) {
       return (
         <div className="intro pop-in">
           <h1 className="mega-title">{game.roundName}</h1>
-          <p className="question question--big">{game.topic}</p>
+          <p className="question question--big">
+            <Translated text={game.topic} />
+          </p>
           {template}
           <div className="intro__rules">
             <div className="rule-card tilt-left">
@@ -172,7 +175,9 @@ function Stage({ game, room }: { game: MemeDisplayView; room: Props["room"] }) {
           <h2 className="mega-title mega-title--small">
             Make your meme on your phone!
           </h2>
-          <p className="question">{game.topic}</p>
+          <p className="question">
+            <Translated text={game.topic} />
+          </p>
           {template}
           <p className="hint">Top text + bottom text. Funny beats correct.</p>
         </div>
@@ -180,7 +185,9 @@ function Stage({ game, room }: { game: MemeDisplayView; room: Props["room"] }) {
     case "vote":
       return (
         <div className="question-screen">
-          <p className="question">{game.topic}</p>
+          <p className="question">
+            <Translated text={game.topic} />
+          </p>
           <ul className={game.memes.length === 2 ? "versus" : "options"}>
             {game.memes.map((m, i) => (
               <li
@@ -202,7 +209,9 @@ function Stage({ game, room }: { game: MemeDisplayView; room: Props["room"] }) {
     case "result":
       return (
         <div className="question-screen">
-          <p className="question">{game.topic}</p>
+          <p className="question">
+            <Translated text={game.topic} />
+          </p>
           <ul className={game.results.length === 2 ? "versus" : "options"}>
             {game.results.map((r, i) => {
               const won = game.winners.includes(r.author);

@@ -1,3 +1,4 @@
+import { Translated } from "../../components/Translated";
 import { useCallback, useEffect, useRef } from "react";
 import { useAudio } from "../../audio/hooks";
 import { Avatar } from "../../components/Avatar";
@@ -267,7 +268,9 @@ function Result({
           <span className="secret-place__emoji" aria-hidden>
             {place?.emoji}
           </span>
-          <span className="secret-place__name">{game.place}</span>
+          <span className="secret-place__name">
+            <Translated text={game.place} />
+          </span>
           {game.guess && game.guess !== game.place && (
             <span className="hint">(they guessed {game.guess})</span>
           )}

@@ -6,6 +6,8 @@ import { Backdrop } from "../components/Backdrop";
 import { Fit } from "../components/Fit";
 import { FullscreenButton } from "../components/FullscreenButton";
 import { GAME_MODULES } from "../games/registry";
+import { roomFromUrl } from "../lib/roomCode";
+import { TranslationsContext } from "../lib/translations";
 import { useWakeLock } from "../lib/wakeLock";
 import { useRoom } from "../net/useRoom";
 import type { ClientMessage } from "../protocol";
@@ -22,7 +24,12 @@ export function DisplayApp() {
 
 function DisplayShell() {
   const hello = useCallback(
-    (): ClientMessage => ({ type: "hello", role: "display" }),
+    // Without a room in the address, the server opens a new one.
+    (): ClientMessage => ({
+      type: "hello",
+      role: "display",
+      room: roomFromUrl(),
+    }),
     [],
   );
   const { state, connected, error, send, clearError } = useRoom(hello);
@@ -71,7 +78,9 @@ function DisplayShell() {
       )}
       {room && game && module ? (
         <>
-          <module.Display room={room} game={game} send={send} />
+          <TranslationsContext.Provider value={state.translations}>
+            <module.Display room={room} game={game} send={send} />
+          </TranslationsContext.Provider>
           <button
             type="button"
             className="host-menu"
@@ -83,6 +92,7 @@ function DisplayShell() {
           >
             ✕ Menu
           </button>
+          <div className="room-tag">Room {room.code}</div>
         </>
       ) : room ? (
         <Fit>

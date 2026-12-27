@@ -17,6 +17,10 @@ export function optionSummary(room: RoomView, game: GameInfo): string {
       if (v === true) parts.push(o.label);
     } else if (o.kind === "choice") {
       const label = o.choices.find((c) => c.value === v)?.label ?? String(v);
+      if (o.id === "language") {
+        if (v !== o.default) parts.push(label);
+        continue;
+      }
       parts.push(`${o.label} ${label}`);
     } else {
       const n = Array.isArray(v) ? v.length : 0;

@@ -19,6 +19,7 @@ from app.games.base import (
     GameInfo,
     JsonDict,
     SpicyTurns,
+    language_option,
     spicy_option,
 )
 from app.games.fakeout.matching import same_answer
@@ -180,6 +181,7 @@ class HotSeatGame(Game):
         max_players=8,
         options=[
             spicy_option(),
+            language_option(),
         ],
     )
 
@@ -227,7 +229,7 @@ class HotSeatGame(Game):
         return self.ctx.names.get(pid, "???")
 
     def render(self, question: str) -> str:
-        return question.replace(NAME, self.name(self.turn.subject))
+        return self.fill(question, NAME, self.name(self.turn.subject))
 
     def _enter(
         self,

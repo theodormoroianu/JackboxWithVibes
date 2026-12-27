@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type {
   ClientMessage,
+  NoRoomMessage,
   RejoinMessage,
   Send,
   StateMessage,
 } from "../protocol";
 import { setServerOffset } from "../lib/clock";
+import { setRoomInUrl } from "../lib/roomCode";
 import { defaultSocketUrl, RoomSocket } from "./socket";
 
 export interface RoomConnection {
@@ -15,6 +17,10 @@ export interface RoomConnection {
   kicked: boolean;
   /** Set when the server asks whether this device is a dropped-out player. */
   rejoin: RejoinMessage | null;
+  /** The room the server put us in (or will, once we have a name). */
+  roomCode: string | null;
+  /** Set when the server doesn't know which room we want. */
+  noRoom: NoRoomMessage | null;
   send: Send;
   clearError: () => void;
   dismissRejoin: () => void;
@@ -26,6 +32,8 @@ export function useRoom(hello: () => ClientMessage | null): RoomConnection {
   const [error, setError] = useState<string | null>(null);
   const [kicked, setKicked] = useState(false);
   const [rejoin, setRejoin] = useState<RejoinMessage | null>(null);
+  const [roomCode, setRoomCode] = useState<string | null>(null);
+  const [noRoom, setNoRoom] = useState<NoRoomMessage | null>(null);
   const socketRef = useRef<RoomSocket | null>(null);
   const helloRef = useRef(hello);
 
@@ -43,6 +51,7 @@ export function useRoom(hello: () => ClientMessage | null): RoomConnection {
           case "state":
             setServerOffset(message.serverTime);
             setState(message);
+            setRoomInUrl(message.room.code);
             if (message.you) {
               setKicked(false);
               setRejoin(null);
@@ -53,6 +62,17 @@ export function useRoom(hello: () => ClientMessage | null): RoomConnection {
             break;
           case "rejoin":
             setRejoin(message);
+            break;
+          case "room":
+            setRoomInUrl(message.code);
+            setRoomCode(message.code);
+            setNoRoom(null);
+            break;
+          case "noRoom":
+            setState(null);
+            setRoomCode(null);
+            setRejoin(null);
+            setNoRoom(message);
             break;
           case "kicked":
             setKicked(true);
@@ -87,6 +107,8 @@ export function useRoom(hello: () => ClientMessage | null): RoomConnection {
     error,
     kicked,
     rejoin,
+    roomCode,
+    noRoom,
     send,
     clearError,
     dismissRejoin,

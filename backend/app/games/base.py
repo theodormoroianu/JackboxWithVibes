@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import random
 from abc import ABC, abstractmethod
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field
 from typing import Any, ClassVar, Literal
 
 from pydantic import BaseModel, ConfigDict
 from pydantic.alias_generators import to_camel
 
+from app.games.translations import ENGLISH, LANGUAGE, LANGUAGES, load_translations
 from app.scheduler import Scheduler, TimerHandle
 
 JsonDict = dict[str, Any]
@@ -82,6 +83,33 @@ def spicy_option() -> GameOption:
     return GameOption(id=SPICY, label="18+")
 
 
+def language_option() -> GameOption:
+    """A second language shown under the English questions. The room keeps this setting the
+    same for every game that has it."""
+    return GameOption(
+        id=LANGUAGE,
+        label="Language",
+        description="Questions are shown in both languages",
+        kind="choice",
+        choices=[
+            OptionChoice(value=ENGLISH, label="English only"),
+            *(OptionChoice(value=k, label=f"English + {v}") for k, v in LANGUAGES.items()),
+        ],
+        default=ENGLISH,
+    )
+
+
+def _texts(view: object) -> Iterator[str]:
+    if isinstance(view, str):
+        yield view
+    elif isinstance(view, dict):
+        for value in view.values():
+            yield from _texts(value)
+    elif isinstance(view, list):
+        for value in view:
+            yield from _texts(value)
+
+
 class SpicyTurns:
     """With 18+ on, every other turn is an 18+ one (which comes first is random), so half
     the questions are. With it off, no turn is."""
@@ -121,7 +149,7 @@ class GameContext:
     names: Mapping[str, str]
     notify: Callable[[], None]
     storage: JsonDict = field(default_factory=dict)
-    """Persists between games of the same type for this server run."""
+    """Persists between games of the same type in the same room."""
     rng: random.Random = field(default_factory=random.Random)
     options: Mapping[str, OptionValue] = field(default_factory=dict)
     """The game's options (GameInfo.options) as chosen in the lobby."""
@@ -134,6 +162,26 @@ class Game(ABC):
         self.ctx = ctx
         self._timer: TimerHandle | None = None
         self.deadline: float | None = None
+        language = ctx.options.get(LANGUAGE)
+        self._translations = dict(
+            load_translations(language).get(self.info.id, {}) if isinstance(language, str) else {}
+        )
+
+    # -- translations --------------------------------------------------
+    def fill(self, text: str, token: str, name: str) -> str:
+        """`text` with a player's name in place of `token`; its translation follows along."""
+        filled = text.replace(token, name)
+        translated = self._translations.get(text)
+        if translated is not None:
+            self._translations[filled] = translated.replace(token, name)
+        return filled
+
+    def translations(self, view: JsonDict) -> dict[str, str]:
+        """English -> second language, only for texts in this view, so it can't leak secrets."""
+        if not self._translations:
+            return {}
+        found = {t: self._translations[t] for t in _texts(view) if t in self._translations}
+        return {en: other for en, other in found.items() if en.casefold() != other.casefold()}
 
     # -- timer helpers -------------------------------------------------
     def set_timer(self, seconds: float, callback: Callable[[], None]) -> None:

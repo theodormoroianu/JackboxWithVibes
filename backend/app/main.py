@@ -17,6 +17,7 @@ from fastapi.staticfiles import StaticFiles
 from app import narration
 from app.env import load_env
 from app.room import Role, Room
+from app.rooms import RoomManager
 from app.scheduler import AsyncioScheduler
 
 log = logging.getLogger("partybox")
@@ -94,9 +95,19 @@ class Broadcaster:
             self.room.broadcast()
 
 
-broadcaster = Broadcaster()
-room = Room(AsyncioScheduler(), join_url=public_url(), notify=broadcaster)
-broadcaster.room = room
+def make_room(code: str) -> Room:
+    broadcaster = Broadcaster()
+    room = Room(
+        AsyncioScheduler(),
+        code=code,
+        join_url=f"{public_url()}?room={code}",
+        notify=broadcaster,
+    )
+    broadcaster.room = room
+    return room
+
+
+rooms = RoomManager(AsyncioScheduler(), make_room)
 
 app = FastAPI(title="Party Box")
 
@@ -105,20 +116,19 @@ app = FastAPI(title="Party Box")
 async def websocket_endpoint(ws: WebSocket) -> None:
     await ws.accept()
     conn = WsConnection(ws)
-    room.connect(conn)
     pump = asyncio.create_task(conn.pump())
     keepalive = asyncio.create_task(conn.keepalive())
     try:
         while True:
             data = await ws.receive_json()
             if isinstance(data, dict):
-                room.handle(conn, data)
+                rooms.handle(conn, data)
     except (WebSocketDisconnect, RuntimeError, ValueError):
         pass
     finally:
         pump.cancel()
         keepalive.cancel()
-        room.disconnect(conn)
+        rooms.disconnect(conn)
 
 
 @app.get("/api/health")

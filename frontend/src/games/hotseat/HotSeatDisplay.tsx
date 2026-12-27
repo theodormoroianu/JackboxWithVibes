@@ -1,3 +1,4 @@
+import { Translated } from "../../components/Translated";
 import { useCallback, useEffect, useRef } from "react";
 import { useAudio } from "../../audio/hooks";
 import { Avatar } from "../../components/Avatar";
@@ -264,7 +265,7 @@ function Stage({
                 className="category__item pop-in"
                 style={{ animationDelay: `${String(i * 150)}ms` }}
               >
-                {c}
+                <Translated text={c} />
               </li>
             ))}
           </ul>
@@ -274,7 +275,9 @@ function Stage({
       return (
         <div className="question-screen">
           <SubjectBadge game={game} room={room} />
-          <p className="question question--big prompt-card">{game.question}</p>
+          <p className="question question--big prompt-card">
+            <Translated text={game.question} />
+          </p>
           <p className="hint">
             Everyone answers on their phone. {players.name(game.subjectId)},
             tell the truth!
@@ -284,7 +287,9 @@ function Stage({
     case "guess":
       return (
         <div className="question-screen">
-          <p className="question">{game.question}</p>
+          <p className="question">
+            <Translated text={game.question} />
+          </p>
           <h2 className="headline">
             Which one did {players.name(game.subjectId)} write?
           </h2>
@@ -344,7 +349,9 @@ function Reveal({
   const atLeast = (s: string) => order.indexOf(pos.stage) >= order.indexOf(s);
   return (
     <div className="reveal" key={pos.index}>
-      <p className="question">{game.question}</p>
+      <p className="question">
+        <Translated text={game.question} />
+      </p>
       <div
         className={`reveal__card pop-in ${atLeast("verdict") ? (card.real ? "is-truth" : "is-lie") : ""}`}
       >
@@ -409,7 +416,9 @@ function RevealSummary({
   const points = Object.entries(game.points);
   return (
     <div className="question-screen pop-in">
-      <p className="question">{game.question}</p>
+      <p className="question">
+        <Translated text={game.question} />
+      </p>
       {real && (
         <div className="reveal__card is-truth">
           {real.text}

@@ -1,4 +1,4 @@
-/** Wire types shared with the FastAPI backend (app/room.py). */
+/** Wire types shared with the FastAPI backend (app/room.py, app/rooms.py). */
 
 export interface PlayerInfo {
   id: string;
@@ -34,6 +34,8 @@ export interface GameInfo {
 }
 
 export interface RoomView {
+  /** Three letters, shown on the TV. */
+  code: string;
   phase: "lobby" | "game";
   players: PlayerInfo[];
   vipId: string | null;
@@ -56,6 +58,8 @@ export interface StateMessage {
   you: string | null;
   room: RoomView;
   game: GameViewBase | null;
+  /** English -> second language, for content in `game`; empty when only English is on. */
+  translations: Record<string, string>;
 }
 
 /** A new device tried to join mid-game: is it one of the players whose phone dropped out? */
@@ -66,16 +70,39 @@ export interface RejoinMessage {
   players: { id: string; name: string; color: number }[];
 }
 
+/** Which room this phone is in or, without a name yet, will join. */
+export interface RoomMessage {
+  type: "room";
+  code: string;
+}
+
+/** The room wasn't found, or there isn't exactly one to choose. */
+export interface NoRoomMessage {
+  type: "noRoom";
+  /** The code that was asked for, if any. */
+  code: string | null;
+  anyOpen: boolean;
+}
+
 export type ServerMessage =
   | StateMessage
   | RejoinMessage
+  | RoomMessage
+  | NoRoomMessage
   | { type: "error"; message: string }
   | { type: "kicked" };
 
 export type ClientMessage =
-  | { type: "hello"; role: "display" }
-  | { type: "hello"; role: "player"; name: string; playerId: string | null }
-  | { type: "hello"; role: "player"; claim: string }
+  | { type: "hello"; role: "display"; room: string | null }
+  | { type: "findRoom"; room: string | null }
+  | {
+      type: "hello";
+      role: "player";
+      room: string | null;
+      name: string;
+      playerId: string | null;
+    }
+  | { type: "hello"; role: "player"; room: string | null; claim: string }
   | { type: "selectGame"; gameId: string }
   | {
       type: "setOption";
@@ -101,7 +128,9 @@ export function parseServerMessage(raw: string): ServerMessage | null {
       type === "state" ||
       type === "error" ||
       type === "kicked" ||
-      type === "rejoin"
+      type === "rejoin" ||
+      type === "room" ||
+      type === "noRoom"
     ) {
       return data as ServerMessage;
     }

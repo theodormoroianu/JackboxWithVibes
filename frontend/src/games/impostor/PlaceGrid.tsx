@@ -1,3 +1,4 @@
+import { Translated } from "../../components/Translated";
 import type { PlaceView } from "./types";
 
 interface PlaceGridProps {
@@ -45,7 +46,9 @@ export function PlaceGrid({
             <span className="place__emoji" aria-hidden>
               {p.emoji}
             </span>
-            <span className="place__name">{p.name}</span>
+            <span className="place__name">
+              <Translated text={p.name} />
+            </span>
           </>
         );
         return (

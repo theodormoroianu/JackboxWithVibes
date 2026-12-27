@@ -1,3 +1,4 @@
+import { Translated } from "../../components/Translated";
 import { useState } from "react";
 import type { PlaceView } from "./types";
 
@@ -49,7 +50,9 @@ export function RoleCard({
             <span className="role-card__emoji" aria-hidden>
               {place?.emoji}
             </span>
-            <span className="role-card__place">{place?.name}</span>
+            <span className="role-card__place">
+              <Translated text={place?.name} />
+            </span>
           </span>
         ) : (
           <span className="role-card__inside">

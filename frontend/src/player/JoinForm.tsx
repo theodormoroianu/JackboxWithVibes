@@ -6,10 +6,14 @@ export function JoinForm({
   initialName,
   onJoin,
   disabled,
+  roomCode,
+  onChangeRoom,
 }: {
   initialName: string;
   onJoin: (name: string) => void;
   disabled: boolean;
+  roomCode: string;
+  onChangeRoom: () => void;
 }) {
   const [name, setName] = useState(initialName);
   const submit = (e: { preventDefault: () => void }) => {
@@ -40,6 +44,9 @@ export function JoinForm({
         disabled={disabled || !name.trim()}
       >
         Play
+      </button>
+      <button type="button" className="link-button" onClick={onChangeRoom}>
+        Room {roomCode} · not yours?
       </button>
     </form>
   );

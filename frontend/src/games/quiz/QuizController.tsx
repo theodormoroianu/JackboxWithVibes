@@ -1,3 +1,4 @@
+import { Translated } from "../../components/Translated";
 import { Countdown } from "../../components/Countdown";
 import { GameOverControls } from "../../components/GameOverControls";
 import { ScorePill, Wait } from "../../components/Wait";
@@ -39,7 +40,9 @@ export function QuizController({ game, me, isVip, send }: Props) {
               return <Wait title="Locked in!" text="Look at the screen." />;
             return (
               <div className="stack">
-                <p className="question">{game.question}</p>
+                <p className="question">
+                  <Translated text={game.question} />
+                </p>
                 {game.options.map((o, i) => (
                   <button
                     key={o.id}

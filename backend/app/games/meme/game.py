@@ -10,7 +10,15 @@ from functools import cache
 from pathlib import Path
 from typing import ClassVar, Literal
 
-from app.games.base import CamelModel, Game, GameContext, GameError, GameInfo, JsonDict
+from app.games.base import (
+    CamelModel,
+    Game,
+    GameContext,
+    GameError,
+    GameInfo,
+    JsonDict,
+    language_option,
+)
 
 DATA_PATH = Path(__file__).resolve().parents[3] / "data" / "games" / "meme.json"
 MAX_CAPTION = 60
@@ -187,6 +195,9 @@ class MemeGame(Game):
         tagline="Caption the template. Win the fight.",
         min_players=3,
         max_players=8,
+        options=[
+            language_option(),
+        ],
     )
 
     def __init__(

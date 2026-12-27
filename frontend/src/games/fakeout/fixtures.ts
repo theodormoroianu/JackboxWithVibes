@@ -7,6 +7,7 @@ export const players: PlayerInfo[] = [
 ];
 
 export const room: RoomView = {
+  code: "KXQ",
   phase: "game",
   players,
   vipId: "a",
@@ -22,7 +23,7 @@ export const room: RoomView = {
   ],
   selectedGameId: "fakeout",
   options: {},
-  joinUrl: "http://host/",
+  joinUrl: "http://host/?room=KXQ",
 };
 
 export function playerView(

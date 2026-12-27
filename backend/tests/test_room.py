@@ -174,17 +174,17 @@ def test_game_options_set_in_lobby_reach_the_game(room: Room) -> None:
     a = join(room, "alice")
     b = join(room, "bob")
     join(room, "cy")
-    assert screen.last_state["room"]["options"]["hotseat"] == {"spicy": False}
+    assert screen.last_state["room"]["options"]["hotseat"] == {"spicy": False, "language": "en"}
     room.handle(b, {"type": "setOption", "gameId": "hotseat", "optionId": "spicy", "value": True})
     assert b.errors == ["Only the VIP can do that"]
     room.handle(a, {"type": "setOption", "gameId": "hotseat", "optionId": "nope", "value": True})
     assert a.errors == ["Unknown option"]
     room.handle(a, {"type": "setOption", "gameId": "hotseat", "optionId": "spicy", "value": True})
-    assert screen.last_state["room"]["options"]["hotseat"] == {"spicy": True}
+    assert screen.last_state["room"]["options"]["hotseat"] == {"spicy": True, "language": "en"}
     room.handle(screen, {"type": "selectGame", "gameId": "hotseat"})
     room.handle(screen, {"type": "startGame"})
     assert room.game is not None
-    assert room.game.ctx.options == {"spicy": True}
+    assert room.game.ctx.options == {"spicy": True, "language": "en"}
     assert screen.last_state["game"]["spicy"] is True
 
 

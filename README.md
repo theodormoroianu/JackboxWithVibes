@@ -22,6 +22,7 @@ No app to install, no accounts: scan the QR code and play in the browser.
 1. Open **`http://<your-lan-ip>:8000/display/`** on the TV or laptop and click once (browsers need
    a click before they play sound).
 2. Everyone scans the QR code on screen (or opens `http://<your-lan-ip>:8000/`) and types a name.
+   If several games are on, the page asks for the three-letter **room code** shown on the TV.
 3. The first player in is the **VIP**: they pick the game and press start.
 
 Phones must be on the same Wi-Fi as the server. Firewall in the way? `sudo ufw allow 8000/tcp`.
@@ -246,6 +247,25 @@ Seat turn and Most Likely question, half of each Zinger round's prompts, half of
 In the game files these entries are marked `"x-rated": true` (Hot Seat and Most Likely keep them in
 a `spicy` list).
 
+## 🌍 A second language
+
+The **Language** setting shows the questions in English with a **Romanian** or **French**
+translation underneath, on the TV and on the phones. Setting it for one game sets it for all.
+It covers the Zinger prompts, Hot Seat, Most Likely and Know-It-All questions, the Impostor
+places and the Make It a Meme topics. Quiz answers, buttons and the host stay in English.
+Fakeout and Sketchy have no translations: there you imitate a real answer, which is in English.
+
+## 🚪 Rooms
+
+Several groups can play at once. Every screen that opens `/display/` gets its own room, with a
+three-letter code next to the QR code. The QR code contains the room, so scanning it is
+always enough. Opening the bare address takes a phone to the only room there is, or asks for
+the code if there are several.
+
+The room is in the display's address (`/display/?room=KXQ`): reloading keeps it, and opening
+that address on a second screen shows the same room. A room closes 10 minutes after its last
+screen goes away.
+
 ## 🔌 Dropped connections
 
 Phones lock, Wi-Fi blips, people reload. Each phone remembers its player, so a reload puts it
@@ -321,9 +341,13 @@ What isn't obvious from the code. Written for whoever (or whatever) works on thi
 
 ### How it fits together
 
-- **One process, one room.** All state lives in memory in `backend/app/room.py`: a restart
-  ends the game in progress, and more than one server worker would break it. Several rooms in
-  parallel was discussed but not built.
+- **One process, many rooms.** All state lives in memory: a restart ends every game in
+  progress, and more than one server worker would break it. `backend/app/rooms.py` opens and
+  closes rooms and decides which one a connection belongs to; `backend/app/room.py` is a
+  single room and knows nothing about the others. Keep game state on the `Game` or in
+  `ctx.storage`, never in module globals: those are shared by all rooms.
+- **After a restart** displays get their old code back (it is in their address), and phones
+  that reconnect first wait for it: `RoomManager` lets them in when the room opens.
 - **The server is the authority.** TV and phones share the `/ws` WebSocket and only send
   actions. After `ctx.notify()` the room sends out fresh `display_view()` and
   `player_view(id)` snapshots. Never put a secret (the right answer, the impostor, who wrote
@@ -332,7 +356,7 @@ What isn't obvious from the code. Written for whoever (or whatever) works on thi
   and interfaces in `frontend/src/protocol.ts` and `games/<id>/types.ts`. Change both.
 - **Game options** (`GameOption` in `games/base.py`) are `toggle`, `choice` or `multi`. The
   lobby UI is generated from them, so a new option needs no frontend code.
-- `ctx.storage` survives between games of the same type until a restart; games use it to
+- `ctx.storage` survives between games of the same type for as long as the room is open; games use it to
   avoid repeating questions.
 - **Tests** use `FakeScheduler`: `run_next()` fires the next timer, so nothing sleeps. Pass a
   small question bank and a seeded `random.Random`.
@@ -369,6 +393,10 @@ What isn't obvious from the code. Written for whoever (or whatever) works on thi
 - Everything is in `backend/data/games/*.json`. In `quiz.json` the first answer is the right
   one, and every topic has 20 questions at each level from 1 to 10. Avoid facts that change
   over time and wrong answers that could be argued to be right.
+- Translations are in `backend/data/translations/<language>.json`: game id, then English text,
+  then translation. **Editing an English line orphans its translation**, so change the key too.
+  A test checks that every line is translated and keeps its blanks and `{name}` tokens. Fill in
+  names with `Game.fill()`, and show content with `<Translated text={…} />` in the frontend.
 - Adding a meme: put a JPEG in `art/memes/` and a matching entry in `meme.json`. A test checks
   that the two agree.
 - The meme pictures are widely shared templates, **not** openly licensed like the photos in
@@ -409,7 +437,7 @@ rsync -az --exclude=__pycache__ backend/app/ $HOST:partybox/backend/app/
 rsync -az --delete --exclude='*.tmp*' backend/data/ $HOST:partybox/backend/data/
 rsync -az --delete art/ $HOST:partybox/art/        # place photos and meme templates
 rsync -az --delete sounds/ $HOST:partybox/sounds/
-ssh $HOST 'systemctl --user restart partybox'      # ends any game in progress
+ssh $HOST 'systemctl --user restart partybox'      # ends all games in progress
 ```
 
 If the Python dependencies changed, also copy `backend/pyproject.toml` and `backend/uv.lock`

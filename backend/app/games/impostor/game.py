@@ -22,6 +22,7 @@ from app.games.base import (
     GameOption,
     JsonDict,
     OptionChoice,
+    language_option,
     spicy_count,
     spicy_option,
 )
@@ -220,6 +221,7 @@ class ImpostorGame(Game):
                 default=True,
             ),
             spicy_option(),
+            language_option(),
         ],
     )
 

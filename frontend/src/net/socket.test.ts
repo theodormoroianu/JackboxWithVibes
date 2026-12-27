@@ -42,7 +42,7 @@ describe("RoomSocket", () => {
     const messages: unknown[] = [];
     const rs = new RoomSocket({
       url: "ws://x/ws",
-      hello: () => ({ type: "hello", role: "display" }),
+      hello: () => ({ type: "hello", role: "display", room: null }),
       onMessage: (m) => messages.push(m),
       onStatus: (s) => status.push(s),
       factory: () => {
@@ -54,7 +54,9 @@ describe("RoomSocket", () => {
     });
     rs.open();
     sockets[0]!.open();
-    expect(sockets[0]!.sent).toEqual(['{"type":"hello","role":"display"}']);
+    expect(sockets[0]!.sent).toEqual([
+      '{"type":"hello","role":"display","room":null}',
+    ]);
     sockets[0]!.receive({ type: "error", message: "nope" });
     sockets[0]!.receive({ type: "bogus" });
     expect(messages).toEqual([{ type: "error", message: "nope" }]);
@@ -77,7 +79,7 @@ describe("RoomSocket", () => {
     const status: boolean[] = [];
     const rs = new RoomSocket({
       url: "ws://x/ws",
-      hello: () => ({ type: "hello", role: "display" }),
+      hello: () => ({ type: "hello", role: "display", room: null }),
       onMessage: () => undefined,
       onStatus: (s) => status.push(s),
       factory: () => {
@@ -100,7 +102,9 @@ describe("RoomSocket", () => {
     expect(sockets).toHaveLength(2);
     expect(sockets[0]!.readyState).toBe(3);
     sockets[1]!.open();
-    expect(sockets[1]!.sent).toEqual(['{"type":"hello","role":"display"}']);
+    expect(sockets[1]!.sent).toEqual([
+      '{"type":"hello","role":"display","room":null}',
+    ]);
     expect(status).toEqual([true, false, true]);
     // The old socket closing late changes nothing.
     sockets[0]!.drop();
@@ -113,7 +117,7 @@ describe("RoomSocket", () => {
     const sockets: FakeSocket[] = [];
     const rs = new RoomSocket({
       url: "ws://x/ws",
-      hello: () => null,
+      hello: () => ({ type: "findRoom", room: null }),
       onMessage: () => undefined,
       onStatus: () => undefined,
       factory: () => {
@@ -136,7 +140,7 @@ describe("RoomSocket", () => {
     const sock = new FakeSocket();
     const rs = new RoomSocket({
       url: "ws://x/ws",
-      hello: () => null,
+      hello: () => ({ type: "findRoom", room: null }),
       onMessage: () => undefined,
       onStatus: () => undefined,
       factory: () => sock,

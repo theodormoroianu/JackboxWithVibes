@@ -1,3 +1,4 @@
+import { Translated } from "../../components/Translated";
 import { useCallback, useEffect, useRef } from "react";
 import { useAudio } from "../../audio/hooks";
 import { Avatar } from "../../components/Avatar";
@@ -178,7 +179,9 @@ function Stage({
       return (
         <div className="intro pop-in">
           <h2 className="headline">Who's most likely to…?</h2>
-          <p className="question question--big prompt-card">{game.question}</p>
+          <p className="question question--big prompt-card">
+            <Translated text={game.question} />
+          </p>
           <div className="intro__rules">
             <div className="rule-card tilt-left">
               Everyone votes on their phone
@@ -192,7 +195,9 @@ function Stage({
     case "vote":
       return (
         <div className="question-screen">
-          <p className="question question--big prompt-card">{game.question}</p>
+          <p className="question question--big prompt-card">
+            <Translated text={game.question} />
+          </p>
           <h2 className="headline">
             {game.done.length} of {game.waitingOn.length} have voted…
           </h2>
@@ -233,7 +238,9 @@ function Reveal({
   const each = earnings.length ? Math.max(...earnings) : 0;
   return (
     <div className="reveal" key={pos.index}>
-      <p className="question">{game.question}</p>
+      <p className="question">
+        <Translated text={game.question} />
+      </p>
       <div className="ml-card pop-in">
         <Avatar
           color={players.color(card.id)}
@@ -290,7 +297,9 @@ function RevealSummary({
   const points = Object.entries(game.points);
   return (
     <div className="question-screen pop-in">
-      <p className="question">{game.question}</p>
+      <p className="question">
+        <Translated text={game.question} />
+      </p>
       <ul className="vote-list">
         {game.reveal.map((c: VoteCount) => (
           <li key={c.id} className="vote-list__item">

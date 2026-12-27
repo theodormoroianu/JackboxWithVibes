@@ -1,3 +1,4 @@
+import { Translated } from "../../components/Translated";
 import { useState } from "react";
 import { Countdown } from "../../components/Countdown";
 import { GameOverControls } from "../../components/GameOverControls";
@@ -48,12 +49,12 @@ export function HotSeatController({ game, me, isVip, send }: Props) {
                   <button
                     key={c}
                     type="button"
-                    className="big-button"
+                    className="big-button big-button--stacked"
                     onClick={() => {
                       act({ type: "pick", index: i });
                     }}
                   >
-                    {c}
+                    <Translated text={c} />
                   </button>
                 ))}
               </div>
@@ -93,7 +94,9 @@ export function HotSeatController({ game, me, isVip, send }: Props) {
             if (!game.canGuess) return <Wait title="Look at the screen!" />;
             return (
               <div className="stack">
-                <p className="question">{game.question}</p>
+                <p className="question">
+                  <Translated text={game.question} />
+                </p>
                 <h2 className="controller__title">
                   Which did {game.subjectName} write?
                 </h2>
@@ -164,7 +167,9 @@ function AnswerForm({
           ? "This one's about YOU. Answer honestly!"
           : `Write what you think ${subjectName} would answer. Fool the others!`}
       </span>
-      <p className="question prompt-card">{question}</p>
+      <p className="question prompt-card">
+        <Translated text={question} />
+      </p>
       <input
         className="text-input"
         value={text}

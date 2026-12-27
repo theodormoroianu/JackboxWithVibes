@@ -19,6 +19,7 @@ from app.games.base import (
     GameInfo,
     JsonDict,
     SpicyTurns,
+    language_option,
     spicy_option,
 )
 
@@ -143,6 +144,7 @@ class MostLikelyGame(Game):
         max_players=8,
         options=[
             spicy_option(),
+            language_option(),
         ],
     )
 

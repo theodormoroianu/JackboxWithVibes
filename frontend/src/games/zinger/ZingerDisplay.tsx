@@ -1,3 +1,4 @@
+import { Translated } from "../../components/Translated";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useAudio } from "../../audio/hooks";
 import { Avatar } from "../../components/Avatar";
@@ -203,7 +204,9 @@ function Stage({
     case "vote":
       return (
         <div className="question-screen">
-          <p className="question question--big">{game.prompt}</p>
+          <p className="question question--big">
+            <Translated text={game.prompt} />
+          </p>
           <ul
             className={
               game.answers.length === 2 && !game.isFinal ? "versus" : "options"
@@ -225,7 +228,9 @@ function Stage({
     case "result":
       return (
         <div className="question-screen">
-          <p className="question">{game.prompt}</p>
+          <p className="question">
+            <Translated text={game.prompt} />
+          </p>
           <ul
             className={
               game.results.length === 2 && !game.isFinal ? "versus" : "options"

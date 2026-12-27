@@ -1,3 +1,4 @@
+import { Translated } from "../../components/Translated";
 import { Countdown } from "../../components/Countdown";
 import { GameOverControls } from "../../components/GameOverControls";
 import { ScorePill, Wait } from "../../components/Wait";
@@ -35,7 +36,9 @@ export function MostLikelyController({ room, game, me, isVip, send }: Props) {
               );
             return (
               <div className="stack">
-                <p className="question">{game.question}</p>
+                <p className="question">
+                  <Translated text={game.question} />
+                </p>
                 <h2 className="controller__title">Who's most likely?</h2>
                 <div className="ml-grid">
                   {game.candidates.map((c) => (
