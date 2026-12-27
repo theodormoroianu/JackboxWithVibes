@@ -3,7 +3,8 @@ import userEvent from "@testing-library/user-event";
 import { AudioProvider } from "../../audio/context";
 import { AudioEngine } from "../../audio/engine";
 import { players, room } from "../fakeout/fixtures";
-import { mDisplayView, mPlayerView } from "./fixtures";
+import { fitText } from "./fit";
+import { CLASSIC, mDisplayView, mPlayerView } from "./fixtures";
 import { introKey, resultKey } from "./host";
 import type { MemeDisplayView, MemePlayerView } from "./types";
 import { MemeController } from "./MemeController";
@@ -33,12 +34,12 @@ function tv(view: MemeDisplayView) {
 
 it("writes a top and a bottom caption", async () => {
   const send = phone(mPlayerView());
-  await userEvent.type(screen.getByLabelText("Top text"), "Me at 5am");
-  await userEvent.type(screen.getByLabelText("Bottom text"), "Still tired");
+  await userEvent.type(screen.getByLabelText("Text A"), "Me at 5am");
+  await userEvent.type(screen.getByLabelText("Text B"), "Still tired");
   await userEvent.click(screen.getByRole("button", { name: "Make it a meme" }));
   expect(send).toHaveBeenCalledWith({
     type: "game",
-    action: { type: "write", top: "Me at 5am", bottom: "Still tired" },
+    action: { type: "write", captions: ["Me at 5am", "Still tired"] },
   });
 });
 
@@ -46,8 +47,35 @@ it("keeps send disabled until both captions are filled", async () => {
   phone(mPlayerView());
   const button = screen.getByRole("button", { name: "Make it a meme" });
   expect(button).toBeDisabled();
-  await userEvent.type(screen.getByLabelText("Top text"), "Only top");
+  await userEvent.type(screen.getByLabelText("Text A"), "Only top");
   expect(button).toBeDisabled();
+});
+
+it("has one lettered input per text box", async () => {
+  const boxes = [0, 25, 50, 75].map((y) => ({ ...CLASSIC[0]!, y, h: 25 }));
+  const send = phone(mPlayerView({ boxes }));
+  for (const [name, text] of [
+    ["Text A", "one"],
+    ["Text B", "two"],
+    ["Text C", "three"],
+    ["Text D", "four"],
+  ] as const)
+    await userEvent.type(screen.getByLabelText(name), text);
+  await userEvent.click(screen.getByRole("button", { name: "Make it a meme" }));
+  expect(send).toHaveBeenCalledWith({
+    type: "game",
+    action: { type: "write", captions: ["one", "two", "three", "four"] },
+  });
+});
+
+it("shrinks text to fit its box", () => {
+  const box = CLASSIC[0]!;
+  const small = { ...box, w: 20, h: 10 };
+  expect(fitText("hi", box, 1)).toBe(9.5);
+  expect(fitText("a much longer caption than that", small, 1)).toBeLessThan(3);
+  expect(fitText("unbreakable", small, 1)).toBeLessThan(
+    fitText("hi", small, 1),
+  );
 });
 
 it("waits once the meme is locked in", () => {
@@ -63,10 +91,9 @@ it("votes for a meme", async () => {
       memes: [
         {
           id: "f0m0",
-          top: "Me explaining my code",
-          bottom: "To a rubber duck",
+          captions: ["Me explaining my code", "To a rubber duck"],
         },
-        { id: "f0m1", top: "My code", bottom: "After one comment" },
+        { id: "f0m1", captions: ["My code", "After one comment"] },
       ],
     }),
   );
@@ -104,15 +131,13 @@ it("reveals authors, points and a sweep", () => {
       results: [
         {
           author: "a",
-          top: "Me explaining my code",
-          bottom: "To a rubber duck",
+          captions: ["Me explaining my code", "To a rubber duck"],
           voters: ["b"],
           points: 1350,
         },
         {
           author: "b",
-          top: "My code",
-          bottom: "After one comment",
+          captions: ["My code", "After one comment"],
           voters: [],
           points: 0,
         },
@@ -133,12 +158,11 @@ it("shows a forfeit result without a meme card", () => {
       results: [
         {
           author: "a",
-          top: "Me explaining my code",
-          bottom: "To a rubber duck",
+          captions: ["Me explaining my code", "To a rubber duck"],
           voters: [],
           points: 1000,
         },
-        { author: "b", top: null, bottom: null, voters: [], points: 0 },
+        { author: "b", captions: null, voters: [], points: 0 },
       ],
     }),
   );

@@ -5,7 +5,8 @@ import { GameOverControls } from "../../components/GameOverControls";
 import { ScorePill, Wait } from "../../components/Wait";
 import type { ControllerProps } from "../types";
 import { MemeCard } from "./MemeCard";
-import type { MemeAction, MemePlayerView } from "./types";
+import { letter } from "./fit";
+import type { MemeAction, MemePlayerView, TextBox } from "./types";
 
 type Props = ControllerProps<MemePlayerView>;
 
@@ -33,8 +34,9 @@ export function MemeController({ game, me, isVip, send }: Props) {
               <WriteForm
                 topic={game.topic}
                 templateImage={game.templateImage}
-                onSubmit={(top, bottom) => {
-                  act({ type: "write", top, bottom });
+                boxes={game.boxes}
+                onSubmit={(captions) => {
+                  act({ type: "write", captions });
                 }}
               />
             );
@@ -58,8 +60,8 @@ export function MemeController({ game, me, isVip, send }: Props) {
                     >
                       <MemeCard
                         image={game.templateImage}
-                        top={m.top}
-                        bottom={m.bottom}
+                        boxes={game.boxes}
+                        captions={m.captions}
                         height={13}
                       />
                     </button>
@@ -101,52 +103,57 @@ export function MemeController({ game, me, isVip, send }: Props) {
 function WriteForm({
   topic,
   templateImage,
+  boxes,
   onSubmit,
 }: {
   topic: string | null;
   templateImage: string | null;
-  onSubmit: (top: string, bottom: string) => void;
+  boxes: TextBox[];
+  onSubmit: (captions: string[]) => void;
 }) {
-  const [top, setTop] = useState("");
-  const [bottom, setBottom] = useState("");
-  const ready = Boolean(top.trim()) && Boolean(bottom.trim());
+  const [texts, setTexts] = useState<string[]>([]);
+  const captions = boxes.map((_, i) => (texts[i] ?? "").trim());
+  const ready = captions.every(Boolean);
   return (
     <form
       className="stack"
       onSubmit={(e) => {
         e.preventDefault();
-        if (ready) onSubmit(top.trim(), bottom.trim());
+        if (ready) onSubmit(captions);
       }}
     >
       <span className="hint">Make a meme about</span>
       <p className="question prompt-card">
         <Translated text={topic} />
       </p>
-      {templateImage && (
-        <MemeCard image={templateImage} top={top} bottom={bottom} height={14} />
-      )}
-      <input
-        className="text-input"
-        value={top}
-        maxLength={MAX_CAPTION}
-        placeholder="Top text"
-        aria-label="Top text"
-        autoComplete="off"
-        onChange={(e) => {
-          setTop(e.target.value);
-        }}
+      <MemeCard
+        image={templateImage}
+        boxes={boxes}
+        captions={captions}
+        letters
+        height={boxes.length > 2 ? 18 : 14}
       />
-      <input
-        className="text-input"
-        value={bottom}
-        maxLength={MAX_CAPTION}
-        placeholder="Bottom text"
-        aria-label="Bottom text"
-        autoComplete="off"
-        onChange={(e) => {
-          setBottom(e.target.value);
-        }}
-      />
+      {boxes.map((_, i) => (
+        <label key={i} className="meme-field">
+          <span className="meme-field__letter" aria-hidden>
+            {letter(i)}
+          </span>
+          <input
+            className="text-input"
+            value={texts[i] ?? ""}
+            maxLength={MAX_CAPTION}
+            placeholder={`Text ${letter(i)}`}
+            aria-label={`Text ${letter(i)}`}
+            autoComplete="off"
+            onChange={(e) => {
+              const { value } = e.target;
+              setTexts((old) =>
+                boxes.map((_, j) => (j === i ? value : (old[j] ?? ""))),
+              );
+            }}
+          />
+        </label>
+      ))}
       <button
         type="submit"
         className="big-button big-button--go"

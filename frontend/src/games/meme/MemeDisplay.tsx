@@ -11,6 +11,7 @@ import { listNames } from "../../lib/text";
 import type { PlayerInfo } from "../../protocol";
 import type { DisplayProps } from "../types";
 import { MemeCard } from "./MemeCard";
+import { letter } from "./fit";
 import { introKey, resultKey } from "./host";
 import type { MemeDisplayView } from "./types";
 
@@ -142,6 +143,8 @@ function Stage({ game, room }: { game: MemeDisplayView; room: Props["room"] }) {
   const template = game.templateImage ? (
     <MemeCard
       image={game.templateImage}
+      boxes={game.boxes}
+      letters
       alt={game.templateName ?? "Meme template"}
       height={20}
     />
@@ -157,8 +160,8 @@ function Stage({ game, room }: { game: MemeDisplayView; room: Props["room"] }) {
           {template}
           <div className="intro__rules">
             <div className="rule-card tilt-left">
-              Same topic, same template: write a <strong>top</strong> and{" "}
-              <strong>bottom</strong> text
+              Same topic, same template: fill in{" "}
+              <strong>{listNames(game.boxes.map((_, i) => letter(i)))}</strong>
             </div>
             <div className="rule-card tilt-right">
               Win the fight <strong>+{1000 * game.multiplier}</strong>
@@ -179,7 +182,10 @@ function Stage({ game, room }: { game: MemeDisplayView; room: Props["room"] }) {
             <Translated text={game.topic} />
           </p>
           {template}
-          <p className="hint">Top text + bottom text. Funny beats correct.</p>
+          <p className="hint">
+            Fill in {listNames(game.boxes.map((_, i) => letter(i)))}. Funny
+            beats correct.
+          </p>
         </div>
       );
     case "vote":
@@ -197,8 +203,8 @@ function Stage({ game, room }: { game: MemeDisplayView; room: Props["room"] }) {
               >
                 <MemeCard
                   image={game.templateImage}
-                  top={m.top}
-                  bottom={m.bottom}
+                  boxes={game.boxes}
+                  captions={m.captions}
                 />
               </li>
             ))}
@@ -222,13 +228,13 @@ function Stage({ game, room }: { game: MemeDisplayView; room: Props["room"] }) {
                   className={`option versus__card pop-in ${won ? "is-winner" : "is-loser"}`}
                   style={{ animationDelay: `${i * 150}ms` }}
                 >
-                  {r.top === null || r.bottom === null ? (
+                  {r.captions === null ? (
                     <span className="versus__text">(no meme)</span>
                   ) : (
                     <MemeCard
                       image={game.templateImage}
-                      top={r.top}
-                      bottom={r.bottom}
+                      boxes={game.boxes}
+                      captions={r.captions}
                     />
                   )}
                   <span className="versus__author">

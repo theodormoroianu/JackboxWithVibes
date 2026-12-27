@@ -34,7 +34,7 @@ def ctx(spicy: bool, seed: int = 0) -> GameContext:
     )
 
 
-NO_ADULT_CONTENT = {"quiz", "meme"}
+NO_ADULT_CONTENT = {"quiz"}
 
 
 @pytest.mark.parametrize("game_id", sorted(set(GAMES) - NO_ADULT_CONTENT))

@@ -7,13 +7,15 @@ from typing import Any
 
 import pytest
 
-from app.games.base import GameContext, GameError
+from app.games.base import SPICY, GameContext, GameError
 from app.games.meme.game import (
+    CLASSIC_BOXES,
     DATA_PATH,
     ContentBank,
     MemeGame,
     Phase,
     Template,
+    TextBox,
     Timings,
     load_content,
 )
@@ -29,14 +31,17 @@ BANK = ContentBank(
 
 
 class M:
-    def __init__(self, players: list[str], bank: ContentBank = BANK) -> None:
+    def __init__(
+        self, players: list[str], bank: ContentBank = BANK, spicy: bool = False, seed: int = 7
+    ) -> None:
         self.scheduler = FakeScheduler()
         ctx = GameContext(
             scheduler=self.scheduler,
             player_ids=players,
             names={p: p.upper() for p in players},
             notify=lambda: None,
-            rng=random.Random(7),
+            rng=random.Random(seed),
+            options={SPICY: spicy},
         )
         self.game = MemeGame(ctx, bank=bank, timings=Timings())
         self.game.start()
@@ -48,7 +53,7 @@ class M:
         assert self.game.phase is Phase.WRITE
         for p in self.game.players:
             if p not in skip:
-                self.act(p, type="write", top=f"{p} top text", bottom=f"{p} bottom text")
+                self.act(p, type="write", captions=[f"{p} top text", f"{p} bottom text"])
 
     def vote_first(self) -> None:
         """Every player votes for the first meme they can see."""
@@ -179,29 +184,32 @@ def test_content_pools_reset_when_exhausted() -> None:
 
 
 def test_write_validated(m: M) -> None:
-    with pytest.raises(GameError, match="top caption"):
-        m.act("a", type="write", top="   ", bottom="bottom")
-    with pytest.raises(GameError, match="bottom caption"):
-        m.act("a", type="write", top="top", bottom="")
-    m.act("a", type="write", top="top", bottom="bottom")
+    with pytest.raises(GameError, match="something for A"):
+        m.act("a", type="write", captions=["   ", "bottom"])
+    with pytest.raises(GameError, match="something for B"):
+        m.act("a", type="write", captions=["top", 5])
+    for wrong in (None, "top", ["top"], ["a", "b", "c"]):
+        with pytest.raises(GameError, match="doesn't fit"):
+            m.act("a", type="write", captions=wrong)
+    m.act("a", type="write", captions=["top", "bottom"])
     with pytest.raises(GameError, match="already made your meme"):
-        m.act("a", type="write", top="top", bottom="bottom")
+        m.act("a", type="write", captions=["top", "bottom"])
     with pytest.raises(GameError, match="Not right now"):
         m.act("a", type="vote", memeId="f0m0")
     with pytest.raises(GameError, match="not in this game"):
-        m.act("zz", type="write", top="top", bottom="bottom")
+        m.act("zz", type="write", captions=["top", "bottom"])
     with pytest.raises(GameError, match="Unknown action"):
         m.act("a", type="dance")
 
 
 def test_captions_are_normalized_and_truncated(m: M) -> None:
-    m.act("a", type="write", top="  hello   there  ", bottom="x" * 100)
+    m.act("a", type="write", captions=["  hello   there  ", "x" * 100])
     assert m.game.fights[0].captions["a"] == ("hello there", "x" * 60)
 
 
 def test_player_view_tracks_submissions(m: M) -> None:
     assert m.game.player_view("a")["submitted"] is False
-    m.act("a", type="write", top="t", bottom="b")
+    m.act("a", type="write", captions=["t", "b"])
     assert m.game.player_view("a")["submitted"] is True
     assert m.game.display_view()["done"] == ["a"]
 
@@ -335,3 +343,60 @@ def test_full_game(m: M) -> None:
     assert m.game.display_view()["multiplier"] == 3
     assert m.game.display_view()["gameWinners"]
     assert m.scheduler.pending == 0
+
+
+def test_a_panel_meme_has_one_caption_per_box() -> None:
+    boxes = tuple(TextBox(x=0, y=i * 25, w=50, h=25, style="plain") for i in range(4))
+    template = Template(id="brain", name="Brain", image="/art/memes/brain.jpg", boxes=boxes)
+    h = M(["a", "b", "c"], bank=ContentBank("x", ("T",), (template,)))
+    h.scheduler.run_next()  # intro -> write
+    view = h.game.player_view("a")
+    assert [b["y"] for b in view["boxes"]] == [0, 25, 50, 75]
+    assert view["boxes"][0]["style"] == "plain"
+    # Two boxes more than usual: 20 s more for each.
+    assert view["deadline"] == int((h.scheduler.now() + 90 + 40) * 1000)
+    for p in h.game.players:
+        h.act(p, type="write", captions=[f"{p}{i}" for i in range(4)])
+    assert h.game.phase is Phase.VOTE
+    author = h.game.fights[0].order[0]
+    assert h.game.display_view()["memes"][0]["captions"] == [f"{author}{i}" for i in range(4)]
+
+
+def test_ordinary_templates_have_a_top_and_a_bottom_box(m: M) -> None:
+    assert m.game.display_view()["boxes"] == [b.dump() for b in CLASSIC_BOXES]
+
+
+@pytest.mark.parametrize("seed", range(6))
+def test_18_plus_alternates_whole_rounds(seed: int) -> None:
+    bank = ContentBank(
+        description="x",
+        topics=tuple(f"Clean {i}" for i in range(9)),
+        templates=tuple(
+            Template(id=f"{kind}{i}", name="n", image="i", x_rated=kind == "dirty")
+            for kind in ("clean", "dirty")
+            for i in range(9)
+        ),
+        spicy=tuple(f"Dirty {i}" for i in range(9)),
+    )
+
+    def rounds(spicy: bool) -> list[bool]:
+        h = M(["a", "b", "c"], bank=bank, spicy=spicy, seed=seed)
+        kinds = []
+        for _ in range(3):
+            assert h.game.template is not None
+            kinds.append(h.game.template.x_rated)
+            assert h.game.topic.startswith("Dirty") == h.game.template.x_rated
+            h.next_round()
+        return kinds
+
+    assert rounds(spicy=False) == [False] * 3
+    assert rounds(spicy=True) in ([True, False, True], [False, True, False])
+
+
+def test_real_text_boxes_lie_inside_their_picture() -> None:
+    for t in load_content().templates:
+        assert 1 <= len(t.boxes) <= 5, t.id
+        for b in t.boxes:
+            assert min(b.x, b.y) >= 0, t.id
+            assert min(b.w, b.h) > 5, t.id
+            assert max(b.x + b.w, b.y + b.h) <= 100, t.id

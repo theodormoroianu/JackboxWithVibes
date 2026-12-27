@@ -192,15 +192,17 @@ first answer listed is the right one; the game shuffles them.
 
 ### 🖼️ Make It a Meme: *caption the template, win the fight* (3–8 players)
 
-Three rounds of classic memes. Everyone gets the same topic and the same picture, writes a
-**top text** and a **bottom text**, and the memes go head to head.
+Three rounds of classic memes. Everyone gets the same topic and the same picture
+and fills in its text boxes: **A** and **B** (top and bottom) on most, up to four on panel memes
+like Expanding Brain or Gru's Plan. Then the memes go head to head.
 
 <details>
 <summary><b>Rules & scoring</b></summary>
 
 1. Each round draws a topic and a meme template, and splits the players into duels (with an
    odd number of players, one fight has three).
-2. Write your top and bottom text on your phone. The picture shows your caption as you type.
+2. The boxes are marked A, B, C… on the picture, with one input for each on your phone. The
+   picture shows your captions as you type. More than two boxes means 20 s more for each.
 3. Everyone who isn't in a duel votes on it. In a three-way fight the fighters vote too, but
    never for themselves.
 4. Points: your share of the votes × 1000, +100 for winning, +250 for a clean sweep. Round two
@@ -241,11 +243,11 @@ game's name.
 
 ## 🌶️ 18+ mode
 
-Every game except Know-It-All and Make It a Meme has an **18+** setting in the lobby (off by
+Every game except Know-It-All has an **18+** setting in the lobby (off by
 default). With it on, **half** the content is adults-only: every other Fakeout question, Hot
-Seat turn and Most Likely question, half of each Zinger round's prompts, half of the Impostor places shown, and half of the Sketchy prompts dealt.
-In the game files these entries are marked `"x-rated": true` (Hot Seat and Most Likely keep them in
-a `spicy` list).
+Seat turn, Most Likely question and Make It a Meme round (topic and picture), half of each Zinger round's prompts, half of the Impostor places shown, and half of the Sketchy prompts dealt.
+In the game files these entries are marked `"x-rated": true` (Hot Seat, Most Likely and
+the meme topics keep them in a `spicy` list).
 
 ## 🌍 A second language
 
@@ -383,8 +385,8 @@ What isn't obvious from the code. Written for whoever (or whatever) works on thi
 - **Know-It-All**: questions are never read aloud. +1000 / −500, so guessing loses points on
   average. The question closes when all but one player have answered. A skip isn't an answer:
   after one, everybody else gets to play.
-- **Make It a Meme**: only single pictures that work with a top and a bottom text. No
-  multi-panel, label-the-object or centre-text templates.
+- **Make It a Meme**: every text box must be filled in, and no template has more than four.
+  18+ pictures are innuendo only: no nudity or sexual imagery.
 - **Most Likely**: +100 per other player who agreed with you.
 - **18+** means sexual content. Crude toilet or alcohol humour is not flagged.
 
@@ -398,7 +400,10 @@ What isn't obvious from the code. Written for whoever (or whatever) works on thi
   A test checks that every line is translated and keeps its blanks and `{name}` tokens. Fill in
   names with `Game.fill()`, and show content with `<Translated text={…} />` in the frontend.
 - Adding a meme: put a JPEG in `art/memes/` and a matching entry in `meme.json`. A test checks
-  that the two agree.
+  that the two agree. Without `boxes` it gets a top and a bottom text. Otherwise list the boxes
+  in the order A, B, C…, each with `x`, `y`, `w`, `h` in percent of the picture and a `style`:
+  `outline` (white capitals, for pictures) or `plain` (black, for blank areas). Add
+  `"x-rated": true` for an 18+ one.
 - The meme pictures are widely shared templates, **not** openly licensed like the photos in
   `art/places/`.
 

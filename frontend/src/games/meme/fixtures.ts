@@ -1,4 +1,9 @@
-import type { MemeDisplayView, MemePlayerView } from "./types";
+import type { MemeDisplayView, MemePlayerView, TextBox } from "./types";
+
+export const CLASSIC: TextBox[] = [
+  { x: 2, y: 1, w: 96, h: 32, style: "outline", align: "top" },
+  { x: 2, y: 67, w: 96, h: 32, style: "outline", align: "bottom" },
+];
 
 export function mPlayerView(
   patch: Partial<MemePlayerView> = {},
@@ -11,6 +16,7 @@ export function mPlayerView(
     topic: "Monday mornings",
     templateName: "Drake Hotline Bling",
     templateImage: "/art/memes/drake.jpg",
+    boxes: CLASSIC,
     submitted: false,
     memes: [],
     isAuthor: false,
@@ -38,9 +44,10 @@ export function mDisplayView(
     topic: "Monday mornings",
     templateName: "Drake Hotline Bling",
     templateImage: "/art/memes/drake.jpg",
+    boxes: CLASSIC,
     memes: [
-      { id: "f0m0", top: "Me explaining my code", bottom: "To a rubber duck" },
-      { id: "f0m1", top: "My code", bottom: "After one comment" },
+      { id: "f0m0", captions: ["Me explaining my code", "To a rubber duck"] },
+      { id: "f0m1", captions: ["My code", "After one comment"] },
     ],
     voters: ["a", "b", "c", "d"],
     done: [],

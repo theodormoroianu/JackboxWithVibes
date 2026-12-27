@@ -42,109 +42,1275 @@
     "my browser tabs at 2 AM",
     "the group project teammate who disappears"
   ],
+  "spicy": [
+    "first dates",
+    "sending a risky text",
+    "my dating app profile",
+    "the walk of shame",
+    "size matters",
+    "friends with benefits",
+    "the morning after",
+    "thin walls and loud neighbors",
+    "trying a new position",
+    "dirty talk gone wrong",
+    "my browser history",
+    "accidentally sending it to the family group chat",
+    "buying condoms at the supermarket",
+    "lasting more than two minutes",
+    "faking it",
+    "texting your ex at 2 AM",
+    "unsolicited pictures",
+    "being single for too long",
+    "Netflix and chill",
+    "getting caught in the act",
+    "a surprisingly good one-night stand",
+    "finding the right spot",
+    "things you shouldn't say in bed",
+    "the bed that squeaks"
+  ],
   "templates": [
-    {"id": "woman-yelling-at-cat", "name": "Woman Yelling At Cat", "image": "/art/memes/woman-yelling-at-cat.jpg"},
-    {"id": "surprised-pikachu", "name": "Surprised Pikachu", "image": "/art/memes/surprised-pikachu.jpg"},
-    {"id": "is-this-a-pigeon", "name": "Is This A Pigeon", "image": "/art/memes/is-this-a-pigeon.jpg"},
-    {"id": "this-is-fine", "name": "This Is Fine", "image": "/art/memes/this-is-fine.jpg"},
-    {"id": "disaster-girl", "name": "Disaster Girl", "image": "/art/memes/disaster-girl.jpg"},
-    {"id": "one-does-not-simply", "name": "One Does Not Simply", "image": "/art/memes/one-does-not-simply.jpg"},
-    {"id": "bad-luck-brian", "name": "Bad Luck Brian", "image": "/art/memes/bad-luck-brian.jpg"},
-    {"id": "futurama-fry", "name": "Futurama Fry", "image": "/art/memes/futurama-fry.jpg"},
-    {"id": "grandma-finds-the-internet", "name": "Grandma Finds The Internet", "image": "/art/memes/grandma-finds-the-internet.jpg"},
-    {"id": "mocking-spongebob", "name": "Mocking Spongebob", "image": "/art/memes/mocking-spongebob.jpg"},
-    {"id": "dicaprio-cheers", "name": "Leonardo Dicaprio Cheers", "image": "/art/memes/dicaprio-cheers.jpg"},
-    {"id": "hide-the-pain-harold", "name": "Hide the Pain Harold", "image": "/art/memes/hide-the-pain-harold.jpg"},
-    {"id": "waiting-skeleton", "name": "Waiting Skeleton", "image": "/art/memes/waiting-skeleton.jpg"},
-    {"id": "x-x-everywhere", "name": "X, X Everywhere", "image": "/art/memes/x-x-everywhere.jpg"},
-    {"id": "roll-safe", "name": "Roll Safe", "image": "/art/memes/roll-safe.jpg"},
-    {"id": "monkey-puppet", "name": "Monkey Puppet", "image": "/art/memes/monkey-puppet.jpg"},
-    {"id": "trophy", "name": "This Is Where I'd Put My Trophy", "image": "/art/memes/trophy.jpg"},
-    {"id": "oprah-you-get-a", "name": "Oprah You Get A", "image": "/art/memes/oprah-you-get-a.jpg"},
-    {"id": "evil-kermit", "name": "Evil Kermit", "image": "/art/memes/evil-kermit.jpg"},
-    {"id": "imagination-spongebob", "name": "Imagination Spongebob", "image": "/art/memes/imagination-spongebob.jpg"},
-    {"id": "star-wars-yoda", "name": "Star Wars Yoda", "image": "/art/memes/star-wars-yoda.jpg"},
-    {"id": "but-thats-none-of-my-business", "name": "But That's None Of My Business", "image": "/art/memes/but-thats-none-of-my-business.jpg"},
-    {"id": "yo-dawg", "name": "Yo Dawg Heard You", "image": "/art/memes/yo-dawg.jpg"},
-    {"id": "squidward-window", "name": "Squidward Window", "image": "/art/memes/squidward-window.jpg"},
-    {"id": "scientist-myself", "name": "You Know I'm Something Of A Scientist Myself", "image": "/art/memes/scientist-myself.jpg"},
-    {"id": "charlie-conspiracy", "name": "Charlie Conspiracy", "image": "/art/memes/charlie-conspiracy.jpg"},
-    {"id": "best-i-can-do", "name": "Best I Can Do", "image": "/art/memes/best-i-can-do.jpg"},
-    {"id": "philosoraptor", "name": "Philosoraptor", "image": "/art/memes/philosoraptor.jpg"},
-    {"id": "good-guy-greg", "name": "Good Guy Greg", "image": "/art/memes/good-guy-greg.jpg"},
-    {"id": "scumbag-steve", "name": "Scumbag Steve", "image": "/art/memes/scumbag-steve.jpg"},
-    {"id": "advice-dog", "name": "Advice Dog", "image": "/art/memes/advice-dog.jpg"},
-    {"id": "y-u-no", "name": "Y U No", "image": "/art/memes/y-u-no.jpg"},
-    {"id": "most-interesting-man", "name": "The Most Interesting Man In The World", "image": "/art/memes/most-interesting-man.jpg"},
-    {"id": "first-world-problems", "name": "First World Problems", "image": "/art/memes/first-world-problems.jpg"},
-    {"id": "success-kid", "name": "Success Kid", "image": "/art/memes/success-kid.jpg"},
-    {"id": "brace-yourselves", "name": "Brace Yourselves", "image": "/art/memes/brace-yourselves.jpg"},
-    {"id": "dwight-facts", "name": "Dwight Schrute Facts", "image": "/art/memes/dwight-facts.jpg"},
-    {"id": "too-damn-high", "name": "Too Damn High", "image": "/art/memes/too-damn-high.jpg"},
-    {"id": "condescending-wonka", "name": "Condescending Wonka", "image": "/art/memes/condescending-wonka.jpg"},
-    {"id": "thinking-about-other-women", "name": "I Bet He's Thinking About Other Women", "image": "/art/memes/thinking-about-other-women.jpg"},
-    {"id": "yall-got-any-more", "name": "Y'all Got Any More Of That", "image": "/art/memes/yall-got-any-more.jpg"},
-    {"id": "ancient-aliens", "name": "Ancient Aliens", "image": "/art/memes/ancient-aliens.jpg"},
-    {"id": "getting-paid", "name": "You Guys Are Getting Paid", "image": "/art/memes/getting-paid.jpg"},
-    {"id": "always-has-been", "name": "Always Has Been", "image": "/art/memes/always-has-been.jpg"},
-    {"id": "laughing-leo", "name": "Laughing Leo", "image": "/art/memes/laughing-leo.jpg"},
-    {"id": "doge", "name": "Doge", "image": "/art/memes/doge.jpg"},
-    {"id": "megamind-peeking", "name": "Megamind Peeking", "image": "/art/memes/megamind-peeking.jpg"},
-    {"id": "absolute-cinema", "name": "Absolute Cinema", "image": "/art/memes/absolute-cinema.jpg"},
-    {"id": "grumpy-cat", "name": "Grumpy Cat", "image": "/art/memes/grumpy-cat.jpg"},
-    {"id": "captain-now", "name": "I'm The Captain Now", "image": "/art/memes/captain-now.jpg"},
-    {"id": "our-bugs-bunny", "name": "Bugs Bunny Our", "image": "/art/memes/our-bugs-bunny.jpg"},
-    {"id": "i-should-buy-a-boat", "name": "I Should Buy A Boat", "image": "/art/memes/i-should-buy-a-boat.jpg"},
-    {"id": "second-breakfast", "name": "Second Breakfast", "image": "/art/memes/second-breakfast.jpg"},
-    {"id": "dinkleberg", "name": "Dinkleberg", "image": "/art/memes/dinkleberg.jpg"},
-    {"id": "afraid-to-ask-andy", "name": "Afraid To Ask Andy", "image": "/art/memes/afraid-to-ask-andy.jpg"},
-    {"id": "how-do-you-do-fellow-kids", "name": "How Do You Do, Fellow Kids", "image": "/art/memes/how-do-you-do-fellow-kids.jpg"},
-    {"id": "that-would-be-great", "name": "That Would Be Great", "image": "/art/memes/that-would-be-great.jpg"},
-    {"id": "rubbing-hands-behind-a-tree", "name": "Rubbing Hands Behind A Tree", "image": "/art/memes/rubbing-hands-behind-a-tree.jpg"},
-    {"id": "obama-giving-obama-a-medal", "name": "Obama Giving Obama A Medal", "image": "/art/memes/obama-giving-obama-a-medal.jpg"},
-    {"id": "here-it-comes", "name": "Here It Comes", "image": "/art/memes/here-it-comes.jpg"},
-    {"id": "ben-affleck-smoking", "name": "Ben Affleck Smoking", "image": "/art/memes/ben-affleck-smoking.jpg"},
-    {"id": "gentleman-frog", "name": "Gentleman Frog", "image": "/art/memes/gentleman-frog.jpg"},
-    {"id": "get-in-loser", "name": "Get In Loser", "image": "/art/memes/get-in-loser.jpg"},
-    {"id": "so-hot-right-now", "name": "So Hot Right Now", "image": "/art/memes/so-hot-right-now.jpg"},
-    {"id": "satisfied-seal", "name": "Satisfied Seal", "image": "/art/memes/satisfied-seal.jpg"},
-    {"id": "please-sir-may-i-have-some-more", "name": "Please Sir, May I Have Some More", "image": "/art/memes/please-sir-may-i-have-some-more.jpg"},
-    {"id": "kermit-at-the-window", "name": "Kermit At The Window", "image": "/art/memes/kermit-at-the-window.jpg"},
-    {"id": "surprised-koala", "name": "Surprised Koala", "image": "/art/memes/surprised-koala.jpg"},
-    {"id": "uncle-sam", "name": "Uncle Sam", "image": "/art/memes/uncle-sam.jpg"},
-    {"id": "tony-soprano-pointing", "name": "Tony Soprano Pointing", "image": "/art/memes/tony-soprano-pointing.jpg"},
-    {"id": "x-all-the-y", "name": "X All The Y", "image": "/art/memes/x-all-the-y.jpg"},
-    {"id": "dr-evil-laser", "name": "Dr Evil Laser", "image": "/art/memes/dr-evil-laser.jpg"},
-    {"id": "pepperidge-farm-remembers", "name": "Pepperidge Farm Remembers", "image": "/art/memes/pepperidge-farm-remembers.jpg"},
-    {"id": "disappointed-cricket-fan", "name": "Disappointed Cricket Fan", "image": "/art/memes/disappointed-cricket-fan.jpg"},
-    {"id": "smiling-cat", "name": "Smiling Cat", "image": "/art/memes/smiling-cat.jpg"},
-    {"id": "sweating-bullets", "name": "Sweating Bullets", "image": "/art/memes/sweating-bullets.jpg"},
-    {"id": "shut-up-and-take-my-money", "name": "Shut Up And Take My Money", "image": "/art/memes/shut-up-and-take-my-money.jpg"},
-    {"id": "buddy-the-elf", "name": "Buddy The Elf", "image": "/art/memes/buddy-the-elf.jpg"},
-    {"id": "i-see-dead-people", "name": "I See Dead People", "image": "/art/memes/i-see-dead-people.jpg"},
-    {"id": "elmo-fire", "name": "Elmo Fire", "image": "/art/memes/elmo-fire.jpg"},
-    {"id": "unsettled-tom", "name": "Unsettled Tom", "image": "/art/memes/unsettled-tom.jpg"},
-    {"id": "goodfellas-laughing", "name": "Goodfellas Laughing", "image": "/art/memes/goodfellas-laughing.jpg"},
-    {"id": "laughing-men-in-suits", "name": "Laughing Men In Suits", "image": "/art/memes/laughing-men-in-suits.jpg"},
-    {"id": "shocked-hands-on-head", "name": "Shocked Hands On Head", "image": "/art/memes/shocked-hands-on-head.jpg"},
-    {"id": "these-arent-the-droids", "name": "These Aren't The Droids", "image": "/art/memes/these-arent-the-droids.jpg"},
-    {"id": "and-just-like-that", "name": "And Just Like That", "image": "/art/memes/and-just-like-that.jpg"},
-    {"id": "and-its-gone", "name": "And It's Gone", "image": "/art/memes/and-its-gone.jpg"},
-    {"id": "bender-in-a-fur-coat", "name": "Bender In A Fur Coat", "image": "/art/memes/bender-in-a-fur-coat.jpg"},
-    {"id": "buddy-christ", "name": "Buddy Christ", "image": "/art/memes/buddy-christ.jpg"},
-    {"id": "squidward-pointing", "name": "Squidward Pointing", "image": "/art/memes/squidward-pointing.jpg"},
-    {"id": "gru-with-a-gun", "name": "Gru With A Gun", "image": "/art/memes/gru-with-a-gun.jpg"},
-    {"id": "matrix-morpheus", "name": "Matrix Morpheus", "image": "/art/memes/matrix-morpheus.jpg"},
-    {"id": "giga-chad", "name": "Giga Chad", "image": "/art/memes/giga-chad.jpg"},
-    {"id": "the-grinch", "name": "The Grinch", "image": "/art/memes/the-grinch.jpg"},
-    {"id": "me-and-the-boys", "name": "Me And The Boys", "image": "/art/memes/me-and-the-boys.jpg"},
-    {"id": "dont-you-squidward", "name": "Don't You, Squidward", "image": "/art/memes/dont-you-squidward.jpg"},
-    {"id": "talking-to-a-wall", "name": "Talking To A Wall", "image": "/art/memes/talking-to-a-wall.jpg"},
-    {"id": "homer-sleeping", "name": "Homer Sleeping", "image": "/art/memes/homer-sleeping.jpg"},
-    {"id": "welcome-to-the-internet", "name": "Welcome To The Internet", "image": "/art/memes/welcome-to-the-internet.jpg"},
-    {"id": "maury-lie-detector", "name": "Maury Lie Detector", "image": "/art/memes/maury-lie-detector.jpg"},
-    {"id": "say-that-again", "name": "Say That Again", "image": "/art/memes/say-that-again.jpg"},
-    {"id": "chill-guy", "name": "Chill Guy", "image": "/art/memes/chill-guy.jpg"},
-    {"id": "wont-somebody-think-of-the-children", "name": "Won't Somebody Think Of The Children", "image": "/art/memes/wont-somebody-think-of-the-children.jpg"}
+    {
+      "id": "woman-yelling-at-cat",
+      "name": "Woman Yelling At Cat",
+      "image": "/art/memes/woman-yelling-at-cat.jpg",
+      "boxes": [
+        {"x": 1, "y": 1, "w": 48, "h": 20, "style": "plain"},
+        {"x": 51, "y": 1, "w": 48, "h": 20, "style": "plain"}
+      ]
+    },
+    {
+      "id": "surprised-pikachu",
+      "name": "Surprised Pikachu",
+      "image": "/art/memes/surprised-pikachu.jpg",
+      "boxes": [
+        {"x": 1, "y": 1, "w": 98, "h": 12, "style": "plain"},
+        {"x": 1, "y": 14, "w": 98, "h": 12, "style": "plain"},
+        {"x": 1, "y": 27, "w": 98, "h": 12, "style": "plain"}
+      ]
+    },
+    {
+      "id": "is-this-a-pigeon",
+      "name": "Is This A Pigeon",
+      "image": "/art/memes/is-this-a-pigeon.jpg",
+      "boxes": [
+        {"x": 1, "y": 2, "w": 50, "h": 20, "style": "outline"},
+        {"x": 56, "y": 34, "w": 43, "h": 16, "style": "outline"},
+        {"x": 1, "y": 82, "w": 98, "h": 17, "style": "outline"}
+      ]
+    },
+    {
+      "id": "this-is-fine",
+      "name": "This Is Fine",
+      "image": "/art/memes/this-is-fine.jpg"
+    },
+    {
+      "id": "disaster-girl",
+      "name": "Disaster Girl",
+      "image": "/art/memes/disaster-girl.jpg"
+    },
+    {
+      "id": "one-does-not-simply",
+      "name": "One Does Not Simply",
+      "image": "/art/memes/one-does-not-simply.jpg"
+    },
+    {
+      "id": "bad-luck-brian",
+      "name": "Bad Luck Brian",
+      "image": "/art/memes/bad-luck-brian.jpg"
+    },
+    {
+      "id": "futurama-fry",
+      "name": "Futurama Fry",
+      "image": "/art/memes/futurama-fry.jpg"
+    },
+    {
+      "id": "grandma-finds-the-internet",
+      "name": "Grandma Finds The Internet",
+      "image": "/art/memes/grandma-finds-the-internet.jpg"
+    },
+    {
+      "id": "mocking-spongebob",
+      "name": "Mocking Spongebob",
+      "image": "/art/memes/mocking-spongebob.jpg"
+    },
+    {
+      "id": "dicaprio-cheers",
+      "name": "Leonardo Dicaprio Cheers",
+      "image": "/art/memes/dicaprio-cheers.jpg"
+    },
+    {
+      "id": "hide-the-pain-harold",
+      "name": "Hide the Pain Harold",
+      "image": "/art/memes/hide-the-pain-harold.jpg",
+      "boxes": [
+        {"x": 1, "y": 35, "w": 98, "h": 14, "style": "outline"},
+        {"x": 1, "y": 84, "w": 98, "h": 15, "style": "outline"}
+      ]
+    },
+    {
+      "id": "waiting-skeleton",
+      "name": "Waiting Skeleton",
+      "image": "/art/memes/waiting-skeleton.jpg"
+    },
+    {
+      "id": "x-x-everywhere",
+      "name": "X, X Everywhere",
+      "image": "/art/memes/x-x-everywhere.jpg"
+    },
+    {
+      "id": "roll-safe",
+      "name": "Roll Safe",
+      "image": "/art/memes/roll-safe.jpg"
+    },
+    {
+      "id": "monkey-puppet",
+      "name": "Monkey Puppet",
+      "image": "/art/memes/monkey-puppet.jpg",
+      "boxes": [
+        {"x": 1, "y": 1, "w": 98, "h": 17, "style": "plain"},
+        {"x": 1, "y": 19, "w": 98, "h": 16, "style": "plain"}
+      ]
+    },
+    {
+      "id": "trophy",
+      "name": "This Is Where I'd Put My Trophy",
+      "image": "/art/memes/trophy.jpg",
+      "boxes": [
+        {"x": 1, "y": 37, "w": 98, "h": 12, "style": "outline"},
+        {"x": 1, "y": 86, "w": 98, "h": 13, "style": "outline"}
+      ]
+    },
+    {
+      "id": "oprah-you-get-a",
+      "name": "Oprah You Get A",
+      "image": "/art/memes/oprah-you-get-a.jpg"
+    },
+    {
+      "id": "evil-kermit",
+      "name": "Evil Kermit",
+      "image": "/art/memes/evil-kermit.jpg",
+      "boxes": [
+        {"x": 1, "y": 1, "w": 50, "h": 20, "style": "outline"},
+        {"x": 36, "y": 74, "w": 63, "h": 24, "style": "outline"}
+      ]
+    },
+    {
+      "id": "imagination-spongebob",
+      "name": "Imagination Spongebob",
+      "image": "/art/memes/imagination-spongebob.jpg"
+    },
+    {
+      "id": "star-wars-yoda",
+      "name": "Star Wars Yoda",
+      "image": "/art/memes/star-wars-yoda.jpg"
+    },
+    {
+      "id": "but-thats-none-of-my-business",
+      "name": "But That's None Of My Business",
+      "image": "/art/memes/but-thats-none-of-my-business.jpg"
+    },
+    {
+      "id": "yo-dawg",
+      "name": "Yo Dawg Heard You",
+      "image": "/art/memes/yo-dawg.jpg"
+    },
+    {
+      "id": "squidward-window",
+      "name": "Squidward Window",
+      "image": "/art/memes/squidward-window.jpg",
+      "boxes": [
+        {"x": 1, "y": 16, "w": 36, "h": 22, "style": "outline"},
+        {"x": 40, "y": 64, "w": 58, "h": 20, "style": "outline"}
+      ]
+    },
+    {
+      "id": "scientist-myself",
+      "name": "You Know I'm Something Of A Scientist Myself",
+      "image": "/art/memes/scientist-myself.jpg"
+    },
+    {
+      "id": "charlie-conspiracy",
+      "name": "Charlie Conspiracy",
+      "image": "/art/memes/charlie-conspiracy.jpg"
+    },
+    {
+      "id": "best-i-can-do",
+      "name": "Best I Can Do",
+      "image": "/art/memes/best-i-can-do.jpg"
+    },
+    {
+      "id": "philosoraptor",
+      "name": "Philosoraptor",
+      "image": "/art/memes/philosoraptor.jpg"
+    },
+    {
+      "id": "good-guy-greg",
+      "name": "Good Guy Greg",
+      "image": "/art/memes/good-guy-greg.jpg"
+    },
+    {
+      "id": "scumbag-steve",
+      "name": "Scumbag Steve",
+      "image": "/art/memes/scumbag-steve.jpg"
+    },
+    {
+      "id": "advice-dog",
+      "name": "Advice Dog",
+      "image": "/art/memes/advice-dog.jpg"
+    },
+    {
+      "id": "y-u-no",
+      "name": "Y U No",
+      "image": "/art/memes/y-u-no.jpg"
+    },
+    {
+      "id": "most-interesting-man",
+      "name": "The Most Interesting Man In The World",
+      "image": "/art/memes/most-interesting-man.jpg"
+    },
+    {
+      "id": "first-world-problems",
+      "name": "First World Problems",
+      "image": "/art/memes/first-world-problems.jpg"
+    },
+    {
+      "id": "success-kid",
+      "name": "Success Kid",
+      "image": "/art/memes/success-kid.jpg"
+    },
+    {
+      "id": "brace-yourselves",
+      "name": "Brace Yourselves",
+      "image": "/art/memes/brace-yourselves.jpg"
+    },
+    {
+      "id": "dwight-facts",
+      "name": "Dwight Schrute Facts",
+      "image": "/art/memes/dwight-facts.jpg"
+    },
+    {
+      "id": "too-damn-high",
+      "name": "Too Damn High",
+      "image": "/art/memes/too-damn-high.jpg"
+    },
+    {
+      "id": "condescending-wonka",
+      "name": "Condescending Wonka",
+      "image": "/art/memes/condescending-wonka.jpg"
+    },
+    {
+      "id": "thinking-about-other-women",
+      "name": "I Bet He's Thinking About Other Women",
+      "image": "/art/memes/thinking-about-other-women.jpg",
+      "boxes": [
+        {"x": 1, "y": 46, "w": 48, "h": 22, "style": "outline"},
+        {"x": 46, "y": 70, "w": 53, "h": 28, "style": "outline"}
+      ]
+    },
+    {
+      "id": "yall-got-any-more",
+      "name": "Y'all Got Any More Of That",
+      "image": "/art/memes/yall-got-any-more.jpg"
+    },
+    {
+      "id": "ancient-aliens",
+      "name": "Ancient Aliens",
+      "image": "/art/memes/ancient-aliens.jpg"
+    },
+    {
+      "id": "getting-paid",
+      "name": "You Guys Are Getting Paid",
+      "image": "/art/memes/getting-paid.jpg"
+    },
+    {
+      "id": "always-has-been",
+      "name": "Always Has Been",
+      "image": "/art/memes/always-has-been.jpg",
+      "boxes": [
+        {"x": 34, "y": 30, "w": 36, "h": 14, "style": "outline"},
+        {"x": 64, "y": 0.5, "w": 35, "h": 11, "style": "outline"}
+      ]
+    },
+    {
+      "id": "laughing-leo",
+      "name": "Laughing Leo",
+      "image": "/art/memes/laughing-leo.jpg"
+    },
+    {
+      "id": "doge",
+      "name": "Doge",
+      "image": "/art/memes/doge.jpg"
+    },
+    {
+      "id": "megamind-peeking",
+      "name": "Megamind Peeking",
+      "image": "/art/memes/megamind-peeking.jpg"
+    },
+    {
+      "id": "absolute-cinema",
+      "name": "Absolute Cinema",
+      "image": "/art/memes/absolute-cinema.jpg"
+    },
+    {
+      "id": "grumpy-cat",
+      "name": "Grumpy Cat",
+      "image": "/art/memes/grumpy-cat.jpg"
+    },
+    {
+      "id": "captain-now",
+      "name": "I'm The Captain Now",
+      "image": "/art/memes/captain-now.jpg"
+    },
+    {
+      "id": "our-bugs-bunny",
+      "name": "Bugs Bunny Our",
+      "image": "/art/memes/our-bugs-bunny.jpg"
+    },
+    {
+      "id": "i-should-buy-a-boat",
+      "name": "I Should Buy A Boat",
+      "image": "/art/memes/i-should-buy-a-boat.jpg"
+    },
+    {
+      "id": "second-breakfast",
+      "name": "Second Breakfast",
+      "image": "/art/memes/second-breakfast.jpg"
+    },
+    {
+      "id": "dinkleberg",
+      "name": "Dinkleberg",
+      "image": "/art/memes/dinkleberg.jpg"
+    },
+    {
+      "id": "afraid-to-ask-andy",
+      "name": "Afraid To Ask Andy",
+      "image": "/art/memes/afraid-to-ask-andy.jpg"
+    },
+    {
+      "id": "how-do-you-do-fellow-kids",
+      "name": "How Do You Do, Fellow Kids",
+      "image": "/art/memes/how-do-you-do-fellow-kids.jpg"
+    },
+    {
+      "id": "that-would-be-great",
+      "name": "That Would Be Great",
+      "image": "/art/memes/that-would-be-great.jpg"
+    },
+    {
+      "id": "rubbing-hands-behind-a-tree",
+      "name": "Rubbing Hands Behind A Tree",
+      "image": "/art/memes/rubbing-hands-behind-a-tree.jpg"
+    },
+    {
+      "id": "obama-giving-obama-a-medal",
+      "name": "Obama Giving Obama A Medal",
+      "image": "/art/memes/obama-giving-obama-a-medal.jpg",
+      "boxes": [
+        {"x": 14, "y": 66, "w": 36, "h": 30, "style": "outline"},
+        {"x": 52, "y": 52, "w": 40, "h": 30, "style": "outline"}
+      ]
+    },
+    {
+      "id": "here-it-comes",
+      "name": "Here It Comes",
+      "image": "/art/memes/here-it-comes.jpg",
+      "boxes": [
+        {"x": 1, "y": 8, "w": 48, "h": 34, "style": "outline"},
+        {"x": 1, "y": 76, "w": 98, "h": 22, "style": "outline"}
+      ]
+    },
+    {
+      "id": "ben-affleck-smoking",
+      "name": "Ben Affleck Smoking",
+      "image": "/art/memes/ben-affleck-smoking.jpg"
+    },
+    {
+      "id": "gentleman-frog",
+      "name": "Gentleman Frog",
+      "image": "/art/memes/gentleman-frog.jpg"
+    },
+    {
+      "id": "get-in-loser",
+      "name": "Get In Loser",
+      "image": "/art/memes/get-in-loser.jpg"
+    },
+    {
+      "id": "so-hot-right-now",
+      "name": "So Hot Right Now",
+      "image": "/art/memes/so-hot-right-now.jpg"
+    },
+    {
+      "id": "satisfied-seal",
+      "name": "Satisfied Seal",
+      "image": "/art/memes/satisfied-seal.jpg"
+    },
+    {
+      "id": "please-sir-may-i-have-some-more",
+      "name": "Please Sir, May I Have Some More",
+      "image": "/art/memes/please-sir-may-i-have-some-more.jpg"
+    },
+    {
+      "id": "kermit-at-the-window",
+      "name": "Kermit At The Window",
+      "image": "/art/memes/kermit-at-the-window.jpg"
+    },
+    {
+      "id": "surprised-koala",
+      "name": "Surprised Koala",
+      "image": "/art/memes/surprised-koala.jpg"
+    },
+    {
+      "id": "uncle-sam",
+      "name": "Uncle Sam",
+      "image": "/art/memes/uncle-sam.jpg"
+    },
+    {
+      "id": "tony-soprano-pointing",
+      "name": "Tony Soprano Pointing",
+      "image": "/art/memes/tony-soprano-pointing.jpg"
+    },
+    {
+      "id": "x-all-the-y",
+      "name": "X All The Y",
+      "image": "/art/memes/x-all-the-y.jpg"
+    },
+    {
+      "id": "dr-evil-laser",
+      "name": "Dr Evil Laser",
+      "image": "/art/memes/dr-evil-laser.jpg"
+    },
+    {
+      "id": "pepperidge-farm-remembers",
+      "name": "Pepperidge Farm Remembers",
+      "image": "/art/memes/pepperidge-farm-remembers.jpg"
+    },
+    {
+      "id": "disappointed-cricket-fan",
+      "name": "Disappointed Cricket Fan",
+      "image": "/art/memes/disappointed-cricket-fan.jpg"
+    },
+    {
+      "id": "smiling-cat",
+      "name": "Smiling Cat",
+      "image": "/art/memes/smiling-cat.jpg"
+    },
+    {
+      "id": "sweating-bullets",
+      "name": "Sweating Bullets",
+      "image": "/art/memes/sweating-bullets.jpg"
+    },
+    {
+      "id": "shut-up-and-take-my-money",
+      "name": "Shut Up And Take My Money",
+      "image": "/art/memes/shut-up-and-take-my-money.jpg"
+    },
+    {
+      "id": "buddy-the-elf",
+      "name": "Buddy The Elf",
+      "image": "/art/memes/buddy-the-elf.jpg"
+    },
+    {
+      "id": "i-see-dead-people",
+      "name": "I See Dead People",
+      "image": "/art/memes/i-see-dead-people.jpg"
+    },
+    {
+      "id": "elmo-fire",
+      "name": "Elmo Fire",
+      "image": "/art/memes/elmo-fire.jpg"
+    },
+    {
+      "id": "unsettled-tom",
+      "name": "Unsettled Tom",
+      "image": "/art/memes/unsettled-tom.jpg"
+    },
+    {
+      "id": "goodfellas-laughing",
+      "name": "Goodfellas Laughing",
+      "image": "/art/memes/goodfellas-laughing.jpg"
+    },
+    {
+      "id": "laughing-men-in-suits",
+      "name": "Laughing Men In Suits",
+      "image": "/art/memes/laughing-men-in-suits.jpg"
+    },
+    {
+      "id": "shocked-hands-on-head",
+      "name": "Shocked Hands On Head",
+      "image": "/art/memes/shocked-hands-on-head.jpg"
+    },
+    {
+      "id": "these-arent-the-droids",
+      "name": "These Aren't The Droids",
+      "image": "/art/memes/these-arent-the-droids.jpg"
+    },
+    {
+      "id": "and-just-like-that",
+      "name": "And Just Like That",
+      "image": "/art/memes/and-just-like-that.jpg"
+    },
+    {
+      "id": "and-its-gone",
+      "name": "And It's Gone",
+      "image": "/art/memes/and-its-gone.jpg"
+    },
+    {
+      "id": "bender-in-a-fur-coat",
+      "name": "Bender In A Fur Coat",
+      "image": "/art/memes/bender-in-a-fur-coat.jpg"
+    },
+    {
+      "id": "buddy-christ",
+      "name": "Buddy Christ",
+      "image": "/art/memes/buddy-christ.jpg"
+    },
+    {
+      "id": "squidward-pointing",
+      "name": "Squidward Pointing",
+      "image": "/art/memes/squidward-pointing.jpg"
+    },
+    {
+      "id": "gru-with-a-gun",
+      "name": "Gru With A Gun",
+      "image": "/art/memes/gru-with-a-gun.jpg"
+    },
+    {
+      "id": "matrix-morpheus",
+      "name": "Matrix Morpheus",
+      "image": "/art/memes/matrix-morpheus.jpg"
+    },
+    {
+      "id": "giga-chad",
+      "name": "Giga Chad",
+      "image": "/art/memes/giga-chad.jpg"
+    },
+    {
+      "id": "the-grinch",
+      "name": "The Grinch",
+      "image": "/art/memes/the-grinch.jpg"
+    },
+    {
+      "id": "me-and-the-boys",
+      "name": "Me And The Boys",
+      "image": "/art/memes/me-and-the-boys.jpg",
+      "boxes": [
+        {"x": 1, "y": 1, "w": 98, "h": 22, "style": "plain"}
+      ]
+    },
+    {
+      "id": "dont-you-squidward",
+      "name": "Don't You, Squidward",
+      "image": "/art/memes/dont-you-squidward.jpg"
+    },
+    {
+      "id": "talking-to-a-wall",
+      "name": "Talking To A Wall",
+      "image": "/art/memes/talking-to-a-wall.jpg",
+      "boxes": [
+        {"x": 2, "y": 10, "w": 48, "h": 32, "style": "outline"},
+        {"x": 52, "y": 62, "w": 46, "h": 30, "style": "outline"}
+      ]
+    },
+    {
+      "id": "homer-sleeping",
+      "name": "Homer Sleeping",
+      "image": "/art/memes/homer-sleeping.jpg"
+    },
+    {
+      "id": "welcome-to-the-internet",
+      "name": "Welcome To The Internet",
+      "image": "/art/memes/welcome-to-the-internet.jpg"
+    },
+    {
+      "id": "maury-lie-detector",
+      "name": "Maury Lie Detector",
+      "image": "/art/memes/maury-lie-detector.jpg"
+    },
+    {
+      "id": "say-that-again",
+      "name": "Say That Again",
+      "image": "/art/memes/say-that-again.jpg"
+    },
+    {
+      "id": "chill-guy",
+      "name": "Chill Guy",
+      "image": "/art/memes/chill-guy.jpg"
+    },
+    {
+      "id": "wont-somebody-think-of-the-children",
+      "name": "Won't Somebody Think Of The Children",
+      "image": "/art/memes/wont-somebody-think-of-the-children.jpg"
+    },
+    {
+      "id": "drake",
+      "name": "Drake Hotline Bling",
+      "image": "/art/memes/drake.jpg",
+      "boxes": [
+        {"x": 51, "y": 2, "w": 47, "h": 46, "style": "plain"},
+        {"x": 51, "y": 52, "w": 47, "h": 46, "style": "plain"}
+      ]
+    },
+    {
+      "id": "two-buttons",
+      "name": "Two Buttons",
+      "image": "/art/memes/two-buttons.jpg",
+      "boxes": [
+        {"x": 8, "y": 10, "w": 30, "h": 10, "style": "plain"},
+        {"x": 44, "y": 5, "w": 27, "h": 10, "style": "plain"},
+        {"x": 1, "y": 81, "w": 98, "h": 14, "style": "outline"}
+      ]
+    },
+    {
+      "id": "distracted-boyfriend",
+      "name": "Distracted Boyfriend",
+      "image": "/art/memes/distracted-boyfriend.jpg",
+      "boxes": [
+        {"x": 8, "y": 62, "w": 38, "h": 22, "style": "outline"},
+        {"x": 47, "y": 41, "w": 28, "h": 20, "style": "outline"},
+        {"x": 75, "y": 50, "w": 24, "h": 26, "style": "outline"}
+      ]
+    },
+    {
+      "id": "bernie-once-again",
+      "name": "I Am Once Again Asking",
+      "image": "/art/memes/bernie-once-again.jpg",
+      "boxes": [
+        {"x": 1, "y": 5, "w": 42, "h": 30, "style": "outline"},
+        {"x": 2, "y": 86, "w": 96, "h": 12, "style": "outline"}
+      ]
+    },
+    {
+      "id": "uno-draw-25",
+      "name": "UNO Draw 25",
+      "image": "/art/memes/uno-draw-25.jpg",
+      "boxes": [
+        {"x": 14, "y": 29, "w": 33, "h": 23, "style": "plain"},
+        {"x": 53, "y": 1, "w": 46, "h": 14, "style": "outline"}
+      ]
+    },
+    {
+      "id": "anakin-padme",
+      "name": "Anakin And Padme",
+      "image": "/art/memes/anakin-padme.jpg",
+      "boxes": [
+        {"x": 1, "y": 36, "w": 48, "h": 13, "style": "outline"},
+        {"x": 51, "y": 36, "w": 48, "h": 13, "style": "outline"},
+        {"x": 51, "y": 86, "w": 48, "h": 13, "style": "outline"}
+      ]
+    },
+    {
+      "id": "gru-plan",
+      "name": "Gru's Plan",
+      "image": "/art/memes/gru-plan.jpg",
+      "boxes": [
+        {"x": 29, "y": 11, "w": 18, "h": 37, "style": "plain"},
+        {"x": 79, "y": 13, "w": 18, "h": 35, "style": "plain"},
+        {"x": 29.5, "y": 62, "w": 18, "h": 36, "style": "plain"},
+        {"x": 79.5, "y": 62, "w": 18, "h": 36, "style": "plain"}
+      ]
+    },
+    {
+      "id": "left-exit-12",
+      "name": "Left Exit 12 Off Ramp",
+      "image": "/art/memes/left-exit-12.jpg",
+      "boxes": [
+        {"x": 22.5, "y": 11, "w": 17, "h": 23, "style": "outline"},
+        {"x": 53, "y": 11, "w": 19, "h": 23, "style": "outline"},
+        {"x": 25, "y": 72, "w": 56, "h": 16, "style": "outline"}
+      ]
+    },
+    {
+      "id": "epic-handshake",
+      "name": "Epic Handshake",
+      "image": "/art/memes/epic-handshake.jpg",
+      "boxes": [
+        {"x": 18, "y": 4, "w": 62, "h": 20, "style": "outline"},
+        {"x": 2, "y": 55, "w": 40, "h": 25, "style": "outline"},
+        {"x": 52, "y": 50, "w": 40, "h": 24, "style": "outline"}
+      ]
+    },
+    {
+      "id": "running-away-balloon",
+      "name": "Running Away Balloon",
+      "image": "/art/memes/running-away-balloon.jpg",
+      "boxes": [
+        {"x": 2, "y": 31, "w": 48, "h": 14, "style": "outline"},
+        {"x": 64, "y": 8, "w": 35, "h": 25, "style": "plain"},
+        {"x": 1, "y": 74, "w": 38, "h": 20, "style": "outline"}
+      ]
+    },
+    {
+      "id": "sad-pablo",
+      "name": "Sad Pablo Escobar",
+      "image": "/art/memes/sad-pablo.jpg",
+      "boxes": [
+        {"x": 1, "y": 34, "w": 98, "h": 14, "style": "outline"},
+        {"x": 1, "y": 80, "w": 47, "h": 18, "style": "outline"},
+        {"x": 51, "y": 80, "w": 47, "h": 18, "style": "outline"}
+      ]
+    },
+    {
+      "id": "change-my-mind",
+      "name": "Change My Mind",
+      "image": "/art/memes/change-my-mind.jpg",
+      "boxes": [
+        {"x": 44, "y": 60, "w": 42, "h": 22, "style": "plain"}
+      ]
+    },
+    {
+      "id": "marked-safe",
+      "name": "Marked Safe From",
+      "image": "/art/memes/marked-safe.jpg",
+      "boxes": [
+        {"x": 1, "y": 50, "w": 97, "h": 16, "style": "plain"}
+      ]
+    },
+    {
+      "id": "trade-offer",
+      "name": "Trade Offer",
+      "image": "/art/memes/trade-offer.jpg",
+      "boxes": [
+        {"x": 2, "y": 22, "w": 46, "h": 17, "style": "outline"},
+        {"x": 52, "y": 22, "w": 46, "h": 17, "style": "outline"},
+        {"x": 1, "y": 87, "w": 98, "h": 12, "style": "outline"}
+      ]
+    },
+    {
+      "id": "batman-slapping-robin",
+      "name": "Batman Slapping Robin",
+      "image": "/art/memes/batman-slapping-robin.jpg",
+      "boxes": [
+        {"x": 3, "y": 1, "w": 44, "h": 18, "style": "plain"},
+        {"x": 55, "y": 1, "w": 42, "h": 18, "style": "plain"}
+      ]
+    },
+    {
+      "id": "zero-days-without",
+      "name": "0 Days Without",
+      "image": "/art/memes/zero-days-without.jpg",
+      "boxes": [
+        {"x": 52, "y": 27, "w": 47, "h": 20, "style": "plain"}
+      ]
+    },
+    {
+      "id": "bike-fall",
+      "name": "Bike Fall",
+      "image": "/art/memes/bike-fall.jpg",
+      "boxes": [
+        {"x": 50, "y": 13, "w": 46, "h": 22, "style": "outline"},
+        {"x": 6, "y": 49, "w": 37, "h": 17, "style": "outline"},
+        {"x": 47, "y": 69, "w": 50, "h": 13, "style": "outline"}
+      ]
+    },
+    {
+      "id": "tuxedo-pooh",
+      "name": "Tuxedo Winnie The Pooh",
+      "image": "/art/memes/tuxedo-pooh.jpg",
+      "boxes": [
+        {"x": 44, "y": 2, "w": 55, "h": 46, "style": "plain"},
+        {"x": 44, "y": 52, "w": 55, "h": 46, "style": "plain"}
+      ]
+    },
+    {
+      "id": "buff-doge-vs-cheems",
+      "name": "Buff Doge vs. Cheems",
+      "image": "/art/memes/buff-doge-vs-cheems.jpg",
+      "boxes": [
+        {"x": 1, "y": 0.5, "w": 46, "h": 11, "style": "plain"},
+        {"x": 55, "y": 0.5, "w": 44, "h": 14, "style": "plain"},
+        {"x": 0.5, "y": 80, "w": 47, "h": 19, "style": "plain"},
+        {"x": 57, "y": 80, "w": 42, "h": 19, "style": "plain"}
+      ]
+    },
+    {
+      "id": "same-picture",
+      "name": "They're The Same Picture",
+      "image": "/art/memes/same-picture.jpg",
+      "boxes": [
+        {"x": 12, "y": 7, "w": 30, "h": 25, "style": "plain"},
+        {"x": 59, "y": 13, "w": 38, "h": 24, "style": "plain"},
+        {"x": 35, "y": 81, "w": 62, "h": 12, "style": "outline"}
+      ]
+    },
+    {
+      "id": "expanding-brain",
+      "name": "Expanding Brain",
+      "image": "/art/memes/expanding-brain.jpg",
+      "boxes": [
+        {"x": 1, "y": 1, "w": 47, "h": 22, "style": "plain"},
+        {"x": 1, "y": 26, "w": 47, "h": 23, "style": "plain"},
+        {"x": 1, "y": 51, "w": 47, "h": 21, "style": "plain"},
+        {"x": 1, "y": 75, "w": 47, "h": 23, "style": "plain"}
+      ]
+    },
+    {
+      "id": "they-dont-know",
+      "name": "They Don't Know",
+      "image": "/art/memes/they-dont-know.jpg",
+      "boxes": [
+        {"x": 31, "y": 1, "w": 68, "h": 19, "style": "plain"}
+      ]
+    },
+    {
+      "id": "bell-curve",
+      "name": "Bell Curve",
+      "image": "/art/memes/bell-curve.jpg",
+      "boxes": [
+        {"x": 1, "y": 36, "w": 33, "h": 16, "style": "plain"},
+        {"x": 22, "y": 0.5, "w": 56, "h": 11.5, "style": "plain"},
+        {"x": 69, "y": 29, "w": 30, "h": 14, "style": "plain"}
+      ]
+    },
+    {
+      "id": "soldier-protecting-child",
+      "name": "Soldier Protecting Sleeping Child",
+      "image": "/art/memes/soldier-protecting-child.jpg",
+      "boxes": [
+        {"x": 1, "y": 1, "w": 40, "h": 26, "style": "outline"},
+        {"x": 24, "y": 43, "w": 28, "h": 30, "style": "outline"},
+        {"x": 50, "y": 78, "w": 46, "h": 20, "style": "outline"}
+      ]
+    },
+    {
+      "id": "clown-makeup",
+      "name": "Clown Applying Makeup",
+      "image": "/art/memes/clown-makeup.jpg",
+      "boxes": [
+        {"x": 1, "y": 1, "w": 52, "h": 23, "style": "plain"},
+        {"x": 1, "y": 26, "w": 52, "h": 23, "style": "plain"},
+        {"x": 1, "y": 51, "w": 52, "h": 23, "style": "plain"},
+        {"x": 1, "y": 76, "w": 52, "h": 21, "style": "plain"}
+      ]
+    },
+    {
+      "id": "three-spidermen",
+      "name": "Three Spider-Men",
+      "image": "/art/memes/three-spidermen.jpg",
+      "boxes": [
+        {"x": 2, "y": 38, "w": 34, "h": 22, "style": "outline"},
+        {"x": 41, "y": 22, "w": 30, "h": 22, "style": "outline"},
+        {"x": 66, "y": 43, "w": 33, "h": 24, "style": "outline"}
+      ]
+    },
+    {
+      "id": "two-guys-on-a-bus",
+      "name": "Two Guys On A Bus",
+      "image": "/art/memes/two-guys-on-a-bus.jpg",
+      "boxes": [
+        {"x": 1, "y": 38, "w": 42, "h": 17, "style": "outline"},
+        {"x": 54, "y": 27, "w": 44, "h": 20, "style": "outline"}
+      ]
+    },
+    {
+      "id": "three-headed-dragon",
+      "name": "Three-Headed Dragon",
+      "image": "/art/memes/three-headed-dragon.jpg",
+      "boxes": [
+        {"x": 1, "y": 64, "w": 28, "h": 26, "style": "outline"},
+        {"x": 35, "y": 58, "w": 28, "h": 26, "style": "outline"},
+        {"x": 70, "y": 62, "w": 29, "h": 26, "style": "outline"}
+      ]
+    },
+    {
+      "id": "types-of-headaches",
+      "name": "Types Of Headaches",
+      "image": "/art/memes/types-of-headaches.jpg",
+      "boxes": [
+        {"x": 49, "y": 62, "w": 48, "h": 9, "style": "plain"}
+      ]
+    },
+    {
+      "id": "train-hitting-bus",
+      "name": "Train Hitting A School Bus",
+      "image": "/art/memes/train-hitting-bus.jpg",
+      "boxes": [
+        {"x": 25, "y": 15, "w": 74, "h": 20, "style": "outline"},
+        {"x": 10, "y": 56, "w": 42, "h": 30, "style": "outline"}
+      ]
+    },
+    {
+      "id": "boardroom-meeting",
+      "name": "Boardroom Meeting Suggestion",
+      "image": "/art/memes/boardroom-meeting.jpg",
+      "boxes": [
+        {"x": 30, "y": 1, "w": 63, "h": 7.5, "style": "plain"},
+        {"x": 2, "y": 37, "w": 30, "h": 7, "style": "plain"},
+        {"x": 33, "y": 37, "w": 20, "h": 8, "style": "plain"},
+        {"x": 59, "y": 38, "w": 33, "h": 8, "style": "plain"}
+      ]
+    },
+    {
+      "id": "flex-tape",
+      "name": "Flex Tape",
+      "image": "/art/memes/flex-tape.jpg",
+      "boxes": [
+        {"x": 57, "y": 2, "w": 42, "h": 18, "style": "outline"},
+        {"x": 36, "y": 62, "w": 48, "h": 16, "style": "outline"},
+        {"x": 8, "y": 17, "w": 38, "h": 16, "style": "outline"}
+      ]
+    },
+    {
+      "id": "sleeping-shaq",
+      "name": "Sleeping Shaq",
+      "image": "/art/memes/sleeping-shaq.jpg",
+      "boxes": [
+        {"x": 1, "y": 1, "w": 47, "h": 51, "style": "plain"},
+        {"x": 1, "y": 56, "w": 47, "h": 41, "style": "plain"}
+      ]
+    },
+    {
+      "id": "hiding-from-terminator",
+      "name": "Hiding From The Terminator",
+      "image": "/art/memes/hiding-from-terminator.jpg",
+      "boxes": [
+        {"x": 1, "y": 1, "w": 48, "h": 20, "style": "outline"},
+        {"x": 36, "y": 62, "w": 60, "h": 20, "style": "outline"}
+      ]
+    },
+    {
+      "id": "grim-reaper-doors",
+      "name": "Grim Reaper Knocking On Doors",
+      "image": "/art/memes/grim-reaper-doors.jpg",
+      "boxes": [
+        {"x": 0.5, "y": 10, "w": 22, "h": 34, "style": "outline"},
+        {"x": 23, "y": 6, "w": 29, "h": 34, "style": "outline"},
+        {"x": 67, "y": 6, "w": 30, "h": 34, "style": "outline"}
+      ]
+    },
+    {
+      "id": "panik-kalm-panik",
+      "name": "Panik Kalm Panik",
+      "image": "/art/memes/panik-kalm-panik.jpg",
+      "boxes": [
+        {"x": 2, "y": 1, "w": 45, "h": 31, "style": "plain"},
+        {"x": 2, "y": 35, "w": 45, "h": 31, "style": "plain"},
+        {"x": 2, "y": 69, "w": 45, "h": 29, "style": "plain"}
+      ]
+    },
+    {
+      "id": "spiderman-pointing",
+      "name": "Spider-Man Pointing At Spider-Man",
+      "image": "/art/memes/spiderman-pointing.jpg",
+      "boxes": [
+        {"x": 4, "y": 42, "w": 44, "h": 30, "style": "outline"},
+        {"x": 53, "y": 45, "w": 44, "h": 30, "style": "outline"}
+      ]
+    },
+    {
+      "id": "grant-gustin-grave",
+      "name": "Grant Gustin Over A Grave",
+      "image": "/art/memes/grant-gustin-grave.jpg",
+      "boxes": [
+        {"x": 12, "y": 30, "w": 27, "h": 30, "style": "outline"},
+        {"x": 4, "y": 77, "w": 50, "h": 20, "style": "outline"}
+      ]
+    },
+    {
+      "id": "scooby-doo-reveal",
+      "name": "Scooby-Doo Mask Reveal",
+      "image": "/art/memes/scooby-doo-reveal.jpg",
+      "boxes": [
+        {"x": 1, "y": 29, "w": 39, "h": 17, "style": "outline"},
+        {"x": 59, "y": 34, "w": 39, "h": 14, "style": "outline"},
+        {"x": 1, "y": 76, "w": 39, "h": 16, "style": "outline"},
+        {"x": 60, "y": 75, "w": 39, "h": 19, "style": "outline"}
+      ]
+    },
+    {
+      "id": "undertaker-behind",
+      "name": "Undertaker Behind AJ Styles",
+      "image": "/art/memes/undertaker-behind.jpg",
+      "boxes": [
+        {"x": 1, "y": 16, "w": 40, "h": 54, "style": "outline"},
+        {"x": 72, "y": 2, "w": 27, "h": 44, "style": "outline"}
+      ]
+    },
+    {
+      "id": "domino-effect",
+      "name": "Domino Effect",
+      "image": "/art/memes/domino-effect.jpg",
+      "boxes": [
+        {"x": 4, "y": 6, "w": 32, "h": 32, "style": "outline"},
+        {"x": 30, "y": 70, "w": 38, "h": 26, "style": "outline"}
+      ]
+    },
+    {
+      "id": "say-the-line-bart",
+      "name": "Say The Line, Bart!",
+      "image": "/art/memes/say-the-line-bart.jpg",
+      "boxes": [
+        {"x": 1, "y": 22, "w": 98, "h": 11, "style": "outline"},
+        {"x": 1, "y": 35, "w": 98, "h": 11, "style": "outline"},
+        {"x": 1, "y": 87, "w": 98, "h": 12, "style": "outline"}
+      ]
+    },
+    {
+      "id": "we-are-not-the-same",
+      "name": "We Are Not The Same",
+      "image": "/art/memes/we-are-not-the-same.jpg",
+      "boxes": [
+        {"x": 2, "y": 1, "w": 96, "h": 15, "style": "outline"},
+        {"x": 2, "y": 42, "w": 96, "h": 22, "style": "outline"},
+        {"x": 2, "y": 74, "w": 96, "h": 24, "style": "outline"}
+      ]
+    },
+    {
+      "id": "who-killed-hannibal",
+      "name": "Who Killed Hannibal",
+      "image": "/art/memes/who-killed-hannibal.jpg",
+      "boxes": [
+        {"x": 48, "y": 28, "w": 44, "h": 18, "style": "outline"},
+        {"x": 2, "y": 36, "w": 43, "h": 13, "style": "outline"},
+        {"x": 34, "y": 82, "w": 64, "h": 16, "style": "outline"}
+      ]
+    },
+    {
+      "id": "in-a-competition",
+      "name": "When I'm In A Competition",
+      "image": "/art/memes/in-a-competition.jpg",
+      "boxes": [
+        {"x": 1, "y": 10, "w": 97, "h": 16, "style": "plain"},
+        {"x": 56, "y": 36, "w": 43, "h": 17, "style": "plain"}
+      ]
+    },
+    {
+      "id": "two-paths",
+      "name": "Two Paths",
+      "image": "/art/memes/two-paths.jpg",
+      "boxes": [
+        {"x": 1, "y": 22, "w": 47, "h": 20, "style": "outline"},
+        {"x": 51, "y": 22, "w": 47, "h": 20, "style": "outline"},
+        {"x": 30, "y": 79, "w": 40, "h": 19, "style": "outline"}
+      ]
+    },
+    {
+      "id": "scroll-of-truth",
+      "name": "The Scroll Of Truth",
+      "image": "/art/memes/scroll-of-truth.jpg",
+      "boxes": [
+        {"x": 18, "y": 56, "w": 19, "h": 23, "style": "plain"}
+      ]
+    },
+    {
+      "id": "hard-to-swallow-pills",
+      "name": "Hard To Swallow Pills",
+      "image": "/art/memes/hard-to-swallow-pills.jpg",
+      "boxes": [
+        {"x": 2, "y": 56, "w": 96, "h": 16, "style": "outline"}
+      ]
+    },
+    {
+      "id": "disappointed-guy",
+      "name": "Disappointed Guy",
+      "image": "/art/memes/disappointed-guy.jpg",
+      "boxes": [
+        {"x": 1, "y": 1, "w": 57, "h": 45, "style": "plain"},
+        {"x": 1, "y": 52, "w": 57, "h": 45, "style": "plain"}
+      ]
+    },
+    {
+      "id": "nut-button",
+      "name": "Nut Button",
+      "image": "/art/memes/nut-button.jpg",
+      "x-rated": true,
+      "boxes": [
+        {"x": 1, "y": 2, "w": 55, "h": 26, "style": "outline"},
+        {"x": 8, "y": 46, "w": 37, "h": 32, "style": "outline"}
+      ]
+    },
+    {
+      "id": "only-want-one-thing",
+      "name": "Only Want One Thing",
+      "image": "/art/memes/only-want-one-thing.jpg",
+      "x-rated": true,
+      "boxes": [
+        {"x": 4, "y": 36, "w": 92, "h": 60, "style": "outline"}
+      ]
+    },
+    {
+      "id": "so-big",
+      "name": "It's So Big",
+      "image": "/art/memes/so-big.jpg",
+      "x-rated": true,
+      "boxes": [
+        {"x": 1, "y": 1, "w": 98, "h": 21, "style": "plain"}
+      ]
+    },
+    {
+      "id": "horny-jail",
+      "name": "Go To Horny Jail",
+      "image": "/art/memes/horny-jail.jpg",
+      "x-rated": true,
+      "boxes": [
+        {"x": 2, "y": 50, "w": 42, "h": 24, "style": "outline"},
+        {"x": 62, "y": 66, "w": 36, "h": 24, "style": "outline"}
+      ]
+    },
+    {
+      "id": "monster-condom",
+      "name": "Monster Condom",
+      "image": "/art/memes/monster-condom.jpg",
+      "x-rated": true,
+      "boxes": [
+        {"x": 1, "y": 38, "w": 98, "h": 11, "style": "outline"},
+        {"x": 1, "y": 84, "w": 98, "h": 15, "style": "outline"}
+      ]
+    },
+    {
+      "id": "license-to-be-horny",
+      "name": "License To Be Horny On Main",
+      "image": "/art/memes/license-to-be-horny.jpg",
+      "x-rated": true,
+      "boxes": [
+        {"x": 47, "y": 45.5, "w": 31, "h": 6, "style": "plain"},
+        {"x": 47, "y": 55, "w": 31, "h": 6, "style": "plain"},
+        {"x": 49, "y": 64.5, "w": 29, "h": 6, "style": "plain"},
+        {"x": 48, "y": 74, "w": 30, "h": 6, "style": "plain"}
+      ]
+    },
+    {
+      "id": "hello-human-resources",
+      "name": "Hello, Human Resources?!",
+      "image": "/art/memes/hello-human-resources.jpg",
+      "x-rated": true,
+      "boxes": [
+        {"x": 28, "y": 5, "w": 26, "h": 10.5, "style": "plain"},
+        {"x": 28, "y": 50.5, "w": 26, "h": 10, "style": "plain"}
+      ]
+    },
+    {
+      "id": "super-horny-explaining",
+      "name": "Super Horny, Explaining",
+      "image": "/art/memes/super-horny-explaining.jpg",
+      "x-rated": true,
+      "boxes": [
+        {"x": 4, "y": 88, "w": 42, "h": 11, "style": "plain"},
+        {"x": 48, "y": 88, "w": 46, "h": 11, "style": "plain"}
+      ]
+    },
+    {
+      "id": "now-kiss",
+      "name": "Now Kiss!",
+      "image": "/art/memes/now-kiss.jpg",
+      "x-rated": true,
+      "boxes": [
+        {"x": 14, "y": 56, "w": 40, "h": 16, "style": "plain"},
+        {"x": 54, "y": 82, "w": 22, "h": 16, "style": "plain"},
+        {"x": 77, "y": 82, "w": 22, "h": 16, "style": "plain"}
+      ]
+    },
+    {
+      "id": "parents-walk-in",
+      "name": "When Your Parents Walk In",
+      "image": "/art/memes/parents-walk-in.jpg",
+      "x-rated": true,
+      "boxes": [
+        {"x": 1, "y": 17, "w": 48, "h": 81, "style": "plain"},
+        {"x": 52, "y": 17, "w": 47, "h": 81, "style": "plain"}
+      ]
+    },
+    {
+      "id": "sweating-peele",
+      "name": "Sweating Jordan Peele",
+      "image": "/art/memes/sweating-peele.jpg",
+      "x-rated": true,
+      "boxes": [
+        {"x": 1, "y": 1, "w": 98, "h": 21, "style": "plain"},
+        {"x": 1, "y": 78, "w": 98, "h": 20, "style": "outline"}
+      ]
+    },
+    {
+      "id": "front-of-my-salad",
+      "name": "Right In Front Of My Salad",
+      "image": "/art/memes/front-of-my-salad.jpg",
+      "x-rated": true
+    },
+    {
+      "id": "thats-what-she-said",
+      "name": "That's What She Said",
+      "image": "/art/memes/thats-what-she-said.jpg",
+      "x-rated": true
+    },
+    {
+      "id": "giggity",
+      "name": "Giggity",
+      "image": "/art/memes/giggity.jpg",
+      "x-rated": true
+    },
+    {
+      "id": "casting-couch",
+      "name": "Casting Couch",
+      "image": "/art/memes/casting-couch.jpg",
+      "x-rated": true
+    },
+    {
+      "id": "johnny-sins",
+      "name": "Johnny Sins",
+      "image": "/art/memes/johnny-sins.jpg",
+      "x-rated": true
+    },
+    {
+      "id": "austin-powers",
+      "name": "Austin Powers",
+      "image": "/art/memes/austin-powers.jpg",
+      "x-rated": true
+    },
+    {
+      "id": "ooh-bateman",
+      "name": "Impressed Bateman",
+      "image": "/art/memes/ooh-bateman.jpg",
+      "x-rated": true
+    },
+    {
+      "id": "daddy-chill",
+      "name": "Daddy Chill",
+      "image": "/art/memes/daddy-chill.jpg",
+      "x-rated": true
+    },
+    {
+      "id": "thirsty-spongebob",
+      "name": "Thirsty SpongeBob",
+      "image": "/art/memes/thirsty-spongebob.jpg",
+      "x-rated": true
+    },
+    {
+      "id": "handsome-squidward",
+      "name": "Handsome Squidward",
+      "image": "/art/memes/handsome-squidward.jpg",
+      "x-rated": true
+    },
+    {
+      "id": "seductive-shrek",
+      "name": "Seductive Shrek",
+      "image": "/art/memes/seductive-shrek.jpg",
+      "x-rated": true
+    },
+    {
+      "id": "railroad-spiderman",
+      "name": "Railroad Spider-Man",
+      "image": "/art/memes/railroad-spiderman.jpg",
+      "x-rated": true
+    },
+    {
+      "id": "is-for-me",
+      "name": "Is For Me?",
+      "image": "/art/memes/is-for-me.jpg",
+      "x-rated": true,
+      "boxes": [
+        {"x": 1, "y": 1, "w": 98, "h": 26, "style": "plain"}
+      ]
+    },
+    {
+      "id": "hey-girl",
+      "name": "Hey Girl",
+      "image": "/art/memes/hey-girl.jpg",
+      "x-rated": true
+    },
+    {
+      "id": "sweating-towel-guy",
+      "name": "Sweating Towel Guy",
+      "image": "/art/memes/sweating-towel-guy.jpg",
+      "x-rated": true
+    }
   ]
 }

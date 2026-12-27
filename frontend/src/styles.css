@@ -1358,6 +1358,9 @@ button {
   transform: rotate(-90deg);
   pointer-events: none;
 }
+.countdown__num--long {
+  font-size: 0.7em;
+}
 .countdown__track,
 .countdown__fill {
   fill: none;

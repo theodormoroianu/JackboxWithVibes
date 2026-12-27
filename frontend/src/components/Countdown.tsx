@@ -52,7 +52,10 @@ export function Countdown({
           />
         </svg>
       )}
-      <span className="countdown__num" key={left}>
+      <span
+        className={`countdown__num ${left > 99 ? "countdown__num--long" : ""}`}
+        key={left}
+      >
         {left}
       </span>
     </div>

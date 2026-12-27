@@ -14,16 +14,25 @@
   width: 100%;
   height: 100%;
 }
-.meme-card__text {
+.meme-card__box {
   position: absolute;
-  left: 0;
-  right: 0;
-  padding: 1.5cqw 3cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.12;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.meme-card__box--top {
+  align-items: flex-start;
+}
+.meme-card__box--bottom {
+  align-items: flex-end;
+}
+.meme-card__box--outline {
   color: #fff;
   font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
   font-weight: 700;
-  line-height: 1.12;
-  text-align: center;
   text-transform: uppercase;
   text-shadow:
     -0.06em -0.06em 0 #000,
@@ -31,22 +40,61 @@
     -0.06em 0.06em 0 #000,
     0.06em 0.06em 0 #000,
     0 0.08em 0.15em #000;
-  overflow-wrap: anywhere;
 }
-.meme-card__text--top {
-  top: 0;
+.meme-card__box--plain {
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  text-transform: none;
 }
-.meme-card__text--bottom {
-  bottom: 0;
+/* While writing, each box shows its letter: in the middle, or in the corner once filled. */
+.meme-card__box.is-marked {
+  align-items: center;
+  border-radius: 1cqw;
+  outline: 0.5cqw dashed var(--ink);
+  background: rgb(255 255 255 / 25%);
 }
-.meme-card__text--short {
-  font-size: 9.5cqw;
+.meme-card__letter {
+  display: grid;
+  place-items: center;
+  width: 8cqw;
+  height: 8cqw;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font:
+    700 5.5cqw/1 Arial,
+    Helvetica,
+    sans-serif;
+  text-shadow: none;
 }
-.meme-card__text--medium {
-  font-size: 7.5cqw;
+.meme-card__letter.is-filled {
+  position: absolute;
+  top: -1.5cqw;
+  left: -1cqw;
+  width: 5cqw;
+  height: 5cqw;
+  font-size: 3.5cqw;
 }
-.meme-card__text--long {
-  font-size: 6cqw;
+.meme-field {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.meme-field__letter {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+}
+.meme-field .text-input {
+  flex: 1;
+  min-width: 0;
 }
 .meme-vote {
   justify-content: center;

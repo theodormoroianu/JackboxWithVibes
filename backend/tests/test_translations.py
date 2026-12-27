@@ -38,7 +38,7 @@ def content() -> dict[str, set[str]]:
         "mostlikely": {*likely.normal, *likely.spicy},
         "impostor": {p.name for p in load_places()},
         "quiz": {q.text for t in load_topics() for q in t.questions},
-        "meme": set(load_content().topics),
+        "meme": {*load_content().topics, *load_content().spicy},
     }
 
 

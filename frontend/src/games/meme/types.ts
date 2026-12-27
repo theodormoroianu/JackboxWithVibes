@@ -3,16 +3,24 @@ import type { GameViewBase } from "../../protocol";
 export type MemePhase =
   "intro" | "write" | "vote" | "result" | "scores" | "gameover";
 
+/** Where a caption goes, in percent of the picture. */
+export interface TextBox {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  style: "outline" | "plain";
+  align: "top" | "middle" | "bottom";
+}
+
 export interface MemeView {
   id: string;
-  top: string;
-  bottom: string;
+  captions: string[];
 }
 
 export interface ResultLine {
   author: string;
-  top: string | null;
-  bottom: string | null;
+  captions: string[] | null;
   voters: string[];
   points: number;
 }
@@ -35,6 +43,7 @@ export interface MemeDisplayView extends GameViewBase {
   topic: string | null;
   templateName: string | null;
   templateImage: string | null;
+  boxes: TextBox[];
   memes: MemeView[];
   voters: string[];
   done: string[];
@@ -54,6 +63,7 @@ export interface MemePlayerView extends GameViewBase {
   topic: string | null;
   templateName: string | null;
   templateImage: string | null;
+  boxes: TextBox[];
   submitted: boolean;
   memes: MemeView[];
   isAuthor: boolean;
@@ -65,5 +75,4 @@ export interface MemePlayerView extends GameViewBase {
 }
 
 export type MemeAction =
-  | { type: "write"; top: string; bottom: string }
-  | { type: "vote"; memeId: string };
+  { type: "write"; captions: string[] } | { type: "vote"; memeId: string };

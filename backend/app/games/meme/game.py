@@ -8,16 +8,20 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 from functools import cache
 from pathlib import Path
+from string import ascii_uppercase
 from typing import ClassVar, Literal
 
 from app.games.base import (
+    SPICY,
     CamelModel,
     Game,
     GameContext,
     GameError,
     GameInfo,
     JsonDict,
+    SpicyTurns,
     language_option,
+    spicy_option,
 )
 
 DATA_PATH = Path(__file__).resolve().parents[3] / "data" / "games" / "meme.json"
@@ -40,6 +44,8 @@ class Phase(StrEnum):
 class Timings:
     intro: float = 8
     write: float = 90
+    write_extra: float = 20
+    """Added for every text box after the second."""
     vote: float = 20
     result: float = 8
     scores: float = 7
@@ -58,12 +64,34 @@ ROUNDS = (
 )
 
 
+class TextBox(CamelModel):
+    """Where one caption goes, in percent of the picture. Players see the boxes as A, B, C…"""
+
+    x: float
+    y: float
+    w: float
+    h: float
+    style: Literal["outline", "plain"] = "outline"
+    """outline: white capitals with a black edge, for pictures. plain: black text, for blank
+    areas."""
+    align: Literal["top", "middle", "bottom"] = "middle"
+
+
+CLASSIC_BOXES = (
+    TextBox(x=2, y=1, w=96, h=32, align="top"),
+    TextBox(x=2, y=67, w=96, h=32, align="bottom"),
+)
+"""Top text, bottom text: for every template that doesn't list its own boxes."""
+
+
 @dataclass(frozen=True)
 class Template:
     id: str
     name: str
     image: str
     """URL of the template image, served from the repo-root art/ directory."""
+    boxes: tuple[TextBox, ...] = CLASSIC_BOXES
+    x_rated: bool = False
 
 
 @dataclass(frozen=True)
@@ -71,6 +99,8 @@ class ContentBank:
     description: str
     topics: tuple[str, ...]
     templates: tuple[Template, ...]
+    spicy: tuple[str, ...] = ()
+    """Topics for the 18+ rounds."""
 
 
 def load_content(path: Path = DATA_PATH) -> ContentBank:
@@ -80,13 +110,20 @@ def load_content(path: Path = DATA_PATH) -> ContentBank:
         description=str(data.get("description", "")),
         topics=tuple(str(t) for t in data.get("topics", [])),
         templates=tuple(
-            Template(id=str(t["id"]), name=str(t.get("name", t["id"])), image=str(t["image"]))
+            Template(
+                id=str(t["id"]),
+                name=str(t.get("name", t["id"])),
+                image=str(t["image"]),
+                boxes=tuple(TextBox(**b) for b in t.get("boxes", [])) or CLASSIC_BOXES,
+                x_rated=bool(t.get("x-rated", False)),
+            )
             for t in data.get("templates", [])
         ),
+        spicy=tuple(str(t) for t in data.get("spicy", [])),
     )
     if not bank.topics:
         raise ValueError("meme content file has no 'topics'")
-    if not bank.templates:
+    if all(t.x_rated for t in bank.templates):
         raise ValueError("meme content file has no 'templates'")
     return bank
 
@@ -100,8 +137,8 @@ def _default_bank() -> ContentBank:
 class Fight:
     id: str
     players: list[str]
-    captions: dict[str, tuple[str, str]] = field(default_factory=dict)
-    """author -> (top text, bottom text)"""
+    captions: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    """author -> one text per box of the template"""
     votes: dict[str, str] = field(default_factory=dict)
     """voter -> author voted for"""
     points: dict[str, int] = field(default_factory=dict)
@@ -129,14 +166,13 @@ class Fight:
 class MemeView(CamelModel):
     id: str
     """Opaque per-fight id; authors are revealed only in results."""
-    top: str
-    bottom: str
+    captions: list[str]
 
 
 class ResultLine(CamelModel):
     author: str
-    top: str | None
-    bottom: str | None
+    captions: list[str] | None
+    """None if they didn't make a meme."""
     voters: list[str]
     points: int
 
@@ -159,6 +195,7 @@ class DisplayView(CamelModel):
     topic: str | None
     template_name: str | None
     template_image: str | None
+    boxes: list[TextBox]
     memes: list[MemeView]
     voters: list[str]
     done: list[str]
@@ -178,6 +215,7 @@ class PlayerView(CamelModel):
     topic: str | None
     template_name: str | None
     template_image: str | None
+    boxes: list[TextBox]
     submitted: bool
     memes: list[MemeView]
     is_author: bool
@@ -196,6 +234,7 @@ class MemeGame(Game):
         min_players=3,
         max_players=8,
         options=[
+            spicy_option(),
             language_option(),
         ],
     )
@@ -210,6 +249,7 @@ class MemeGame(Game):
         self.bank = bank or _default_bank()
         self.timings = timings or Timings()
         self.players = list(ctx.player_ids)
+        self.spicy_turns = SpicyTurns(bool(ctx.options.get(SPICY, False)), ctx.rng)
         self.phase = Phase.INTRO
         self.phase_started_at = ctx.scheduler.now()
         self.round_index = 0
@@ -227,6 +267,9 @@ class MemeGame(Game):
         self.used_templates: set[str] = used_templates
 
     # ------------------------------------------------------------ helpers
+    def _boxes(self) -> list[TextBox]:
+        return list(self.template.boxes) if self.template else []
+
     @property
     def round(self) -> RoundPlan:
         return ROUNDS[self.round_index]
@@ -258,23 +301,24 @@ class MemeGame(Game):
         if self.phase not in phases:
             raise GameError("Not right now!")
 
-    def _draw_topic(self) -> str:
-        fresh = [t for t in self.bank.topics if t not in self.used_topics]
+    def _draw_topic(self, spicy: bool) -> str:
+        pool = (self.bank.spicy or self.bank.topics) if spicy else self.bank.topics
+        fresh = [t for t in pool if t not in self.used_topics]
         if not fresh:
-            self.used_topics.difference_update(self.bank.topics)
-            fresh = list(self.bank.topics)
-        self.ctx.rng.shuffle(fresh)
-        picked = fresh[0]
+            self.used_topics.difference_update(pool)
+            fresh = list(pool)
+        picked = self.ctx.rng.choice(fresh)
         self.used_topics.add(picked)
         return picked
 
-    def _draw_template(self) -> Template:
-        fresh = [t for t in self.bank.templates if t.id not in self.used_templates]
+    def _draw_template(self, spicy: bool) -> Template:
+        clean = [t for t in self.bank.templates if not t.x_rated]
+        pool = ([t for t in self.bank.templates if t.x_rated] or clean) if spicy else clean
+        fresh = [t for t in pool if t.id not in self.used_templates]
         if not fresh:
-            self.used_templates.difference_update(t.id for t in self.bank.templates)
-            fresh = list(self.bank.templates)
-        self.ctx.rng.shuffle(fresh)
-        picked = fresh[0]
+            self.used_templates.difference_update(t.id for t in pool)
+            fresh = pool
+        picked = self.ctx.rng.choice(fresh)
         self.used_templates.add(picked.id)
         return picked
 
@@ -284,8 +328,9 @@ class MemeGame(Game):
 
     def _start_round(self) -> None:
         self.deltas = dict.fromkeys(self.players, 0)
-        self.topic = self._draw_topic()
-        self.template = self._draw_template()
+        spicy = self.spicy_turns.next()  # an 18+ round has both an 18+ topic and an 18+ meme
+        self.topic = self._draw_topic(spicy)
+        self.template = self._draw_template(spicy)
         self._enter(Phase.INTRO, self.timings.intro, self._start_writing)
 
     def _build_fights(self) -> list[Fight]:
@@ -303,7 +348,8 @@ class MemeGame(Game):
     def _start_writing(self) -> None:
         self.fights = self._build_fights()
         self.current = 0
-        self._enter(Phase.WRITE, self.timings.write, self._finish_writing)
+        extra = max(0, len(self._boxes()) - 2) * self.timings.write_extra
+        self._enter(Phase.WRITE, self.timings.write + extra, self._finish_writing)
 
     def _fight_for(self, pid: str) -> Fight | None:
         return next((f for f in self.fights if pid in f.players), None)
@@ -382,27 +428,25 @@ class MemeGame(Game):
             raise GameError("You are not in this game")
         match action.get("type"):
             case "write":
-                self._act_write(player_id, action.get("top"), action.get("bottom"))
+                self._act_write(player_id, action.get("captions"))
             case "vote":
                 self._act_vote(player_id, action.get("memeId"))
             case _:
                 raise GameError("Unknown action")
 
-    def _act_write(self, pid: str, top: object, bottom: object) -> None:
+    def _act_write(self, pid: str, captions: object) -> None:
         self._require(Phase.WRITE)
         f = self._fight_for(pid)
         if f is None:
             raise GameError("You are not in a fight this round")
         if pid in f.captions:
             raise GameError("You already made your meme")
-        if not isinstance(top, str) or not top.strip():
-            raise GameError("Write a top caption!")
-        if not isinstance(bottom, str) or not bottom.strip():
-            raise GameError("Write a bottom caption!")
-        f.captions[pid] = (
-            " ".join(top.split())[:MAX_CAPTION],
-            " ".join(bottom.split())[:MAX_CAPTION],
-        )
+        if not isinstance(captions, list) or len(captions) != len(self._boxes()):
+            raise GameError("That doesn't fit this meme")
+        texts = [" ".join(c.split())[:MAX_CAPTION] if isinstance(c, str) else "" for c in captions]
+        if not all(texts):
+            raise GameError(f"Write something for {ascii_uppercase[texts.index('')]}!")
+        f.captions[pid] = tuple(texts)
         self.ctx.notify()
         if all(p in fight.captions for fight in self.fights for p in fight.players):
             self._finish_writing()
@@ -443,10 +487,7 @@ class MemeGame(Game):
 
     # ------------------------------------------------------------ views
     def _memes(self, f: Fight) -> list[MemeView]:
-        return [
-            MemeView(id=f.meme_id(a), top=f.captions[a][0], bottom=f.captions[a][1])
-            for a in f.contenders
-        ]
+        return [MemeView(id=f.meme_id(a), captions=list(f.captions[a])) for a in f.contenders]
 
     def _done(self) -> list[str]:
         if self.phase is Phase.WRITE:
@@ -467,8 +508,7 @@ class MemeGame(Game):
             lines.append(
                 ResultLine(
                     author=a,
-                    top=caption[0] if caption else None,
-                    bottom=caption[1] if caption else None,
+                    captions=list(caption) if caption else None,
                     voters=[v for v, c in f.votes.items() if c == a],
                     points=f.points.get(a, 0),
                 )
@@ -490,6 +530,7 @@ class MemeGame(Game):
             topic=self.topic or None,
             template_name=self.template.name if self.template else None,
             template_image=self.template.image if self.template else None,
+            boxes=self._boxes(),
             memes=self._memes(f) if f else [],
             voters=self._voters(f) if f else [],
             done=self._done(),
@@ -523,6 +564,7 @@ class MemeGame(Game):
             topic=self.topic or None,
             template_name=self.template.name if self.template else None,
             template_image=self.template.image if self.template else None,
+            boxes=self._boxes(),
             submitted=bool(mine and player_id in mine.captions),
             memes=memes,
             is_author=is_author,
