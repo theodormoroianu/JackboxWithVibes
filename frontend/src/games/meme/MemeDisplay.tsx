@@ -11,7 +11,6 @@ import { listNames } from "../../lib/text";
 import type { PlayerInfo } from "../../protocol";
 import type { DisplayProps } from "../types";
 import { MemeCard } from "./MemeCard";
-import { letter } from "./fit";
 import { introKey, resultKey } from "./host";
 import type { MemeDisplayView } from "./types";
 
@@ -140,28 +139,15 @@ export function MemeDisplay({ room, game, send }: Props) {
 
 function Stage({ game, room }: { game: MemeDisplayView; room: Props["room"] }) {
   const players = usePlayers(room.players);
-  const template = game.templateImage ? (
-    <MemeCard
-      image={game.templateImage}
-      boxes={game.boxes}
-      letters
-      alt={game.templateName ?? "Meme template"}
-      height={20}
-    />
-  ) : null;
   switch (game.phase) {
     case "intro":
       return (
         <div className="intro pop-in">
           <h1 className="mega-title">{game.roundName}</h1>
-          <p className="question question--big">
-            <Translated text={game.topic} />
-          </p>
-          {template}
           <div className="intro__rules">
             <div className="rule-card tilt-left">
-              Same topic, same template: fill in{" "}
-              <strong>{listNames(game.boxes.map((_, i) => letter(i)))}</strong>
+              <strong>Two memes</strong> each, and each one is a{" "}
+              <strong>1v1</strong>
             </div>
             <div className="rule-card tilt-right">
               Win the fight <strong>+{1000 * game.multiplier}</strong>
@@ -176,15 +162,10 @@ function Stage({ game, room }: { game: MemeDisplayView; room: Props["room"] }) {
       return (
         <div className="question-screen">
           <h2 className="mega-title mega-title--small">
-            Make your meme on your phone!
+            Make your two memes on your phone!
           </h2>
-          <p className="question">
-            <Translated text={game.topic} />
-          </p>
-          {template}
           <p className="hint">
-            Fill in {listNames(game.boxes.map((_, i) => letter(i)))}. Funny
-            beats correct.
+            Someone else has the same picture and topic. Be funnier.
           </p>
         </div>
       );
@@ -194,7 +175,7 @@ function Stage({ game, room }: { game: MemeDisplayView; room: Props["room"] }) {
           <p className="question">
             <Translated text={game.topic} />
           </p>
-          <ul className={game.memes.length === 2 ? "versus" : "options"}>
+          <ul className="versus">
             {game.memes.map((m, i) => (
               <li
                 key={m.id}
@@ -218,7 +199,7 @@ function Stage({ game, room }: { game: MemeDisplayView; room: Props["room"] }) {
           <p className="question">
             <Translated text={game.topic} />
           </p>
-          <ul className={game.results.length === 2 ? "versus" : "options"}>
+          <ul className="versus">
             {game.results.map((r, i) => {
               const won = game.winners.includes(r.author);
               const p = players.byId.get(r.author);

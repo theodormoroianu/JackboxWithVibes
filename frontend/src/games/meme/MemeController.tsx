@@ -28,15 +28,21 @@ export function MemeController({ game, me, isVip, send }: Props) {
           case "intro":
             return <Wait title="Get ready!" text="Look at the big screen." />;
           case "write":
-            return game.submitted ? (
-              <Wait title="Meme locked in!" text="Waiting for the slowpokes…" />
+            return game.fightId === null ? (
+              <Wait
+                title="Memes locked in!"
+                text="Waiting for the slowpokes…"
+              />
             ) : (
               <WriteForm
+                key={game.fightId}
+                progress={`Meme ${game.written + 1} of ${game.toWrite}`}
                 topic={game.topic}
                 templateImage={game.templateImage}
                 boxes={game.boxes}
                 onSubmit={(captions) => {
-                  act({ type: "write", captions });
+                  if (game.fightId)
+                    act({ type: "write", fightId: game.fightId, captions });
                 }}
               />
             );
@@ -101,11 +107,13 @@ export function MemeController({ game, me, isVip, send }: Props) {
 }
 
 function WriteForm({
+  progress,
   topic,
   templateImage,
   boxes,
   onSubmit,
 }: {
+  progress: string;
   topic: string | null;
   templateImage: string | null;
   boxes: TextBox[];
@@ -122,7 +130,7 @@ function WriteForm({
         if (ready) onSubmit(captions);
       }}
     >
-      <span className="hint">Make a meme about</span>
+      <span className="hint">{progress}: make a meme about</span>
       <p className="question prompt-card">
         <Translated text={topic} />
       </p>

@@ -1,4 +1,5 @@
-"""Make It a Meme: caption the same template head-to-head, fight for the crowd's votes."""
+"""Make It a Meme: everyone captions two templates per round, each one a 1v1 fight against
+another player for the crowd's votes."""
 
 from __future__ import annotations
 
@@ -43,9 +44,9 @@ class Phase(StrEnum):
 @dataclass(frozen=True)
 class Timings:
     intro: float = 8
-    write: float = 90
-    write_extra: float = 20
-    """Added for every text box after the second."""
+    write: float = 50
+    write_per_box: float = 20
+    """Added for every text box of the player who has the most to fill in."""
     vote: float = 20
     result: float = 8
     scores: float = 7
@@ -136,7 +137,9 @@ def _default_bank() -> ContentBank:
 @dataclass
 class Fight:
     id: str
-    players: list[str]
+    players: tuple[str, str]
+    topic: str
+    template: Template
     captions: dict[str, tuple[str, ...]] = field(default_factory=dict)
     """author -> one text per box of the template"""
     votes: dict[str, str] = field(default_factory=dict)
@@ -216,7 +219,10 @@ class PlayerView(CamelModel):
     template_name: str | None
     template_image: str | None
     boxes: list[TextBox]
-    submitted: bool
+    fight_id: str | None
+    """The meme this phone is captioning, to send back with the captions."""
+    written: int
+    to_write: int
     memes: list[MemeView]
     is_author: bool
     can_vote: bool
@@ -255,8 +261,6 @@ class MemeGame(Game):
         self.round_index = 0
         self.fights: list[Fight] = []
         self.current = 0
-        self.topic = ""
-        self.template: Template | None = None
         self.scores: dict[str, int] = dict.fromkeys(self.players, 0)
         self.deltas: dict[str, int] = dict.fromkeys(self.players, 0)
         used_topics = ctx.storage.setdefault("used_meme_topics", set())
@@ -267,9 +271,6 @@ class MemeGame(Game):
         self.used_templates: set[str] = used_templates
 
     # ------------------------------------------------------------ helpers
-    def _boxes(self) -> list[TextBox]:
-        return list(self.template.boxes) if self.template else []
-
     @property
     def round(self) -> RoundPlan:
         return ROUNDS[self.round_index]
@@ -328,31 +329,40 @@ class MemeGame(Game):
 
     def _start_round(self) -> None:
         self.deltas = dict.fromkeys(self.players, 0)
-        spicy = self.spicy_turns.next()  # an 18+ round has both an 18+ topic and an 18+ meme
-        self.topic = self._draw_topic(spicy)
-        self.template = self._draw_template(spicy)
+        self.fights = []
         self._enter(Phase.INTRO, self.timings.intro, self._start_writing)
 
     def _build_fights(self) -> list[Fight]:
-        """Fresh random pairing each round; with an odd count the last fight is a trio."""
-        order = list(self.players)
-        self.ctx.rng.shuffle(order)
-        fights: list[Fight] = []
-        i = 0
-        while i < len(order):
-            size = 3 if len(order) - i == 3 else 2
-            fights.append(Fight(id=f"f{len(fights)}", players=order[i : i + size]))
-            i += size
+        """Players in a random circle, each fighting both neighbours: two memes per player,
+        two players per meme. With 18+ on, every other fight has an 18+ topic and picture."""
+        circle = list(self.players)
+        self.ctx.rng.shuffle(circle)
+        fights = []
+        for i, pid in enumerate(circle):
+            spicy = self.spicy_turns.next()
+            fights.append(
+                Fight(
+                    id=f"r{self.round_index}f{i}",
+                    players=(pid, circle[(i + 1) % len(circle)]),
+                    topic=self._draw_topic(spicy),
+                    template=self._draw_template(spicy),
+                )
+            )
+        self.ctx.rng.shuffle(fights)
         return fights
 
     def _start_writing(self) -> None:
         self.fights = self._build_fights()
         self.current = 0
-        extra = max(0, len(self._boxes()) - 2) * self.timings.write_extra
-        self._enter(Phase.WRITE, self.timings.write + extra, self._finish_writing)
+        most = max(sum(len(f.template.boxes) for f in self._fights_of(pid)) for pid in self.players)
+        seconds = self.timings.write + most * self.timings.write_per_box
+        self._enter(Phase.WRITE, seconds, self._finish_writing)
 
-    def _fight_for(self, pid: str) -> Fight | None:
-        return next((f for f in self.fights if pid in f.players), None)
+    def _fights_of(self, pid: str) -> list[Fight]:
+        return [f for f in self.fights if pid in f.players]
+
+    def _to_caption(self, pid: str) -> Fight | None:
+        return next((f for f in self._fights_of(pid) if pid not in f.captions), None)
 
     def _finish_writing(self) -> None:
         for f in self.fights:
@@ -377,9 +387,8 @@ class MemeGame(Game):
         self._enter(Phase.SCORES, self.timings.scores, self._advance)
 
     def _voters(self, f: Fight) -> list[str]:
-        """Everyone with a real choice: at least two memes that aren't their own. So the
-        fighters sit out a duel, but everyone votes in a three-way fight."""
-        return [p for p in self.players if sum(a != p for a in f.contenders) > 1]
+        """Everyone who isn't in the fight."""
+        return [p for p in self.players if p not in f.players]
 
     def _award(self, f: Fight, points: dict[str, int]) -> None:
         f.points = points
@@ -402,12 +411,9 @@ class MemeGame(Game):
             f.winners = [a for a, c in counts.items() if c == best]
             for w in f.winners:
                 points[w] += WIN_BONUS * mult
-            # Self-votes are banned, so the winner's own vote can't spoil a sweep.
-            winner = f.winners[0]
-            others = [author for voter, author in f.votes.items() if voter != winner]
-            if len(others) > 1 and all(author == winner for author in others):
+            if total > 1 and best == total:
                 f.sweep = True
-                points[winner] += SWEEP_BONUS * mult
+                points[f.winners[0]] += SWEEP_BONUS * mult
         self._award(f, points)
         self._enter(Phase.RESULT, self.timings.result, self._next_fight)
 
@@ -428,20 +434,20 @@ class MemeGame(Game):
             raise GameError("You are not in this game")
         match action.get("type"):
             case "write":
-                self._act_write(player_id, action.get("captions"))
+                self._act_write(player_id, action.get("fightId"), action.get("captions"))
             case "vote":
                 self._act_vote(player_id, action.get("memeId"))
             case _:
                 raise GameError("Unknown action")
 
-    def _act_write(self, pid: str, captions: object) -> None:
+    def _act_write(self, pid: str, fight_id: object, captions: object) -> None:
         self._require(Phase.WRITE)
-        f = self._fight_for(pid)
+        f = next((f for f in self._fights_of(pid) if f.id == fight_id), None)
         if f is None:
-            raise GameError("You are not in a fight this round")
+            raise GameError("That meme isn't yours")
         if pid in f.captions:
-            raise GameError("You already made your meme")
-        if not isinstance(captions, list) or len(captions) != len(self._boxes()):
+            raise GameError("You already made this meme")
+        if not isinstance(captions, list) or len(captions) != len(f.template.boxes):
             raise GameError("That doesn't fit this meme")
         texts = [" ".join(c.split())[:MAX_CAPTION] if isinstance(c, str) else "" for c in captions]
         if not all(texts):
@@ -461,8 +467,6 @@ class MemeGame(Game):
         author = f.author_of(meme_id)
         if author is None:
             raise GameError("Unknown meme")
-        if author == pid:
-            raise GameError("You can't vote for yourself!")
         f.votes[pid] = author
         self.ctx.notify()
         if all(v in f.votes for v in self._voters(f)):
@@ -491,7 +495,7 @@ class MemeGame(Game):
 
     def _done(self) -> list[str]:
         if self.phase is Phase.WRITE:
-            return [p for f in self.fights for p in f.players if p in f.captions]
+            return [p for p in self.players if self._to_caption(p) is None]
         f = self.fight
         if self.phase is Phase.VOTE and f is not None:
             return list(f.votes)
@@ -527,10 +531,10 @@ class MemeGame(Game):
             multiplier=self.round.multiplier,
             fight_number=self.current + 1,
             fight_count=len(self.fights),
-            topic=self.topic or None,
-            template_name=self.template.name if self.template else None,
-            template_image=self.template.image if self.template else None,
-            boxes=self._boxes(),
+            topic=f.topic if f else None,
+            template_name=f.template.name if f else None,
+            template_image=f.template.image if f else None,
+            boxes=list(f.template.boxes) if f else [],
             memes=self._memes(f) if f else [],
             voters=self._voters(f) if f else [],
             done=self._done(),
@@ -548,27 +552,25 @@ class MemeGame(Game):
         rank = next((i + 1 for i, s in enumerate(lines) if s.id == player_id), 0)
         is_author = bool(f and player_id in f.contenders)
         voting = self.phase is Phase.VOTE and f is not None
-        memes: list[MemeView] = []
-        voted_for: str | None = None
-        if f is not None:
-            own = f.meme_id(player_id) if player_id in f.contenders else None
-            if voting:
-                memes = [m for m in self._memes(f) if m.id != own]
-            if player_id in f.votes:
-                voted_for = f.meme_id(f.votes[player_id])
-        mine = self._fight_for(player_id)
+        can_vote = bool(voting and f and player_id in self._voters(f))
+        voted_for = f.meme_id(f.votes[player_id]) if f and player_id in f.votes else None
+        mine = self._fights_of(player_id)
+        # The meme on this phone: the next one to caption, or the one being voted on.
+        shown = self._to_caption(player_id) if self.phase is Phase.WRITE else f
         return PlayerView(
             phase=self.phase,
             deadline=self.deadline_ms(),
             round_name=self.round.name,
-            topic=self.topic or None,
-            template_name=self.template.name if self.template else None,
-            template_image=self.template.image if self.template else None,
-            boxes=self._boxes(),
-            submitted=bool(mine and player_id in mine.captions),
-            memes=memes,
+            topic=shown.topic if shown else None,
+            template_name=shown.template.name if shown else None,
+            template_image=shown.template.image if shown else None,
+            boxes=list(shown.template.boxes) if shown else [],
+            fight_id=shown.id if shown and self.phase is Phase.WRITE else None,
+            written=sum(player_id in m.captions for m in mine),
+            to_write=len(mine),
+            memes=self._memes(f) if f and can_vote else [],
             is_author=is_author,
-            can_vote=bool(voting and f and player_id in self._voters(f)),
+            can_vote=can_vote,
             voted_for=voted_for,
             score=self.scores.get(player_id, 0),
             delta=self.deltas.get(player_id, 0),

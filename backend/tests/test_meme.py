@@ -25,7 +25,7 @@ BANK = ContentBank(
     description="Test content",
     topics=tuple(f"Topic {i}" for i in range(30)),
     templates=tuple(
-        Template(id=f"t{i}", name=f"Template {i}", image=f"/art/memes/t{i}.jpg") for i in range(10)
+        Template(id=f"t{i}", name=f"Template {i}", image=f"/art/memes/t{i}.jpg") for i in range(30)
     ),
 )
 
@@ -49,11 +49,18 @@ class M:
     def act(self, player: str, **action: Any) -> None:
         self.game.handle_player_action(player, action)
 
+    def write(self, player: str, captions: Any, fight: int = 0) -> None:
+        """Caption the player's first or second meme."""
+        f = [f for f in self.game.fights if player in f.players][fight]
+        self.act(player, type="write", fightId=f.id, captions=captions)
+
     def write_all(self, skip: frozenset[str] = frozenset()) -> None:
         assert self.game.phase is Phase.WRITE
-        for p in self.game.players:
-            if p not in skip:
-                self.act(p, type="write", captions=[f"{p} top text", f"{p} bottom text"])
+        for f in self.game.fights:
+            for p in f.players:
+                if p not in skip:
+                    texts = [f"{p} text {i}" for i in range(len(f.template.boxes))]
+                    self.act(p, type="write", fightId=f.id, captions=texts)
 
     def vote_first(self) -> None:
         """Every player votes for the first meme they can see."""
@@ -124,41 +131,45 @@ def test_load_content_rejects_empty_pools(tmp_path: Path) -> None:
         load_content(path)
 
 
-def test_three_players_make_one_trio(m: M) -> None:
-    assert len(m.game.fights) == 1
-    assert sorted(m.game.fights[0].players) == ["a", "b", "c"]
-
-
-def test_pairing_duos_and_one_trio_for_odd_counts() -> None:
-    h = M(["a", "b", "c", "d", "e"])
+@pytest.mark.parametrize("count", range(3, 9))
+def test_everyone_gets_two_memes_and_every_meme_is_a_duel(count: int) -> None:
+    h = M([f"p{i}" for i in range(count)])
     h.scheduler.run_next()  # intro -> write
-    assert sorted(len(f.players) for f in h.game.fights) == [2, 3]
-    covered = sorted(p for f in h.game.fights for p in f.players)
-    assert covered == ["a", "b", "c", "d", "e"]
+    assert len(h.game.fights) == count
+    for f in h.game.fights:
+        assert len(set(f.players)) == 2
+    for p in h.game.players:
+        assert sum(p in f.players for f in h.game.fights) == 2
+    assert len({f.topic for f in h.game.fights}) == count
+    assert len({f.template.id for f in h.game.fights}) == count
 
 
-def test_pairing_four_players_make_two_duos() -> None:
-    h = M(["a", "b", "c", "d"])
-    h.scheduler.run_next()  # intro -> write
-    assert [len(f.players) for f in h.game.fights] == [2, 2]
+def test_phones_get_their_memes_one_after_the_other(m: M) -> None:
+    first = m.game.player_view("a")
+    assert (first["written"], first["toWrite"]) == (0, 2)
+    mine = [f for f in m.game.fights if "a" in f.players]
+    assert first["fightId"] == mine[0].id
+    assert first["topic"] == mine[0].topic
+    assert first["templateImage"] == mine[0].template.image
+    m.write("a", ["t", "b"])
+    assert m.game.display_view()["done"] == []
+    second = m.game.player_view("a")
+    assert (second["written"], second["fightId"]) == (1, mine[1].id)
+    m.write("a", ["t", "b"], fight=1)
+    assert m.game.player_view("a")["fightId"] is None
+    assert m.game.display_view()["done"] == ["a"]
 
 
-def test_round_draws_a_fresh_topic_and_template() -> None:
+def test_rounds_multiply_the_points() -> None:
     h = M(["a", "b", "c"])
-    first = h.game.display_view()
-    assert first["phase"] == "intro"
-    assert first["roundName"] == "Round One"
-    assert first["multiplier"] == 1
-    assert first["topic"] in BANK.topics
-    assert first["templateImage"].startswith("/art/memes/")
-    assert h.game.player_view("a")["topic"] == first["topic"]
-    h.next_round()
-    second = h.game.display_view()
-    assert second["phase"] == "intro"
-    assert second["roundName"] == "Round Two"
-    assert second["multiplier"] == 2
-    assert second["topic"] != first["topic"]
-    assert second["templateImage"] != first["templateImage"]
+    assert h.game.display_view()["multiplier"] == 1
+    used = set()
+    for expected in (1, 2, 3):
+        assert h.game.display_view()["multiplier"] == expected
+        h.scheduler.run_next()  # intro -> write
+        used |= {f.template.id for f in h.game.fights}
+        h.next_round()
+    assert len(used) == 9  # no repeats within a game
 
 
 def test_content_pools_reset_when_exhausted() -> None:
@@ -171,29 +182,26 @@ def test_content_pools_reset_when_exhausted() -> None:
         ),
     )
     h = M(["a", "b", "c"], bank=bank)
-    drawn = []
     for _ in range(3):
-        template = h.game.template
-        assert template is not None
-        drawn.append((h.game.topic, template.id))
-        h.next_round()
-    assert drawn[0] != drawn[1]
-    assert {t for t, _ in drawn[:2]} == {"T1", "T2"}
-    assert {t for _, t in drawn[:2]} == {"x", "y"}
-    assert drawn[2][0] in {"T1", "T2"}  # the exhausted pool was reset, no crash
+        h.next_round()  # three fights a round: runs out at once, no crash
+    assert h.game.phase is Phase.GAMEOVER
 
 
 def test_write_validated(m: M) -> None:
     with pytest.raises(GameError, match="something for A"):
-        m.act("a", type="write", captions=["   ", "bottom"])
+        m.write("a", ["   ", "bottom"])
     with pytest.raises(GameError, match="something for B"):
-        m.act("a", type="write", captions=["top", 5])
+        m.write("a", ["top", 5])
     for wrong in (None, "top", ["top"], ["a", "b", "c"]):
         with pytest.raises(GameError, match="doesn't fit"):
-            m.act("a", type="write", captions=wrong)
-    m.act("a", type="write", captions=["top", "bottom"])
-    with pytest.raises(GameError, match="already made your meme"):
-        m.act("a", type="write", captions=["top", "bottom"])
+            m.write("a", wrong)
+    other = next(f for f in m.game.fights if "a" not in f.players)
+    for not_mine in (other.id, None, "nope"):
+        with pytest.raises(GameError, match="isn't yours"):
+            m.act("a", type="write", fightId=not_mine, captions=["top", "bottom"])
+    m.write("a", ["top", "bottom"])
+    with pytest.raises(GameError, match="already made this meme"):
+        m.write("a", ["top", "bottom"])
     with pytest.raises(GameError, match="Not right now"):
         m.act("a", type="vote", memeId="f0m0")
     with pytest.raises(GameError, match="not in this game"):
@@ -203,15 +211,9 @@ def test_write_validated(m: M) -> None:
 
 
 def test_captions_are_normalized_and_truncated(m: M) -> None:
-    m.act("a", type="write", captions=["  hello   there  ", "x" * 100])
-    assert m.game.fights[0].captions["a"] == ("hello there", "x" * 60)
-
-
-def test_player_view_tracks_submissions(m: M) -> None:
-    assert m.game.player_view("a")["submitted"] is False
-    m.act("a", type="write", captions=["t", "b"])
-    assert m.game.player_view("a")["submitted"] is True
-    assert m.game.display_view()["done"] == ["a"]
+    m.write("a", ["  hello   there  ", "x" * 100])
+    f = next(f for f in m.game.fights if "a" in f.players)
+    assert f.captions["a"] == ("hello there", "x" * 60)
 
 
 def test_fighters_sit_out_a_duel_and_outsiders_score_it() -> None:
@@ -238,7 +240,7 @@ def test_fighters_sit_out_a_duel_and_outsiders_score_it() -> None:
     assert h.game.phase is Phase.RESULT
     assert f.points == {author: 1000 + 100 + 250, other: 0}
     view = h.game.display_view()
-    assert [line["author"] for line in view["results"]] == f.players
+    assert [line["author"] for line in view["results"]] == list(f.players)
     assert view["winners"] == [author]
     assert view["sweep"] is True
 
@@ -257,31 +259,25 @@ def test_tied_duel_splits_the_points() -> None:
     assert set(f.points.values()) == {500 + 100}
 
 
-def test_everyone_votes_in_a_trio_and_the_winners_vote_cannot_spoil_a_sweep(m: M) -> None:
-    m.write_all()
-    f = m.game.fights[0]
-    x, y, z = f.order
-    assert len(m.game.player_view(x)["memes"]) == 2  # never their own
-    with pytest.raises(GameError, match="yourself"):
-        m.act(x, type="vote", memeId=f.meme_id(x))
-    m.act(x, type="vote", memeId=f.meme_id(y))
-    m.act(y, type="vote", memeId=f.meme_id(x))
-    m.act(z, type="vote", memeId=f.meme_id(x))
-    assert f.winners == [x]
-    assert f.sweep
-
-
 def test_a_dissenting_vote_is_not_a_sweep() -> None:
     h = M(["a", "b", "c", "d", "e"])
     h.scheduler.run_next()  # intro -> write
     h.write_all()
-    while len(h.game.fights[h.game.current].players) != 2:
-        h.scheduler.run_next()
-    f = h.game.fights[h.game.current]
+    f = h.game.fights[0]
     outsiders = [p for p in h.game.players if p not in f.players]
     for voter, author in zip(outsiders, [f.order[0], f.order[0], f.order[1]], strict=True):
         h.act(voter, type="vote", memeId=f.meme_id(author))
     assert f.winners == [f.order[0]]
+    assert not f.sweep
+
+
+def test_with_three_players_the_third_decides_and_there_is_no_sweep(m: M) -> None:
+    m.write_all()
+    f = m.game.fights[0]
+    (judge,) = (p for p in m.game.players if p not in f.players)
+    assert m.game.display_view()["voters"] == [judge]
+    m.act(judge, type="vote", memeId=f.meme_id(f.order[0]))
+    assert f.points == {f.order[0]: 1100, f.order[1]: 0}
     assert not f.sweep
 
 
@@ -306,10 +302,12 @@ def test_forfeit_and_empty_fights() -> None:
         else:
             h.scheduler.run_next()
     assert Phase.RESULT in phases
-    a_fight = next(f for f in h.game.fights if "a" in f.players)
-    partner = next(p for p in a_fight.players if p != "a")
     assert h.game.scores["a"] == 0
-    assert h.game.scores[partner] >= 1000  # the forfeit is won outright
+    for f in h.game.fights:
+        if "a" in f.players:
+            (partner,) = (p for p in f.players if p != "a")
+            assert f.winners == [partner]
+            assert f.points == {partner: 1000}  # the forfeit is won outright
 
 
 def test_nobody_wrote_skips_all_fights() -> None:
@@ -325,7 +323,10 @@ def test_display_skip_advances_phases(m: M) -> None:
     assert m.game.phase is Phase.VOTE
     m.game.handle_display_action({"type": "skip"})  # vote -> result
     assert m.game.phase is Phase.RESULT
-    m.game.handle_display_action({"type": "skip"})  # result -> scores (one fight)
+    for _ in range(4):  # the other two fights: vote -> result -> vote -> result
+        m.game.handle_display_action({"type": "skip"})
+    assert m.game.phase is Phase.RESULT
+    m.game.handle_display_action({"type": "skip"})  # result -> scores
     assert m.game.phase is Phase.SCORES
     m.game.handle_display_action({"type": "skip"})  # scores -> next round
     assert m.game.phase is Phase.INTRO
@@ -353,44 +354,42 @@ def test_a_panel_meme_has_one_caption_per_box() -> None:
     view = h.game.player_view("a")
     assert [b["y"] for b in view["boxes"]] == [0, 25, 50, 75]
     assert view["boxes"][0]["style"] == "plain"
-    # Two boxes more than usual: 20 s more for each.
-    assert view["deadline"] == int((h.scheduler.now() + 90 + 40) * 1000)
-    for p in h.game.players:
-        h.act(p, type="write", captions=[f"{p}{i}" for i in range(4)])
+    # Two memes of four boxes each.
+    assert view["deadline"] == int((h.scheduler.now() + 50 + 8 * 20) * 1000)
+    for f in h.game.fights:
+        for p in f.players:
+            h.act(p, type="write", fightId=f.id, captions=[f"{p}{i}" for i in range(4)])
     assert h.game.phase is Phase.VOTE
     author = h.game.fights[0].order[0]
     assert h.game.display_view()["memes"][0]["captions"] == [f"{author}{i}" for i in range(4)]
 
 
 def test_ordinary_templates_have_a_top_and_a_bottom_box(m: M) -> None:
-    assert m.game.display_view()["boxes"] == [b.dump() for b in CLASSIC_BOXES]
+    assert m.game.player_view("a")["boxes"] == [b.dump() for b in CLASSIC_BOXES]
 
 
 @pytest.mark.parametrize("seed", range(6))
-def test_18_plus_alternates_whole_rounds(seed: int) -> None:
+def test_18_plus_makes_half_the_fights_18_plus(seed: int) -> None:
     bank = ContentBank(
         description="x",
-        topics=tuple(f"Clean {i}" for i in range(9)),
+        topics=tuple(f"Clean {i}" for i in range(20)),
         templates=tuple(
             Template(id=f"{kind}{i}", name="n", image="i", x_rated=kind == "dirty")
             for kind in ("clean", "dirty")
-            for i in range(9)
+            for i in range(20)
         ),
-        spicy=tuple(f"Dirty {i}" for i in range(9)),
+        spicy=tuple(f"Dirty {i}" for i in range(20)),
     )
 
-    def rounds(spicy: bool) -> list[bool]:
-        h = M(["a", "b", "c"], bank=bank, spicy=spicy, seed=seed)
-        kinds = []
-        for _ in range(3):
-            assert h.game.template is not None
-            kinds.append(h.game.template.x_rated)
-            assert h.game.topic.startswith("Dirty") == h.game.template.x_rated
-            h.next_round()
-        return kinds
+    def dirty_fights(spicy: bool) -> int:
+        h = M(["a", "b", "c", "d"], bank=bank, spicy=spicy, seed=seed)
+        h.scheduler.run_next()  # intro -> write
+        for f in h.game.fights:
+            assert f.topic.startswith("Dirty") == f.template.x_rated
+        return sum(f.template.x_rated for f in h.game.fights)
 
-    assert rounds(spicy=False) == [False] * 3
-    assert rounds(spicy=True) in ([True, False, True], [False, True, False])
+    assert dirty_fights(spicy=False) == 0
+    assert dirty_fights(spicy=True) == 2
 
 
 def test_real_text_boxes_lie_inside_their_picture() -> None:

@@ -64,7 +64,10 @@ export interface MemePlayerView extends GameViewBase {
   templateName: string | null;
   templateImage: string | null;
   boxes: TextBox[];
-  submitted: boolean;
+  /** The meme this phone is captioning, to send back with the captions. */
+  fightId: string | null;
+  written: number;
+  toWrite: number;
   memes: MemeView[];
   isAuthor: boolean;
   canVote: boolean;
@@ -75,4 +78,5 @@ export interface MemePlayerView extends GameViewBase {
 }
 
 export type MemeAction =
-  { type: "write"; captions: string[] } | { type: "vote"; memeId: string };
+  | { type: "write"; fightId: string; captions: string[] }
+  | { type: "vote"; memeId: string };

@@ -192,19 +192,17 @@ first answer listed is the right one; the game shuffles them.
 
 ### 🖼️ Make It a Meme: *caption the template, win the fight* (3–8 players)
 
-Three rounds of classic memes. Everyone gets the same topic and the same picture
-and fills in its text boxes: **A** and **B** (top and bottom) on most, up to four on panel memes
+Three rounds of classic memes. Every round you caption two of them, and each one is a **1v1**:
+another player gets the same topic and the same picture. You fill in its text boxes: **A** and **B** (top and bottom) on most, up to four on panel memes
 like Expanding Brain or Gru's Plan. Then the memes go head to head.
 
 <details>
 <summary><b>Rules & scoring</b></summary>
 
-1. Each round draws a topic and a meme template, and splits the players into duels (with an
-   odd number of players, one fight has three).
+1. Every round, each player gets two memes and each meme goes to two players.
 2. The boxes are marked A, B, C… on the picture, with one input for each on your phone. The
-   picture shows your captions as you type. More than two boxes means 20 s more for each.
-3. Everyone who isn't in a duel votes on it. In a three-way fight the fighters vote too, but
-   never for themselves.
+   picture shows your captions as you type. The more boxes there are, the longer the timer.
+3. The memes are shown one duel at a time, and everyone who isn't in it votes.
 4. Points: your share of the votes × 1000, +100 for winning, +250 for a clean sweep. Round two
    doubles the points and round three triples them.
 
@@ -245,7 +243,7 @@ game's name.
 
 Every game except Know-It-All has an **18+** setting in the lobby (off by
 default). With it on, **half** the content is adults-only: every other Fakeout question, Hot
-Seat turn, Most Likely question and Make It a Meme round (topic and picture), half of each Zinger round's prompts, half of the Impostor places shown, and half of the Sketchy prompts dealt.
+Seat turn, Most Likely question and Make It a Meme duel (topic and picture), half of each Zinger round's prompts, half of the Impostor places shown, and half of the Sketchy prompts dealt.
 In the game files these entries are marked `"x-rated": true` (Hot Seat, Most Likely and
 the meme topics keep them in a `spicy` list).
 

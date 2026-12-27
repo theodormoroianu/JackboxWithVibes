@@ -39,7 +39,11 @@ it("writes a top and a bottom caption", async () => {
   await userEvent.click(screen.getByRole("button", { name: "Make it a meme" }));
   expect(send).toHaveBeenCalledWith({
     type: "game",
-    action: { type: "write", captions: ["Me at 5am", "Still tired"] },
+    action: {
+      type: "write",
+      fightId: "r0f0",
+      captions: ["Me at 5am", "Still tired"],
+    },
   });
 });
 
@@ -64,7 +68,11 @@ it("has one lettered input per text box", async () => {
   await userEvent.click(screen.getByRole("button", { name: "Make it a meme" }));
   expect(send).toHaveBeenCalledWith({
     type: "game",
-    action: { type: "write", captions: ["one", "two", "three", "four"] },
+    action: {
+      type: "write",
+      fightId: "r0f0",
+      captions: ["one", "two", "three", "four"],
+    },
   });
 });
 
@@ -79,8 +87,8 @@ it("shrinks text to fit its box", () => {
 });
 
 it("waits once the meme is locked in", () => {
-  phone(mPlayerView({ submitted: true }));
-  expect(screen.getByText("Meme locked in!")).toBeInTheDocument();
+  phone(mPlayerView({ fightId: null, written: 2 }));
+  expect(screen.getByText("Memes locked in!")).toBeInTheDocument();
 });
 
 it("votes for a meme", async () => {
@@ -169,15 +177,30 @@ it("shows a forfeit result without a meme card", () => {
   expect(screen.getByText("(no meme)")).toBeInTheDocument();
 });
 
-it("shows the topic and template at the round intro", () => {
-  const { container } = tv(mDisplayView({ phase: "intro", memes: [] }));
+it("explains the duels at the round intro", () => {
+  tv(mDisplayView({ phase: "intro", memes: [], topic: null }));
   expect(
     screen.getByRole("heading", { name: "Round One" }),
   ).toBeInTheDocument();
-  expect(screen.getByText("Monday mornings")).toBeInTheDocument();
-  expect(
-    container.querySelector('img[src="/art/memes/drake.jpg"]'),
-  ).not.toBeNull();
+  expect(screen.getByText("Two memes")).toBeInTheDocument();
+});
+
+it("moves on to an empty form for the second meme", async () => {
+  const view = (game: MemePlayerView) => (
+    <MemeController
+      room={room}
+      game={game}
+      me={players[0]!}
+      isVip={false}
+      send={vi.fn()}
+    />
+  );
+  const { rerender } = render(view(mPlayerView()));
+  expect(screen.getByText(/Meme 1 of 2/)).toBeInTheDocument();
+  await userEvent.type(screen.getByLabelText("Text A"), "first");
+  rerender(view(mPlayerView({ fightId: "r0f1", written: 1 })));
+  expect(screen.getByText(/Meme 2 of 2/)).toBeInTheDocument();
+  expect(screen.getByLabelText("Text A")).toHaveValue("");
 });
 
 it("picks the host's lines", () => {
