@@ -14,6 +14,7 @@ from typing import ClassVar, Literal
 from pydantic import BaseModel, Field, ValidationError
 
 from app.games.base import (
+    MAX_PLAYERS,
     CamelModel,
     Game,
     GameContext,
@@ -232,7 +233,7 @@ class QuizGame(Game):
         title="Know-It-All",
         tagline="Quick-fire trivia. Guessing costs you.",
         min_players=2,
-        max_players=8,
+        max_players=MAX_PLAYERS,
         options=quiz_options(_default_topics()),
     )
 

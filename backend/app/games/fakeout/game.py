@@ -9,6 +9,7 @@ from functools import cache
 from typing import ClassVar, Literal
 
 from app.games.base import (
+    MAX_PLAYERS,
     SPICY,
     CamelModel,
     Game,
@@ -17,6 +18,7 @@ from app.games.base import (
     GameInfo,
     JsonDict,
     SpicyTurns,
+    reading_time,
     spicy_option,
 )
 from app.games.fakeout.matching import matches_any, normalize, same_answer
@@ -158,7 +160,7 @@ class FakeoutGame(Game):
         title="Fakeout",
         tagline="Lie to your friends. Find the truth.",
         min_players=2,
-        max_players=8,
+        max_players=MAX_PLAYERS,
         options=[spicy_option()],
     )
 
@@ -314,7 +316,9 @@ class FakeoutGame(Game):
         for i, opt in enumerate(options):
             opt.id = f"o{i}"
         self.options = options
-        self._enter(Phase.CHOOSE, self.timings.choose, self._start_reveal)
+        self._enter(
+            Phase.CHOOSE, reading_time(self.timings.choose, len(options)), self._start_reveal
+        )
 
     def _start_reveal(self) -> None:
         mult = self.round.multiplier

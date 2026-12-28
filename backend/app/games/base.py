@@ -16,6 +16,9 @@ from app.scheduler import Scheduler, TimerHandle
 
 JsonDict = dict[str, Any]
 
+MAX_PLAYERS = 12
+"""In a room, and in every game. The frontend has a colour for each (colors.ts)."""
+
 
 class CamelModel(BaseModel):
     """Base model serialised with camelCase keys for the TypeScript client."""
@@ -124,6 +127,12 @@ class SpicyTurns:
         turn = self._next
         self._next = not turn
         return turn
+
+
+def reading_time(seconds: float, items: int, usual: int = 9, each: float = 3) -> float:
+    """`seconds` to read a list and pick from it, plus some for every item past `usual`:
+    what eight players write fits in `seconds`, what twelve write needs longer."""
+    return seconds + max(0, items - usual) * each
 
 
 def spicy_count(count: int, rng: random.Random) -> int:

@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import ClassVar, Literal
 
 from app.games.base import (
+    MAX_PLAYERS,
     SPICY,
     CamelModel,
     Game,
@@ -196,7 +197,7 @@ class ImpostorGame(Game):
         title="Impostor",
         tagline="One of you has no idea where you are.",
         min_players=3,
-        max_players=8,
+        max_players=MAX_PLAYERS,
         options=[
             GameOption(
                 id="quick",

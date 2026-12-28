@@ -11,6 +11,7 @@ from typing import Literal, Protocol
 from pydantic import ValidationError
 
 from app.games.base import (
+    MAX_PLAYERS,
     CamelModel,
     Game,
     GameContext,
@@ -24,8 +25,8 @@ from app.games.translations import LANGUAGE
 from app.scheduler import Scheduler
 
 MAX_NAME_LENGTH = 12
-MAX_PLAYERS = 8
-COLORS = 8
+COLORS = MAX_PLAYERS
+"""One each: PLAYER_COLORS in the frontend has as many."""
 
 Role = Literal["display", "player"]
 GameFactory = Callable[[str, GameContext], Game]

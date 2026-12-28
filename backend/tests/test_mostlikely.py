@@ -88,7 +88,7 @@ def test_game_info_mirrors_hot_seat() -> None:
     info = MostLikelyGame.info
     assert info.id == "mostlikely"
     assert info.title == "Most Likely"
-    assert (info.min_players, info.max_players) == (3, 8)
+    assert (info.min_players, info.max_players) == (3, 12)
     assert [o.id for o in info.options] == ["spicy", "language"]
     assert info.options[0].label == "18+"
     assert info.options[0].default is False

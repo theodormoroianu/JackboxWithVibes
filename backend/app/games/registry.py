@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from app.games.base import Game, GameInfo
+from app.games.countries.game import CountriesGame
 from app.games.fakeout.game import FakeoutGame
 from app.games.hotseat.game import HotSeatGame
 from app.games.impostor.game import ImpostorGame
@@ -21,6 +22,7 @@ GAMES: dict[str, type[Game]] = {
         ImpostorGame,
         SketchyGame,
         QuizGame,
+        CountriesGame,
         MemeGame,
         MostLikelyGame,
     )

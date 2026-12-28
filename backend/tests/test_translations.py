@@ -7,6 +7,8 @@ import re
 import pytest
 
 from app.games.base import GameContext
+from app.games.countries.atlas import load_countries
+from app.games.countries.game import PROMPTS
 from app.games.hotseat.game import HotSeatGame
 from app.games.hotseat.game import load_questions as hotseat_questions
 from app.games.impostor.game import ImpostorGame, load_places
@@ -38,6 +40,14 @@ def content() -> dict[str, set[str]]:
         "mostlikely": {*likely.normal, *likely.spicy},
         "impostor": {p.name for p in load_places()},
         "quiz": {q.text for t in load_topics() for q in t.questions},
+        "countries": {
+            *PROMPTS.values(),
+            *(
+                text
+                for c in load_countries()
+                for text in (c.name, *c.capitals[:1], c.region, *c.neighbours)
+            ),
+        },
         "meme": {*load_content().topics, *load_content().spicy},
     }
 

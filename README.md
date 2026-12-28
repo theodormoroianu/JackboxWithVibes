@@ -2,12 +2,12 @@
 
 # 🎉 Party Box
 
-**Eight party games for one TV and a room full of phones.**<br>
+**Nine party games for one TV and a room full of phones.**<br>
 No app to install, no accounts: scan the QR code and play in the browser.
 
 ![The lobby: pick a game on the TV, join from your phone](docs/screenshots/lobby.jpg)
 
-**Fakeout** · **Zinger** · **Hot Seat** · **Impostor** · **Sketchy** · **Know-It-All** · **Make It a Meme** · **Most Likely**
+**Fakeout** · **Zinger** · **Hot Seat** · **Impostor** · **Sketchy** · **Know-It-All** · **Borderline** · **Make It a Meme** · **Most Likely**
 
 </div>
 
@@ -32,7 +32,7 @@ Settings (env vars): `PORT`, `PARTYBOX_URL` (overrides the join URL), `NARRATION
 
 ## 🎮 The games
 
-### 🤥 Fakeout: *lie to your friends, find the truth* (2–8 players)
+### 🤥 Fakeout: *lie to your friends, find the truth* (2–12 players)
 
 ![Fakeout: pick the truth among everyone's lies](docs/screenshots/fakeout.jpg)
 
@@ -53,7 +53,7 @@ the real answer, then tries to spot the truth among all the lies.
 Questions: `backend/data/games/fakeout.json`.
 </details>
 
-### 🎤 Zinger: *the funniest answer wins* (3–8 players)
+### 🎤 Zinger: *the funniest answer wins* (3–12 players)
 
 ![Zinger: two answers face off and the room votes](docs/screenshots/zinger.jpg)
 
@@ -78,7 +78,7 @@ Prompts: `backend/data/games/zinger.json` (`normal`, `personal` with a `{player}
 filled with a random player's name, and `final`).
 </details>
 
-### 🔥 Hot Seat: *how well do you really know your friends?* (3–8 players)
+### 🔥 Hot Seat: *how well do you really know your friends?* (3–12 players)
 
 ![Hot Seat: someone's in the hot seat](docs/screenshots/hotseat.jpg)
 
@@ -102,7 +102,7 @@ Questions: `backend/data/games/hotseat.json` (`normal` and `spicy`; `{name}` is 
 the hot seat).
 </details>
 
-### 🕵️ Impostor: *one of you has no idea where you are* (3–8 players)
+### 🕵️ Impostor: *one of you has no idea where you are* (3–12 players)
 
 ![Impostor: the places on the TV, your secret role on the phone](docs/screenshots/impostor.jpg)
 
@@ -132,7 +132,7 @@ Places: `backend/data/games/impostor.json`. The photos in `art/places/` are open
 Don't like one? `scripts/get_places.py --redo "Bank" --pick 2` takes another search result.
 </details>
 
-### ✏️ Sketchy: *bad drawings, good lies* (3–8 players)
+### ✏️ Sketchy: *bad drawings, good lies* (3–12 players)
 
 ![Sketchy: draw your secret prompt, then everyone makes up a title](docs/screenshots/sketchy.jpg)
 
@@ -158,7 +158,7 @@ Prompts: `backend/data/games/sketchy.json` (at most 45 characters each).
 
 ---
 
-### 🧠 Know-It-All: *quick-fire trivia, guessing costs you* (2–8 players)
+### 🧠 Know-It-All: *quick-fire trivia, guessing costs you* (2–12 players)
 
 ![Know-It-All: the right answer lights up, wrong guesses cost points](docs/screenshots/quiz.jpg)
 
@@ -190,7 +190,32 @@ first answer listed is the right one; the game shuffles them.
 
 ---
 
-### 🖼️ Make It a Meme: *caption the template, win the fight* (3–8 players)
+### 🗺️ Borderline: *which country is it?* (2–12 players)
+
+A geography game in rounds, each with its own challenge: **find a country on the map** (pinch
+and drag it on your phone, then tap), or name it from its **outline**, its place on the map, its
+**neighbours**, its **flag** or its **capital**. Nobody knows? The hints keep coming.
+
+<details>
+<summary><b>Rules & scoring</b></summary>
+
+1. In the lobby, pick the kinds of rounds, how many (3, 5 or 7, three questions each), how well
+   known the countries are and which continents they come from.
+2. A right answer is worth **1000**, and every hint takes off **200**. The first to get it earns
+   **+100**. The next hint also comes as soon as everyone still guessing asks for it.
+3. Guess as often as you like: wrong guesses are free. English, Romanian and French names all
+   count, and so do small typos. The last hint is four answers to choose from, with one try.
+4. On the map you get **three taps**. A wrong one takes off 200 (a right answer is always worth
+   at least 100), and the last hint is a circle around the area.
+
+Countries: `backend/data/games/countries.json`. The map, outlines and flags are made by
+`scripts/get_countries.py` from [Natural Earth](https://www.naturalearthdata.com/) (public
+domain) and [flag-icons](https://github.com/lipis/flag-icons) (MIT).
+</details>
+
+---
+
+### 🖼️ Make It a Meme: *caption the template, win the fight* (3–12 players)
 
 Three rounds of classic memes. Every round you caption two of them, and each one is a **1v1**:
 another player gets the same topic and the same picture. You fill in its text boxes: **A** and **B** (top and bottom) on most, up to four on panel memes
@@ -211,7 +236,7 @@ Topics and templates: `backend/data/games/meme.json`; the pictures are in `art/m
 
 ---
 
-### 👉 Most Likely: *who's most likely to…?* (3–8 players)
+### 👉 Most Likely: *who's most likely to…?* (3–12 players)
 
 "Who is most likely to start a cult?" Everyone secretly votes for a friend. You score by
 agreeing with the room.
@@ -241,7 +266,7 @@ game's name.
 
 ## 🌶️ 18+ mode
 
-Every game except Know-It-All has an **18+** setting in the lobby (off by
+Every game except Know-It-All and Borderline has an **18+** setting in the lobby (off by
 default). With it on, **half** the content is adults-only: every other Fakeout question, Hot
 Seat turn, Most Likely question and Make It a Meme duel (topic and picture), half of each Zinger round's prompts, half of the Impostor places shown, and half of the Sketchy prompts dealt.
 In the game files these entries are marked `"x-rated": true` (Hot Seat, Most Likely and
@@ -252,7 +277,7 @@ the meme topics keep them in a `spicy` list).
 The **Language** setting shows the questions in English with a **Romanian** or **French**
 translation underneath, on the TV and on the phones. Setting it for one game sets it for all.
 It covers the Zinger prompts, Hot Seat, Most Likely and Know-It-All questions, the Impostor
-places and the Make It a Meme topics. Quiz answers, buttons and the host stay in English.
+places, the Make It a Meme topics and the names in Borderline. Quiz answers, buttons and the host stay in English.
 Fakeout and Sketchy have no translations: there you imitate a real answer, which is in English.
 
 ## 🚪 Rooms
@@ -369,13 +394,20 @@ What isn't obvious from the code. Written for whoever (or whatever) works on thi
 - Display audio effects are keyed on `phase:phaseStartedAt` so they fire once per phase, not
   on every update.
 - Meme captions are sized in `cqw` (relative to the picture), so they fit on TV and phones.
-- The lobby shrinks to fit, and with eight games its text is getting small. A two-column list
-  is the likely next step.
+- With many players, lists with one thing per player switch to a compact layout ("more than
+  eight players" at the end of `styles.css`, by counting children with `:has()`). A new screen
+  with such a list needs a look with twelve long names, on the TV and on a phone.
+- The lobby shrinks to fit, so every row of games makes its text smaller.
+- Borderline's phone map (`TapMap.tsx`) is a canvas, because a moving SVG with this much detail
+  stutters. When limiting how far it can be dragged, don't clamp it so hard that the map slips
+  away from the fingers during a pinch (`camera.ts`).
 
 ### Product decisions to keep
 
 - **Phones never show what you picked** on waiting screens: neighbours can see them.
 - Prefer original names and assets for games; don't copy those of commercial party games.
+- Up to **12 players** in every game (`MAX_PLAYERS` in `games/base.py`, and one colour each in
+  `colors.ts`). Past eight, there is extra time to read the longer lists of answers.
 - **Fakeout** has no "lie for me" button; it was removed on purpose.
 - **Zinger**: 120 s to write the three final answers, 90 s to vote on them.
 - **Impostor**: no time limit on the discussion. A vote starts when two calls stand, and a
@@ -385,6 +417,9 @@ What isn't obvious from the code. Written for whoever (or whatever) works on thi
   after one, everybody else gets to play.
 - **Make It a Meme**: every text box must be filled in, and no template has more than four.
   18+ pictures are innuendo only: no nudity or sexual imagery.
+- **Borderline**: the 193 UN members plus Kosovo, Palestine, Taiwan and Vatican City. The map
+  shows Crimea in Ukraine and Western Sahara apart from Morocco. Countries without an agreed
+  capital are never asked for it.
 - **Most Likely**: +100 per other player who agreed with you.
 - **18+** means sexual content. Crude toilet or alcohol humour is not flagged.
 
@@ -402,6 +437,9 @@ What isn't obvious from the code. Written for whoever (or whatever) works on thi
   in the order A, B, C…, each with `x`, `y`, `w`, `h` in percent of the picture and a `style`:
   `outline` (white capitals, for pictures) or `plain` (black, for blank areas). Add
   `"x-rated": true` for an 18+ one.
+- After adding or removing a country, run `scripts/get_countries.py` (`--cache DIR` keeps the
+  downloads). Renaming one means changing its translations and its neighbours' lists too; tests
+  check all of it.
 - The meme pictures are widely shared templates, **not** openly licensed like the photos in
   `art/places/`.
 
@@ -438,7 +476,7 @@ are done by hand. With `$HOST` as the server's SSH alias, from the repo root:
 rsync -az --delete frontend/dist/ $HOST:partybox/frontend/dist/
 rsync -az --exclude=__pycache__ backend/app/ $HOST:partybox/backend/app/
 rsync -az --delete --exclude='*.tmp*' backend/data/ $HOST:partybox/backend/data/
-rsync -az --delete art/ $HOST:partybox/art/        # place photos and meme templates
+rsync -az --delete art/ $HOST:partybox/art/        # place photos, memes, maps
 rsync -az --delete sounds/ $HOST:partybox/sounds/
 ssh $HOST 'systemctl --user restart partybox'      # ends all games in progress
 ```

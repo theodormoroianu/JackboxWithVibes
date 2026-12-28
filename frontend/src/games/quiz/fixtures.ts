@@ -14,7 +14,7 @@ export const quizInfo: GameInfo = {
   title: "Know-It-All",
   tagline: "Quick-fire trivia.",
   minPlayers: 2,
-  maxPlayers: 8,
+  maxPlayers: 12,
   options: [
     {
       id: "topics",

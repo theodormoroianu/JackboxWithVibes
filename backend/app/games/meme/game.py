@@ -13,6 +13,7 @@ from string import ascii_uppercase
 from typing import ClassVar, Literal
 
 from app.games.base import (
+    MAX_PLAYERS,
     SPICY,
     CamelModel,
     Game,
@@ -238,7 +239,7 @@ class MemeGame(Game):
         title="Make It a Meme",
         tagline="Caption the template. Win the fight.",
         min_players=3,
-        max_players=8,
+        max_players=MAX_PLAYERS,
         options=[
             spicy_option(),
             language_option(),

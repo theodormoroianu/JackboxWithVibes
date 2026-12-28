@@ -1010,6 +1010,18 @@ button {
 .backdrop--p7 {
   --bg-a: #a8481a;
 }
+.backdrop--p8 {
+  --bg-a: #7d7263;
+}
+.backdrop--p9 {
+  --bg-a: #3442b8;
+}
+.backdrop--p10 {
+  --bg-a: #6e4223;
+}
+.backdrop--p11 {
+  --bg-a: #0b666b;
+}
 
 /* ------------------------------------------------------------ motion */
 
@@ -2664,4 +2676,206 @@ button {
 }
 .quiz-skipped {
   background: #e6dcff;
+}
+
+/* ------------------------------------------------------------ lobby: games in two columns */
+
+@media (min-width: 901px) {
+  .lobby__body {
+    grid-template-columns: 2.3fr 1fr;
+    width: min(1560px, 100%);
+  }
+  .game-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ------------------------------------------------------------ more than eight players */
+
+/* Lists that hold one thing per player get a compact layout past eight, instead of
+   letting <Fit> shrink the whole page. */
+
+.player-strip:has(> :nth-child(9)) {
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+}
+.player-strip:has(> :nth-child(9)) > .player-chip {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.player-strip:has(> :nth-child(9)) .avatar {
+  width: 44px;
+  height: 44px;
+}
+.player-strip:has(> :nth-child(9)) .player-chip__name {
+  font-size: clamp(0.65rem, 0.9vw, 1.1rem);
+  line-height: 1.1;
+  text-align: center;
+}
+
+.lobby__players--many {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.lobby__players--many .seat {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  min-height: 60px;
+  padding: 0 0.5rem;
+  font-size: 0.9rem;
+}
+.lobby__players--many .avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+.lobby__players--many .vip {
+  position: absolute;
+  top: -0.5rem;
+  left: 0.4rem;
+}
+
+.scoreboard:has(.score-row:nth-child(9)) {
+  width: min(1500px, 100%);
+}
+.scoreboard__list:has(> :nth-child(9)) {
+  grid-template-rows: repeat(6, auto);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  gap: 0.7rem 1.4rem;
+}
+.scoreboard__list:has(> :nth-child(9)) > .score-row {
+  grid-template-columns: 52px minmax(0, 1.3fr) minmax(0, 1fr) 4.2rem 4.4rem;
+  gap: 0.6rem;
+  padding: 0.3rem 0.8rem;
+  font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+}
+.scoreboard__list:has(> :nth-child(9)) .avatar {
+  width: 50px;
+  height: 50px;
+}
+
+/* From seven answers on, so that eight players profit too. */
+.options:has(> :nth-child(7)) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.options:has(> :nth-child(7)) > .option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.8rem;
+  font-size: clamp(1rem, 1.7vw, 1.8rem);
+  line-height: 1.2;
+}
+.options--single:has(> :nth-child(6)) {
+  gap: 0.8rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Zinger's final: everybody's three answers at once. */
+.zinger .options:has(> :nth-child(7) .answer-parts) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+.zinger .options:has(> :nth-child(7)) > .option {
+  align-items: flex-start;
+  gap: 0.4rem;
+  min-height: 0;
+  padding: 0.5rem 0.8rem;
+  font-size: clamp(0.9rem, 1.35vw, 1.5rem);
+  line-height: 1.2;
+}
+
+.zinger .question-screen:has(.options > :nth-child(7)) {
+  gap: 0.8rem;
+}
+.zinger .question-screen:has(.options > :nth-child(7)) > .question {
+  padding: 0.5rem 1.2rem;
+  font-size: clamp(1.2rem, 2vw, 2.2rem);
+}
+.zinger .options:has(> :nth-child(7)) .answer-parts {
+  gap: 0.1em;
+}
+.zinger .options:has(> :nth-child(7)) .avatar {
+  width: 32px;
+  height: 32px;
+}
+
+.zinger .options:has(> :nth-child(7)) .answer-parts li::before {
+  min-width: 1em;
+  text-shadow: none;
+}
+.zinger .options:has(> :nth-child(7)) .versus__author {
+  gap: 0.4rem;
+  font-size: 0.9em;
+}
+.zinger .options:has(> :nth-child(7)) .points-pop {
+  font-size: 1.1em;
+  text-shadow: 0 2px 0 var(--ink);
+}
+
+/* A tie between many: smaller winners, on as many lines as they need. */
+.gameover {
+  width: 100%;
+}
+.gameover__winners:has(> :nth-child(4)) {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2rem;
+}
+.gameover__winners:has(> :nth-child(4)) .avatar {
+  width: 90px;
+  height: 90px;
+}
+.gameover__winners:has(> :nth-child(4)) .winner__name {
+  font-size: 1.4rem;
+}
+
+/* Phones: everything within reach of a thumb without shrinking the text to nothing. */
+.stack:has(> .big-button:nth-of-type(7)) {
+  gap: 0.45rem;
+}
+.stack:has(> .big-button:nth-of-type(7)) > .big-button {
+  min-height: 2.6rem;
+  padding: 0.3em 0.8em;
+  border-width: 3px;
+  font-size: 1rem;
+  line-height: 1.15;
+}
+.suspects:has(> :nth-child(9)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.suspects:has(> :nth-child(9)) > .suspect {
+  justify-content: flex-start;
+  gap: 0.4rem;
+  padding: 0.4em 0.5em;
+  font-size: 0.95rem;
+}
+
+/* Zinger's final on a phone: two columns of three short lines each. */
+.stack:has(> .big-button:nth-of-type(7) .answer-parts) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.stack:has(> .big-button:nth-of-type(7) .answer-parts) > :not(.big-button) {
+  grid-column: 1 / -1;
+}
+.stack:has(> .big-button:nth-of-type(7)) .answer-parts {
+  gap: 0.1em;
+  width: 100%;
+  font-size: 0.8rem;
+  line-height: 1.1;
+}
+.stack:has(> .big-button:nth-of-type(7)) .answer-parts li {
+  gap: 0.2em;
+}
+.stack:has(> .big-button:nth-of-type(7)) .answer-parts li::before {
+  min-width: 1em;
+  text-shadow: none;
+}
+.stack:has(> .big-button:nth-of-type(7)) > .big-button:has(.answer-parts) {
+  padding: 0.35rem 0.4rem;
 }

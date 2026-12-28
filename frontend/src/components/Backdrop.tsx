@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 interface BackdropProps {
   children: ReactNode;
-  /** Colour mood: a phase name, "lobby", or a player colour ("p0".."p7"). */
+  /** Colour mood: a phase name, "lobby", or a player colour ("p0".."p11"). */
   tone?: string;
   /** Which game's palette to use ("fakeout", "zinger", ...). */
   theme?: string;

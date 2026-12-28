@@ -1,5 +1,5 @@
 """Every game with adult content has a 18+ toggle; x-rated content only shows up when it
-is on. The quiz has no adult content, so no toggle."""
+is on. The quiz and Borderline have no adult content, so no toggle."""
 
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ def ctx(spicy: bool, seed: int = 0) -> GameContext:
     )
 
 
-NO_ADULT_CONTENT = {"quiz"}
+NO_ADULT_CONTENT = {"quiz", "countries"}
 
 
 @pytest.mark.parametrize("game_id", sorted(set(GAMES) - NO_ADULT_CONTENT))

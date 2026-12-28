@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import ClassVar, Literal
 
 from app.games.base import (
+    MAX_PLAYERS,
     SPICY,
     CamelModel,
     Game,
@@ -21,6 +22,7 @@ from app.games.base import (
     GameOption,
     JsonDict,
     language_option,
+    reading_time,
     spicy_count,
     spicy_option,
 )
@@ -236,7 +238,7 @@ class ZingerGame(Game):
         title="Zinger",
         tagline="Write the funniest answer. Win the crowd.",
         min_players=3,
-        max_players=8,
+        max_players=MAX_PLAYERS,
         options=[
             GameOption(
                 id="playerPrompts",
@@ -450,7 +452,10 @@ class ZingerGame(Game):
         while self.current < len(self.matchups):
             m = self.matchups[self.current]
             if len(m.contenders) > 1:
-                seconds = self.timings.final_vote if self.round.final else self.timings.vote
+                seconds = self.timings.vote
+                if self.round.final:  # everyone's three answers at once
+                    n = len(m.contenders)
+                    seconds = reading_time(self.timings.final_vote, n, usual=8, each=10)
                 self._enter(Phase.VOTE, seconds, self._score_matchup)
                 return
             if m.contenders:  # forfeit: the only answer wins outright

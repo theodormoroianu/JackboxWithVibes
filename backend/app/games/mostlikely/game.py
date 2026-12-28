@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import ClassVar, Literal
 
 from app.games.base import (
+    MAX_PLAYERS,
     SPICY,
     CamelModel,
     Game,
@@ -141,7 +142,7 @@ class MostLikelyGame(Game):
         title="Most Likely",
         tagline="Who's most likely to? Vote for your friends — the majority scores!",
         min_players=3,
-        max_players=8,
+        max_players=MAX_PLAYERS,
         options=[
             spicy_option(),
             language_option(),

@@ -6,6 +6,7 @@ import { GameOptionsButton } from "../components/GameOptions";
 import { optionSummary } from "../lib/options";
 import type { RoomView, Send } from "../protocol";
 
+/** Free seats are shown up to this many; a bigger group shrinks them to fit them all. */
 const SLOTS = 8;
 
 export function DisplayLobby({ room, send }: { room: RoomView; send: Send }) {
@@ -27,6 +28,7 @@ export function DisplayLobby({ room, send }: { room: RoomView; send: Send }) {
     void QRCode.toDataURL(room.joinUrl, { margin: 1, width: 240 }).then(setQr);
   }, [room.joinUrl]);
 
+  const seats = Math.max(SLOTS, room.players.length);
   const canStart =
     selected !== undefined && room.players.length >= selected.minPlayers;
 
@@ -80,8 +82,10 @@ export function DisplayLobby({ room, send }: { room: RoomView; send: Send }) {
           </div>
         </section>
       </div>
-      <ul className="lobby__players">
-        {Array.from({ length: SLOTS }, (_, i) => {
+      <ul
+        className={`lobby__players ${seats > SLOTS ? "lobby__players--many" : ""}`}
+      >
+        {Array.from({ length: seats }, (_, i) => {
           const p = room.players[i];
           return (
             <li

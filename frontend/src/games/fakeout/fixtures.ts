@@ -17,7 +17,7 @@ export const room: RoomView = {
       title: "Fakeout",
       tagline: "",
       minPlayers: 2,
-      maxPlayers: 8,
+      maxPlayers: 12,
       options: [],
     },
   ],

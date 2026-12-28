@@ -19,7 +19,7 @@ export const room: RoomView = {
       title: "Most Likely",
       tagline: "",
       minPlayers: 3,
-      maxPlayers: 8,
+      maxPlayers: 12,
       options: [],
     },
   ],

@@ -14,6 +14,7 @@ from typing import ClassVar, Literal
 from pydantic import BaseModel, ValidationError, field_validator
 
 from app.games.base import (
+    MAX_PLAYERS,
     SPICY,
     CamelModel,
     Game,
@@ -22,6 +23,7 @@ from app.games.base import (
     GameInfo,
     GameOption,
     JsonDict,
+    reading_time,
     spicy_count,
     spicy_option,
 )
@@ -252,7 +254,7 @@ class SketchyGame(Game):
         title="Sketchy",
         tagline="Bad drawings, good lies.",
         min_players=3,
-        max_players=8,
+        max_players=MAX_PLAYERS,
         options=[
             GameOption(id=TWO_ROUNDS, label="2 rounds"),
             spicy_option(),
@@ -412,7 +414,7 @@ class SketchyGame(Game):
         if not any(self._can_guess(p) for p in self.players):
             self._score()
             return
-        self._enter(Phase.GUESS, self.timings.guess, self._score)
+        self._enter(Phase.GUESS, reading_time(self.timings.guess, len(options)), self._score)
 
     def _score(self) -> None:
         s = self.showing

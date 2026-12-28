@@ -390,5 +390,35 @@
       "We have a winner! You know your friends way too well.",
       "And the winner is the biggest people-person here!"
     ]
+  },
+  "countries": {
+    "welcome": [
+      "Welcome to Borderline! Let's see who was paying attention in geography class.",
+      "Pack your bags! We're going around the world, and somebody is going to get lost."
+    ],
+    "round": [
+      "New round, new way to get lost!",
+      "Next round! Same planet, different question."
+    ],
+    "everyoneRight": [
+      "Everybody got it! You should all be pilots.",
+      "All correct! Somebody owns a globe."
+    ],
+    "someRight": [
+      "Some of you knew that one. The rest of you need a map.",
+      "That's the one!"
+    ],
+    "nobodyRight": [
+      "Nobody got it! That country is very offended.",
+      "Not a single one of you! Please never navigate."
+    ],
+    "scores": [
+      "Let's see who's ahead.",
+      "Time to check the scores."
+    ],
+    "winner": [
+      "We have a winner! Give that person a globe!",
+      "And our world champion is..."
+    ]
   }
 }

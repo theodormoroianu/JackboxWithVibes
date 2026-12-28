@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import ClassVar, Literal
 
 from app.games.base import (
+    MAX_PLAYERS,
     SPICY,
     CamelModel,
     Game,
@@ -20,6 +21,7 @@ from app.games.base import (
     JsonDict,
     SpicyTurns,
     language_option,
+    reading_time,
     spicy_option,
 )
 from app.games.fakeout.matching import same_answer
@@ -178,7 +180,7 @@ class HotSeatGame(Game):
         title="Hot Seat",
         tagline="How well do you really know your friends?",
         min_players=3,
-        max_players=8,
+        max_players=MAX_PLAYERS,
         options=[
             spicy_option(),
             language_option(),
@@ -313,7 +315,7 @@ class HotSeatGame(Game):
         if len(options) < 2 or not any(self._can_guess(p) for p in self.players):
             self._score()
             return
-        self._enter(Phase.GUESS, self.timings.guess, self._score)
+        self._enter(Phase.GUESS, reading_time(self.timings.guess, len(options)), self._score)
 
     def _score(self) -> None:
         t = self.turn
