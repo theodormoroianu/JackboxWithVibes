@@ -18,7 +18,7 @@ import { VOTE_POINTS } from "./types";
 type Props = DisplayProps<MostLikelyDisplayView>;
 
 interface RevealAt extends RevealPosition {
-  /** Every card has been shown: time for the points summary. */
+  /** Every card has been shown (at once if nobody voted): time for the points summary. */
   done: boolean;
 }
 
@@ -79,23 +79,24 @@ function useMostLikelyAudio(game: MostLikelyDisplayView, pos: RevealAt) {
   // Reveal choreography: one player at a time.
   const card = game.reveal[pos.index];
   const stageKey =
-    game.phase === "reveal" && card
+    game.phase === "reveal" && (card ?? pos.done)
       ? `${key}:${String(pos.index)}:${pos.done ? "done" : pos.stage}`
       : "";
   useEffect(() => {
-    if (!stageKey || !card || stageKey === lastStage.current) return;
+    if (!stageKey || stageKey === lastStage.current) return;
     lastStage.current = stageKey;
     if (pos.done) {
+      if (!card) void audio.host("mostlikely", revealKey(game));
       if (Object.keys(game.points).length) audio.sfx("points");
       return;
     }
+    if (!card) return;
     switch (pos.stage) {
       case "show":
         audio.sfx("reveal");
-        if (pos.index === 0) void audio.host("mostlikely", "reveal");
         break;
       case "pickers":
-        if (card.voters.length) audio.sfx("vote");
+        audio.sfx("vote");
         break;
       case "verdict":
         audio.sfx(card.votes > 1 ? "points" : "fooled");
@@ -201,7 +202,6 @@ function Stage({
           <h2 className="headline">
             {game.done.length} of {game.waitingOn.length} have voted…
           </h2>
-          <p className="hint">No voting for yourself!</p>
         </div>
       );
     case "reveal":
@@ -245,9 +245,7 @@ function Reveal({
         <Avatar
           color={players.color(card.id)}
           size={130}
-          mood={
-            atLeast("verdict") ? (card.votes > 0 ? "shock" : "sad") : "happy"
-          }
+          mood={atLeast("verdict") ? "shock" : "happy"}
         />
         <span className="ml-card__name">{players.name(card.id)}</span>
         {atLeast("verdict") && (
@@ -271,9 +269,6 @@ function Reveal({
               <span>{players.name(id)}</span>
             </div>
           ))}
-          {card.voters.length === 0 && (
-            <div className="hint">Nobody voted for them…</div>
-          )}
         </div>
       )}
       {atLeast("verdict") && each > 0 && (
@@ -317,7 +312,9 @@ function RevealSummary({
             </span>
           ))
         ) : (
-          <p className="hint">No points this turn.</p>
+          <p className="hint">
+            {game.reveal.length ? "No points this turn." : "Nobody voted!"}
+          </p>
         )}
       </div>
     </div>

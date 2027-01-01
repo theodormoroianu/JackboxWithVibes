@@ -29,7 +29,7 @@ export interface MostLikelyDisplayView extends GameViewBase {
   question: string | null;
   done: string[];
   waitingOn: string[];
-  /** Every player, most votes first; empty until voting closes. */
+  /** Players who got votes, most first; empty until voting closes. */
   reveal: VoteCount[];
   revealStepMs: number;
   /** Voter -> points earned this turn; empty until voting closes. */

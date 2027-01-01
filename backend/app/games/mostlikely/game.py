@@ -41,11 +41,11 @@ class Phase(StrEnum):
 class Timings:
     intro: float = 5
     vote: float = 30
-    reveal_step: float = 4
-    """Each player's vote card gets this long on screen during the reveal."""
-    reveal_tail: float = 5
+    reveal_step: float = 2.5
+    """Each card (a player who got votes) gets this long on screen during the reveal."""
+    reveal_tail: float = 4
     """Then the points summary."""
-    scores: float = 6
+    scores: float = 4
 
 
 @dataclass(frozen=True)
@@ -110,7 +110,7 @@ class DisplayView(CamelModel):
     done: list[str]
     waiting_on: list[str]
     reveal: list[VoteCount]
-    """Every player, most votes first; empty until voting closes."""
+    """Players who got votes, most first; empty until voting closes."""
     reveal_step_ms: int
     points: dict[str, int]
     """voter -> points earned this turn; empty until voting closes."""
@@ -270,8 +270,6 @@ class MostLikelyGame(Game):
             raise GameError("You already voted")
         if not isinstance(target_id, str) or target_id not in self.scores:
             raise GameError("Unknown player")
-        if target_id == pid:
-            raise GameError("You can't vote for yourself!")
         t.votes[pid] = target_id
         self.ctx.notify()
         if all(p in t.votes for p in self.players):
@@ -312,6 +310,7 @@ class MostLikelyGame(Game):
                 voters=[v for v, target in t.votes.items() if target == p],
             )
             for p in self.players
+            if p in t.votes.values()
         ]
         return sorted(cards, key=lambda c: -c.votes)
 
@@ -350,9 +349,7 @@ class MostLikelyGame(Game):
             turn_number=self.turn_index + 1,
             turn_count=self.turn_count,
             question=t.question,
-            candidates=[
-                CandidateView(id=p, name=self.name(p)) for p in self.players if p != player_id
-            ]
+            candidates=[CandidateView(id=p, name=self.name(p)) for p in self.players]
             if voting
             else [],
             voted_for=t.votes.get(player_id),

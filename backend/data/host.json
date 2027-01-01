@@ -363,12 +363,7 @@
       "New question! Who is most likely to do this?"
     ],
     "vote": [
-      "Everyone votes on their phone! No voting for yourself.",
       "Pick the most likely culprit. Choose wisely!"
-    ],
-    "reveal": [
-      "Let's see who you all picked...",
-      "The votes are in!"
     ],
     "landslide": [
       "A landslide! Everyone agrees on this one.",

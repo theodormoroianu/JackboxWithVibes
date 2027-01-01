@@ -33,8 +33,6 @@ function tv(view: MostLikelyDisplayView) {
 const REVEAL = [
   { id: "a", votes: 3, voters: ["b", "c", "d"] },
   { id: "b", votes: 1, voters: ["a"] },
-  { id: "c", votes: 0, voters: [] },
-  { id: "d", votes: 0, voters: [] },
 ];
 
 it("lets a player vote for someone else", async () => {
@@ -46,10 +44,27 @@ it("lets a player vote for someone else", async () => {
   });
 });
 
-it("does not offer the player themselves", () => {
-  phone(mPlayerView());
-  expect(screen.queryByRole("button", { name: "ANA" })).not.toBeInTheDocument();
-  expect(screen.getByText(/can't vote for yourself/)).toBeInTheDocument();
+it("lets players vote for themselves", async () => {
+  const send = phone(mPlayerView());
+  await userEvent.click(screen.getByRole("button", { name: "ANA (you)" }));
+  expect(send).toHaveBeenCalledWith({
+    type: "game",
+    action: { type: "vote", targetId: "a" },
+  });
+});
+
+it("goes straight to the summary when nobody voted", () => {
+  const host = vi.spyOn(AudioEngine.prototype, "host");
+  tv(
+    mDisplayView({
+      phase: "reveal",
+      phaseStartedAt: Date.now() - 500,
+      reveal: [],
+    }),
+  );
+  expect(screen.getByText("Nobody voted!")).toBeInTheDocument();
+  expect(host).toHaveBeenCalledWith("mostlikely", "noVotes");
+  host.mockRestore();
 });
 
 it("shows the locked-in state once voted", () => {

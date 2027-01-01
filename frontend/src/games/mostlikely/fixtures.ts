@@ -41,6 +41,7 @@ export function mPlayerView(
     turnCount: 4,
     question: QUESTION,
     candidates: [
+      { id: "a", name: "ANA" },
       { id: "b", name: "BO" },
       { id: "c", name: "CY" },
       { id: "d", name: "DI" },
@@ -70,7 +71,7 @@ export function mDisplayView(
     done: [],
     waitingOn: ["a", "b", "c", "d"],
     reveal: [],
-    revealStepMs: 4000,
+    revealStepMs: 2500,
     points: {},
     scores: [
       { id: "a", score: 0, delta: 0 },

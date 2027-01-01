@@ -244,9 +244,10 @@ agreeing with the room.
 <details>
 <summary><b>Rules & scoring</b></summary>
 
-1. One question per player each game. Vote for anyone but yourself.
+1. One question per player each game. Vote for anyone, yourself included.
 2. You earn **+100 for every other player who picked the same person**: if five people agree
    they get 400 each, and a group of three gets 200 each.
+3. The reveal skips players who got no votes.
 
 Questions: `backend/data/games/mostlikely.json` (`normal`, and `spicy` for 18+).
 </details>
@@ -420,7 +421,8 @@ What isn't obvious from the code. Written for whoever (or whatever) works on thi
 - **Borderline**: the 193 UN members plus Kosovo, Palestine, Taiwan and Vatican City. The map
   shows Crimea in Ukraine and Western Sahara apart from Morocco. Countries without an agreed
   capital are never asked for it.
-- **Most Likely**: +100 per other player who agreed with you.
+- **Most Likely**: +100 per other player who agreed with you. Voting for yourself is allowed,
+  and players without votes get no card in the reveal. Keep the reveal quick: 2.5 s a card.
 - **18+** means sexual content. Crude toilet or alcohol humour is not flagged.
 
 ### Content

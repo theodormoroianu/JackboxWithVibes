@@ -103,8 +103,6 @@ def test_one_question_per_player(h: H) -> None:
 def test_voting_rules(h: H) -> None:
     h.to_vote()
     with pytest.raises(GameError):
-        h.act("a", type="vote", targetId="a")  # yourself
-    with pytest.raises(GameError):
         h.act("a", type="vote", targetId="nobody")
     with pytest.raises(GameError):
         h.act("a", type="dance")
@@ -120,6 +118,18 @@ def test_voting_rules(h: H) -> None:
         h.act("b", type="vote", targetId="a")  # voting is closed
 
 
+def test_you_can_vote_for_yourself(h: H) -> None:
+    h.to_vote()
+    h.act("a", type="vote", targetId="a")
+    h.act("b", type="vote", targetId="a")
+    h.act("c", type="vote", targetId="c")
+    h.scheduler.run_next()  # vote timeout
+    view = h.game.display_view()
+    assert [(c["id"], c["voters"]) for c in view["reveal"]] == [("a", ["a", "b"]), ("c", ["c"])]
+    # Your own vote counts like any other: agreeing scores, standing alone doesn't.
+    assert view["points"] == {"a": 100, "b": 100}
+
+
 def test_votes_stay_private_until_the_reveal(h: H) -> None:
     h.to_vote()
     h.act("a", type="vote", targetId="b")
@@ -132,8 +142,8 @@ def test_votes_stay_private_until_the_reveal(h: H) -> None:
     assert phone["reveal"] == []
     assert phone["votesReceived"] == 0
     assert phone["canVote"]
-    assert [c["id"] for c in phone["candidates"]] == ["a", "b", "d"]
-    assert [c["name"] for c in phone["candidates"]] == ["A", "B", "D"]
+    assert [c["id"] for c in phone["candidates"]] == ["a", "b", "c", "d"]
+    assert [c["name"] for c in phone["candidates"]] == ["A", "B", "C", "D"]
     locked = h.game.player_view("a")
     assert locked["votedFor"] == "b"
     assert not locked["canVote"]
@@ -169,7 +179,7 @@ def test_scoring_five_vote_for_anna_three_for_bob() -> None:
     assert deltas["g"] == 200
 
 
-def test_reveal_lists_every_player_most_votes_first(h: H) -> None:
+def test_reveal_skips_players_without_votes_and_puts_most_votes_first(h: H) -> None:
     h.to_vote()
     h.act("a", type="vote", targetId="b")
     h.act("b", type="vote", targetId="a")
@@ -180,8 +190,6 @@ def test_reveal_lists_every_player_most_votes_first(h: H) -> None:
     assert [(c["id"], c["votes"]) for c in view["reveal"]] == [
         ("a", 3),
         ("b", 1),
-        ("c", 0),
-        ("d", 0),
     ]
     assert view["reveal"][0]["voters"] == ["b", "c", "d"]
     # a's pick (b) got only a's own vote: (1-1)*100 = 0. b, c, d share a: 200 each.
@@ -190,12 +198,12 @@ def test_reveal_lists_every_player_most_votes_first(h: H) -> None:
     assert view["revealStepMs"] == timings.reveal_step * 1000
     assert (
         view["deadline"] - view["phaseStartedAt"]
-        == (4 * timings.reveal_step + timings.reveal_tail) * 1000
+        == (2 * timings.reveal_step + timings.reveal_tail) * 1000
     )
     phone = h.game.player_view("a")
     assert phone["votesReceived"] == 3
     assert phone["delta"] == 0
-    assert [c["id"] for c in phone["reveal"]] == ["a", "b", "c", "d"]
+    assert [c["id"] for c in phone["reveal"]] == ["a", "b"]
     assert h.game.player_view("b")["delta"] == 200
 
 
@@ -215,7 +223,10 @@ def test_nobody_votes_means_no_points(h: H) -> None:
     h.scheduler.run_next()
     assert h.game.phase is Phase.REVEAL
     assert h.game.turn.points == {}
-    assert all(c["votes"] == 0 for c in h.game.display_view()["reveal"])
+    view = h.game.display_view()
+    assert view["reveal"] == []
+    # No cards to show, just the summary.
+    assert view["deadline"] - view["phaseStartedAt"] == h.game.timings.reveal_tail * 1000
 
 
 def test_spicy_option_adds_spicy_questions() -> None:

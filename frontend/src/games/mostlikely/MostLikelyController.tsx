@@ -51,10 +51,10 @@ export function MostLikelyController({ room, game, me, isVip, send }: Props) {
                       }}
                     >
                       {c.name}
+                      {c.id === me.id && " (you)"}
                     </button>
                   ))}
                 </div>
-                <p className="hint">You can't vote for yourself.</p>
               </div>
             );
           case "reveal":
@@ -67,6 +67,9 @@ export function MostLikelyController({ room, game, me, isVip, send }: Props) {
                     {game.votesReceived} vote
                     {game.votesReceived === 1 ? "" : "s"} for you
                   </p>
+                )}
+                {game.reveal.length === 0 && (
+                  <p className="hint">Nobody voted!</p>
                 )}
                 <ul className="vote-list">
                   {game.reveal.map((c) => (
